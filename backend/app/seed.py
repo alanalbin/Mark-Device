@@ -16,7 +16,7 @@ def seed_database(db: Session, force: bool = False) -> dict:
     if not force and db.query(Machine).count() > 0:
         return {"seeded": False, "reason": "Database already populated"}
 
-    payload = json.loads(SEED_FILE.read_text(encoding="utf-8"))
+    payload = json.loads(SEED_FILE.read_text(encoding="utf-8-sig"))
 
     # Categories
     for idx, c in enumerate(payload["categories"]):
