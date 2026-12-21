@@ -1,0 +1,1099 @@
+"use client";
+
+import { useEffect, useMemo, useState } from "react";
+import {
+  ArrowLeftRight,
+  ChevronRight,
+  LayoutGrid,
+  List,
+  Menu,
+  MessageSquare,
+  Search,
+  X
+} from "lucide-react";
+import type { CatalogPayload, Machine } from "@/lib/types";
+import { resolveImageUrl } from "@/lib/api";
+import Scene3D from "./Scene3D";
+import TiltCard from "./TiltCard";
+import MachineModal from "./MachineModal";
+import CompareModal from "./CompareModal";
+import QuoteForm from "./QuoteForm";
+
+interface CatalogAppProps {
+  initialData: CatalogPayload;
+  dataSource: "api" | "fallback";
+}
+
+export default function CatalogApp({ initialData, dataSource }: CatalogAppProps) {
+  const [category, setCategory] = useState("all");
+  const [search, setSearch] = useState("");
+  const [power, setPower] = useState("all");
+  const [feature, setFeature] = useState("all");
+  const [sort, setSort] = useState("featured");
+  const [view, setView] = useState<"grid" | "table">("grid");
+  const [compareIds, setCompareIds] = useState<string[]>([]);
+  const [activeStep, setActiveStep] = useState(1);
+  const [selectedMachine, setSelectedMachine] = useState<Machine | null>(null);
+  const [compareOpen, setCompareOpen] = useState(false);
+  const [mobileMenu, setMobileMenu] = useState(false);
+  const [quoteMachine, setQuoteMachine] = useState("General Inquiry / Complete Packaging Line");
+  const [toast, setToast] = useState<string | null>(null);
+
+  const showToast = (msg: string) => {
+    setToast(msg);
+    window.clearTimeout((window as unknown as { __mdToast?: number }).__mdToast);
+    (window as unknown as { __mdToast?: number }).__mdToast = window.setTimeout(() => setToast(null), 2600);
+  };
+
+  // Scroll-reveal observer for smooth 3D entry
+  useEffect(() => {
+    if (typeof window === "undefined" || !("IntersectionObserver" in window)) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("in-view-3d");
+            io.unobserve(entry.target);
+          }
+        }
+      },
+      { threshold: 0.02, rootMargin: "100px 0px 80px 0px" }
+    );
+    document.querySelectorAll(".reveal-3d").forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, [category, view, search, power, feature]);
+
+  const totalVariants = useMemo(
+    () => initialData.machines.reduce((sum, m) => sum + (m.variants || 1), 0),
+    [initialData.machines]
+  );
+
+  const getCategory = (id: string) => initialData.categories.find((c) => c.id === id);
+
+  const countInCategory = (id: string) =>
+    id === "all"
+      ? initialData.machines.length
+      : initialData.machines.filter((m) => m.category === id).length;
+
+  const filtered = useMemo(() => {
+    const q = search.trim().toLowerCase();
+    const list = initialData.machines.filter((m) => {
+      if (category !== "all" && m.category !== category) return false;
+      if (power !== "all" && !m.powerSupply.includes(power)) return false;
+      if (feature !== "all") {
+        const hay = [m.name, m.summary, m.pouchType, ...m.tags, ...m.features].join(" ").toLowerCase();
+        if (feature === "robot") {
+          if (!hay.includes("robot") && !hay.includes("cobot") && m.category !== "robotics") return false;
+        } else if (!hay.includes(feature.toLowerCase())) return false;
+      }
+      if (q) {
+        const cat = getCategory(m.category);
+        const hay = [
+          m.model,
+          m.name,
+          m.summary,
+          m.pouchType,
+          m.powerSupply,
+          cat?.name || "",
+          ...m.tags,
+          ...m.features,
+          ...m.specHeaders,
+          ...m.specs.flat()
+        ]
+          .join(" ")
+          .toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+
+    if (sort === "name-asc") list.sort((a, b) => a.model.localeCompare(b.model));
+    else if (sort === "speed-desc") list.sort((a, b) => (b.speedNum || 0) - (a.speedNum || 0));
+    else if (sort === "power-asc") list.sort((a, b) => (a.powerNum ?? 999) - (b.powerNum ?? 999));
+    else list.sort((a, b) => Number(b.featured) - Number(a.featured));
+
+    return list;
+  }, [initialData.machines, category, search, power, feature, sort]);
+
+  const toggleCompare = (id: string) => {
+    setCompareIds((prev) => {
+      if (prev.includes(id)) {
+        showToast("Removed from comparison");
+        return prev.filter((x) => x !== id);
+      }
+      if (prev.length >= 4) {
+        showToast("You can compare up to 4 machines at once");
+        return prev;
+      }
+      showToast("Added to side-by-side comparison");
+      return [...prev, id];
+    });
+  };
+
+  const comparedMachines = useMemo(
+    () => compareIds.map((id) => initialData.machines.find((m) => m.id === id)).filter(Boolean) as Machine[],
+    [compareIds, initialData.machines]
+  );
+
+  const jumpToQuote = (m: Machine) => {
+    setQuoteMachine(`${m.model} — ${m.name}`);
+    document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
+  };
+
+  const jumpToCategory = (catId: string) => {
+    setCategory(catId);
+    document.getElementById("catalog")?.scrollIntoView({ behavior: "smooth" });
+  };
+
+  const resetFilters = () => {
+    setCategory("all");
+    setSearch("");
+    setPower("all");
+    setFeature("all");
+    setSort("featured");
+  };
+
+  const activeWorkflow =
+    initialData.workflow.find((w) => w.step === activeStep) || initialData.workflow[0];
+  const isFiltered = category !== "all" || search !== "" || power !== "all" || feature !== "all";
+
+  return (
+    <>
+      <Scene3D />
+
+      {/* ============================ HEADER ============================ */}
+      <header className="sticky top-0 z-40 h-[72px] border-b border-slate-200 bg-white/90 backdrop-blur-md">
+        <div className="mx-auto flex h-full max-w-[1320px] items-center justify-between gap-4 px-5">
+          <a href="#top" className="shrink-0" aria-label="Mark Device Home">
+            <img
+              src={resolveImageUrl("/images/pdf/mark-device-logo.jpg")}
+              alt="MARK DEVICE Complete Packaging Solution"
+              className="h-10 w-auto object-contain"
+            />
+          </a>
+
+          <nav className="hidden items-center gap-1 md:flex" aria-label="Primary">
+            {[
+              ["Categories", "#categories"],
+              ["Machines", "#catalog"],
+              ["Packing Line", "#workflow"],
+              ["Solutions", "#solutions"],
+              ["Contact", "#contact"]
+            ].map(([label, href]) => (
+              <a
+                key={href}
+                href={href}
+                className="rounded-md px-3.5 py-2 text-sm font-medium text-slate-600 transition hover:bg-slate-100 hover:text-slate-900"
+              >
+                {label}
+              </a>
+            ))}
+          </nav>
+
+          <div className="flex items-center gap-2.5">
+            <button
+              type="button"
+              onClick={() =>
+                compareIds.length > 0 ? setCompareOpen(true) : showToast("Select at least 1 machine to compare")
+              }
+              className={`inline-flex h-10 items-center gap-2 rounded-md border px-3 text-xs font-semibold transition ${
+                compareIds.length > 0
+                  ? "border-md-blue bg-md-blue-soft text-md-blue"
+                  : "border-slate-200 bg-white text-slate-600 hover:border-md-blue hover:text-md-blue"
+              }`}
+            >
+              <ArrowLeftRight className="h-3.5 w-3.5" />
+              <span className="hidden sm:inline">Compare</span>
+              <span className="inline-flex h-5 min-w-[20px] items-center justify-center rounded-full bg-md-orange px-1.5 text-[11px] font-bold text-white">
+                {compareIds.length}
+              </span>
+            </button>
+            <a
+              href="#contact"
+              className="hidden h-9 items-center rounded-md bg-md-orange px-4 text-xs font-semibold text-white transition hover:bg-md-orange-hover sm:inline-flex"
+            >
+              Request Quote
+            </a>
+            <button
+              type="button"
+              onClick={() => setMobileMenu((v) => !v)}
+              aria-label="Toggle Menu"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-slate-200 bg-white md:hidden"
+            >
+              <Menu className="h-5 w-5" />
+            </button>
+          </div>
+        </div>
+
+        {mobileMenu && (
+          <div className="border-b border-slate-200 bg-white px-5 pb-5 pt-2 shadow-xl md:hidden">
+            <div className="flex flex-col gap-1">
+              {[
+                ["Categories", "#categories"],
+                ["All Machines", "#catalog"],
+                ["7-Step Packing Line", "#workflow"],
+                ["Solutions", "#solutions"],
+                ["About & Contact", "#contact"]
+              ].map(([label, href]) => (
+                <a
+                  key={href}
+                  href={href}
+                  onClick={() => setMobileMenu(false)}
+                  className="rounded-md px-3 py-2.5 text-sm font-semibold text-slate-800 hover:bg-slate-100"
+                >
+                  {label}
+                </a>
+              ))}
+            </div>
+          </div>
+        )}
+      </header>
+
+      <main id="top" className="relative z-10">
+        {/* ============================ HERO ============================ */}
+        <section className="border-b-[3px] border-md-orange bg-gradient-to-b from-white/80 to-slate-100/70">
+          <div className="mx-auto grid max-w-[1320px] items-center gap-10 px-5 py-12 lg:grid-cols-[0.95fr_1.05fr] lg:py-16">
+            <div>
+              <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-md-orange-border bg-md-orange-soft px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-wider text-amber-800">
+                <span className="h-1.5 w-1.5 rounded-full bg-md-orange" />
+                One-Stop Packaging Machinery Importer
+              </div>
+              <h1 className="font-display text-4xl font-extrabold leading-[1.08] tracking-tight text-slate-900 sm:text-5xl">
+                Precision Packaging &amp; <span className="text-md-orange">Automatic Packing</span> Systems
+              </h1>
+              <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-600">
+                From high-speed horizontal flow wrappers and rotary premade pouch packers to robotic case erecting,
+                collaborative palletizing, and food processing lines — engineered for dependable 24/7 production.
+              </p>
+              <div className="mt-7 flex flex-wrap gap-3">
+                <a
+                  href="#catalog"
+                  className="inline-flex h-11 items-center gap-2 rounded-md bg-md-orange px-5 text-sm font-semibold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-md-orange-hover"
+                >
+                  <Search className="h-4 w-4" />
+                  Explore Machine Catalog
+                </a>
+                <a
+                  href="#workflow"
+                  className="inline-flex h-11 items-center rounded-md border border-slate-300 bg-white px-5 text-sm font-semibold text-slate-800 transition hover:border-slate-900"
+                >
+                  View 7-Step Packing Line
+                </a>
+              </div>
+
+              <div className="mt-10 grid grid-cols-2 gap-5 border-t border-slate-200 pt-6 sm:grid-cols-4">
+                <div>
+                  <strong className="block font-display text-2xl font-extrabold text-md-blue">
+                    {totalVariants}
+                  </strong>
+                  <span className="text-xs text-slate-500">Model Variants &amp; Configs</span>
+                </div>
+                <div>
+                  <strong className="block font-display text-2xl font-extrabold text-md-blue">8</strong>
+                  <span className="text-xs text-slate-500">Core Machinery Families</span>
+                </div>
+                <div>
+                  <strong className="block font-display text-2xl font-extrabold text-md-blue">
+                    500/min
+                  </strong>
+                  <span className="text-xs text-slate-500">Peak Flow-Wrap Speed</span>
+                </div>
+                <div>
+                  <strong className="block font-display text-2xl font-extrabold text-md-blue">2</strong>
+                  <span className="text-xs text-slate-500">India Offices · Kannur &amp; Mangalore</span>
+                </div>
+              </div>
+            </div>
+
+            <TiltCard maxDeg={4.5} className="hero-float rounded-2xl border border-slate-200 bg-white p-4">
+              <img
+                src={resolveImageUrl("/images/pdf/hero-line.jpg")}
+                alt="Mark Device automated packaging line"
+                className="w-full rounded-xl bg-white object-contain"
+              />
+            </TiltCard>
+          </div>
+        </section>
+
+        {/* ============================ CATEGORIES ============================ */}
+        <section id="categories" className="bg-white/75 py-16">
+          <div className="mx-auto max-w-[1320px] px-5">
+            <div className="mb-9 flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
+              <div>
+                <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-md-orange">
+                  <span className="h-0.5 w-4 bg-md-orange" /> Product Families
+                </span>
+                <h2 className="mt-2 font-display text-3xl font-extrabold tracking-tight text-slate-900">
+                  Browse by Machine Category
+                </h2>
+              </div>
+              <p className="max-w-md text-sm text-slate-500">
+                Select any category to filter the full technical catalog, compare models side-by-side, or inspect
+                multi-variant specifications.
+              </p>
+            </div>
+
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {initialData.categories.map((cat) => {
+                const cnt = countInCategory(cat.id);
+                const active = category === cat.id;
+                return (
+                  <TiltCard
+                    key={cat.id}
+                    onClick={() => jumpToCategory(cat.id)}
+                    className={`reveal-3d group cursor-pointer overflow-hidden rounded-xl border bg-white ${
+                      active ? "border-md-orange ring-2 ring-md-orange/20" : "border-slate-200 hover:border-md-orange"
+                    }`}
+                  >
+                    <div className="relative aspect-[16/10] border-b border-slate-200 bg-white p-2.5">
+                      <img
+                        src={resolveImageUrl(cat.image)}
+                        alt={cat.name}
+                        loading="lazy"
+                        className="h-full w-full object-contain transition duration-300 group-hover:scale-105"
+                      />
+                      <span className="absolute right-2.5 top-2.5 rounded-full bg-slate-900/80 px-2.5 py-0.5 text-[11px] font-semibold text-white">
+                        {cnt} {cnt === 1 ? "series" : "entries"}
+                      </span>
+                    </div>
+                    <div className="flex items-center justify-between gap-2 p-4">
+                      <div>
+                        <h3 className="font-display text-sm font-bold text-slate-900">{cat.shortName}</h3>
+                        <p className="text-xs text-slate-500">{cat.tagline}</p>
+                      </div>
+                      <span
+                        className={`inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full transition ${
+                          active
+                            ? "bg-md-orange text-white"
+                            : "bg-slate-100 text-slate-600 group-hover:bg-md-orange group-hover:text-white"
+                        }`}
+                      >
+                        <ChevronRight className="h-4 w-4" />
+                      </span>
+                    </div>
+                  </TiltCard>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+
+        {/* ============================ CATALOG ============================ */}
+        <section id="catalog" className="border-y border-slate-200 bg-slate-50/80 py-16">
+          <div className="mx-auto max-w-[1320px] px-5">
+            <div className="mb-8 flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
+              <div>
+                <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-md-orange">
+                  <span className="h-0.5 w-4 bg-md-orange" /> Technical Catalog · {initialData.catalogRef}
+                </span>
+                <h2 className="mt-2 font-display text-3xl font-extrabold tracking-tight text-slate-900">
+                  All Mark Device Machines
+                </h2>
+              </div>
+              <span
+                className={`rounded-full border px-3 py-1 font-mono text-[11px] font-semibold ${
+                  dataSource === "api"
+                    ? "border-emerald-200 bg-emerald-50 text-emerald-700"
+                    : "border-slate-200 bg-white text-slate-500"
+                }`}
+              >
+                {dataSource === "api" ? "Live: FastAPI + PostgreSQL" : "Catalog Snapshot Mode"}
+              </span>
+            </div>
+
+            {/* Filter Toolbar */}
+            <div className="mb-6 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+              <div className="flex flex-wrap items-center gap-3">
+                <div className="relative min-w-[240px] flex-1">
+                  <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                  <input
+                    type="text"
+                    value={search}
+                    onChange={(e) => setSearch(e.target.value)}
+                    placeholder="Search model or application (GDS210, SZ-580, vacuum, liquid, dumpling)..."
+                    className="h-10 w-full rounded-md border border-slate-200 bg-slate-50 pl-10 pr-9 text-sm outline-none transition focus:border-md-orange focus:bg-white focus:ring-2 focus:ring-md-orange/15"
+                  />
+                  {search && (
+                    <button
+                      type="button"
+                      onClick={() => setSearch("")}
+                      aria-label="Clear search"
+                      className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-full bg-slate-200 p-0.5 text-slate-600"
+                    >
+                      <X className="h-3.5 w-3.5" />
+                    </button>
+                  )}
+                </div>
+
+                <select
+                  value={power}
+                  onChange={(e) => setPower(e.target.value)}
+                  className="h-10 rounded-md border border-slate-200 bg-white px-3 text-xs font-medium text-slate-700"
+                >
+                  <option value="all">Power: All</option>
+                  <option value="220V">220V / 1Ph / 50Hz</option>
+                  <option value="380V">380V / 3Ph / 50Hz</option>
+                </select>
+
+                <select
+                  value={feature}
+                  onChange={(e) => setFeature(e.target.value)}
+                  className="h-10 rounded-md border border-slate-200 bg-white px-3 text-xs font-medium text-slate-700"
+                >
+                  <option value="all">Feature: All</option>
+                  <option value="Stainless steel">Stainless Steel Body</option>
+                  <option value="Box motion">Box Motion Sealing</option>
+                  <option value="Rotary motion">Rotary Motion Sealing</option>
+                  <option value="robot">Robotic / Cobot</option>
+                  <option value="Carbon steel">Carbon Steel Body</option>
+                </select>
+
+                <select
+                  value={sort}
+                  onChange={(e) => setSort(e.target.value)}
+                  className="h-10 rounded-md border border-slate-200 bg-white px-3 text-xs font-medium text-slate-700"
+                >
+                  <option value="featured">Sort: Featured</option>
+                  <option value="name-asc">Sort: Model A–Z</option>
+                  <option value="speed-desc">Sort: Speed (High→Low)</option>
+                  <option value="power-asc">Sort: Power (Low→High)</option>
+                </select>
+
+                <div className="inline-flex overflow-hidden rounded-md border border-slate-200 bg-slate-50">
+                  <button
+                    type="button"
+                    onClick={() => setView("grid")}
+                    title="Grid View"
+                    className={`inline-flex h-10 w-10 items-center justify-center ${
+                      view === "grid" ? "bg-white text-md-orange shadow-sm" : "text-slate-500"
+                    }`}
+                  >
+                    <LayoutGrid className="h-4 w-4" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setView("table")}
+                    title="Table View"
+                    className={`inline-flex h-10 w-10 items-center justify-center ${
+                      view === "table" ? "bg-white text-md-orange shadow-sm" : "text-slate-500"
+                    }`}
+                  >
+                    <List className="h-4 w-4" />
+                  </button>
+                </div>
+              </div>
+
+              <div className="mt-3.5 flex flex-wrap gap-2 border-t border-slate-200 pt-3.5">
+                <button
+                  type="button"
+                  onClick={() => setCategory("all")}
+                  className={`h-8 rounded-full border px-3 text-xs font-medium transition ${
+                    category === "all"
+                      ? "border-slate-900 bg-slate-900 text-white"
+                      : "border-slate-200 bg-white text-slate-600 hover:border-slate-400"
+                  }`}
+                >
+                  All Machines <span className="opacity-70">{countInCategory("all")}</span>
+                </button>
+                {initialData.categories.map((cat) => (
+                  <button
+                    key={cat.id}
+                    type="button"
+                    onClick={() => setCategory(cat.id)}
+                    className={`h-8 rounded-full border px-3 text-xs font-medium transition ${
+                      category === cat.id
+                        ? "border-slate-900 bg-slate-900 text-white"
+                        : "border-slate-200 bg-white text-slate-600 hover:border-slate-400"
+                    }`}
+                  >
+                    {cat.shortName} <span className="opacity-70">{countInCategory(cat.id)}</span>
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="mb-4 flex items-center justify-between text-xs text-slate-500">
+              <span>
+                Showing <strong className="text-slate-900">{filtered.length}</strong> of{" "}
+                <strong className="text-slate-900">{initialData.machines.length}</strong> catalog entries
+              </span>
+              {isFiltered && (
+                <button
+                  type="button"
+                  onClick={resetFilters}
+                  className="font-semibold text-md-orange hover:underline"
+                >
+                  Clear all filters
+                </button>
+              )}
+            </div>
+
+            {/* Empty State */}
+            {filtered.length === 0 ? (
+              <div className="rounded-2xl border border-dashed border-slate-300 bg-white py-16 text-center">
+                <h3 className="font-display text-lg font-bold text-slate-900">
+                  No machines match your filters
+                </h3>
+                <p className="mb-5 mt-1 text-sm text-slate-500">
+                  Try clearing your search or switching back to all categories.
+                </p>
+                <button
+                  type="button"
+                  onClick={resetFilters}
+                  className="h-9 rounded-md bg-md-orange px-4 text-xs font-semibold text-white"
+                >
+                  Reset All Filters
+                </button>
+              </div>
+            ) : view === "table" ? (
+              <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-sm">
+                <table className="w-full min-w-[820px] border-collapse text-left text-sm">
+                  <thead>
+                    <tr className="bg-md-dark text-[11px] font-bold uppercase tracking-wider text-white">
+                      <th className="px-4 py-3">Model</th>
+                      <th className="px-4 py-3">Machine</th>
+                      <th className="px-4 py-3">Category</th>
+                      <th className="px-4 py-3">Speed</th>
+                      <th className="px-4 py-3">Power</th>
+                      <th className="px-4 py-3">Supply</th>
+                      <th className="px-4 py-3">Weight</th>
+                      <th className="px-4 py-3 text-right">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {filtered.map((m) => {
+                      const sel = compareIds.includes(m.id);
+                      return (
+                        <tr key={m.id} className="border-b border-slate-100 hover:bg-slate-50">
+                          <td className="whitespace-nowrap px-4 py-3 font-mono font-bold text-md-blue">
+                            {m.model}
+                          </td>
+                          <td className="px-4 py-3">
+                            <button
+                              type="button"
+                              onClick={() => setSelectedMachine(m)}
+                              className="text-left font-semibold text-slate-900 hover:text-md-orange"
+                            >
+                              {m.name}
+                            </button>
+                          </td>
+                          <td className="px-4 py-3 text-slate-600">{getCategory(m.category)?.shortName}</td>
+                          <td className="px-4 py-3 font-mono text-xs">{m.speedLabel}</td>
+                          <td className="px-4 py-3 font-mono text-xs">{m.powerLabel}</td>
+                          <td className="px-4 py-3 font-mono text-xs">{m.powerSupply}</td>
+                          <td className="px-4 py-3 font-mono text-xs">{m.weightLabel}</td>
+                          <td className="whitespace-nowrap px-4 py-3 text-right">
+                            <button
+                              type="button"
+                              onClick={() => toggleCompare(m.id)}
+                              className={`h-8 rounded-md border px-2.5 text-xs font-semibold ${
+                                sel
+                                  ? "border-md-blue bg-md-blue text-white"
+                                  : "border-slate-200 text-slate-600 hover:border-md-blue"
+                              }`}
+                            >
+                              {sel ? "✓ Added" : "+ Compare"}
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => setSelectedMachine(m)}
+                              className="ml-2 h-8 rounded-md bg-md-orange px-3 text-xs font-semibold text-white hover:bg-md-orange-hover"
+                            >
+                              Specs
+                            </button>
+                          </td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
+            ) : (
+              <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                {filtered.map((m) => {
+                  const sel = compareIds.includes(m.id);
+                  return (
+                    <TiltCard
+                      key={m.id}
+                      className="reveal-3d flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white"
+                    >
+                      <div
+                        onClick={() => setSelectedMachine(m)}
+                        className="relative aspect-[16/10] cursor-pointer border-b border-slate-200 bg-white p-3"
+                      >
+                        <img
+                          src={resolveImageUrl(m.image)}
+                          alt={`${m.model} ${m.name}`}
+                          loading="lazy"
+                          className="h-full w-full object-contain transition duration-300"
+                        />
+                        <span className="absolute left-3 top-3 rounded-md bg-md-blue px-2.5 py-1 font-mono text-[11px] font-bold text-white shadow">
+                          {m.model}
+                        </span>
+                        {m.variants ? (
+                          <span className="absolute right-3 top-3 rounded-full bg-md-orange px-2 py-0.5 text-[11px] font-bold text-white">
+                            {m.variants} Models
+                          </span>
+                        ) : null}
+                        <span className="absolute bottom-2.5 left-3 rounded-full border border-slate-200 bg-white/95 px-2.5 py-0.5 text-[11px] font-semibold text-slate-600">
+                          {getCategory(m.category)?.shortName}
+                        </span>
+                      </div>
+
+                      <div className="flex flex-1 flex-col p-4">
+                        <h3
+                          onClick={() => setSelectedMachine(m)}
+                          className="cursor-pointer font-display text-base font-bold leading-snug text-slate-900 hover:text-md-orange"
+                        >
+                          {m.name}
+                        </h3>
+                        <p className="mb-3.5 mt-1.5 text-xs leading-relaxed text-slate-500">
+                          {m.summary}
+                        </p>
+
+                        <div className="mb-3.5 grid grid-cols-3 gap-2 rounded-md border border-slate-200 bg-slate-50 p-2.5">
+                          {[
+                            ["Speed", m.speedLabel],
+                            ["Power", m.powerLabel],
+                            ["Weight", m.weightLabel]
+                          ].map(([lbl, val]) => (
+                            <div key={lbl} className="min-w-0">
+                              <span className="block text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+                                {lbl}
+                              </span>
+                              <span className="block truncate font-mono text-[11px] font-semibold text-slate-900" title={val}>
+                                {val}
+                              </span>
+                            </div>
+                          ))}
+                        </div>
+
+                        <div className="mb-4 flex flex-wrap gap-1.5">
+                          {m.tags.slice(0, 3).map((t, i) => (
+                            <span
+                              key={t}
+                              className={`rounded px-2 py-0.5 text-[11px] font-medium ${
+                                i === 0 && m.featured
+                                  ? "bg-md-orange-soft text-amber-800"
+                                  : "bg-slate-100 text-slate-600"
+                              }`}
+                            >
+                              {t}
+                            </span>
+                          ))}
+                        </div>
+
+                        <div className="mt-auto flex items-center gap-2 border-t border-slate-200 pt-3">
+                          <button
+                            type="button"
+                            onClick={() => setSelectedMachine(m)}
+                            className="h-9 flex-1 rounded-md bg-slate-900 text-xs font-semibold text-white transition hover:bg-md-blue"
+                          >
+                            View Specifications
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => toggleCompare(m.id)}
+                            className={`h-9 rounded-md border px-3 text-xs font-semibold transition ${
+                              sel
+                                ? "border-md-blue bg-md-blue text-white"
+                                : "border-slate-200 bg-white text-slate-600 hover:border-md-blue hover:text-md-blue"
+                            }`}
+                          >
+                            {sel ? "✓ Added" : "+ Compare"}
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => jumpToQuote(m)}
+                            aria-label={`Request quote for ${m.model}`}
+                            className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-slate-200 bg-white text-slate-600 transition hover:border-md-orange hover:bg-md-orange-soft hover:text-md-orange"
+                          >
+                            <MessageSquare className="h-4 w-4" />
+                          </button>
+                        </div>
+                      </div>
+                    </TiltCard>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+        </section>
+
+        {/* ============================ 7-STEP WORKFLOW ============================ */}
+        <section id="workflow" className="bg-md-dark py-20 text-white">
+          <div className="mx-auto max-w-[1320px] px-5">
+            <div className="mb-9 flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
+              <div>
+                <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-md-orange">
+                  <span className="h-0.5 w-4 bg-md-orange" /> Turnkey Integration
+                </span>
+                <h2 className="mt-2 font-display text-3xl font-extrabold tracking-tight text-white">
+                  One-Stop 7-Step Automatic Packing Line
+                </h2>
+              </div>
+              <p className="max-w-md text-sm text-slate-300">
+                Click any station below to explore how Mark Device synchronizes primary wrapping, sorting,
+                cartoning, case packing, sealing, and palletizing.
+              </p>
+            </div>
+
+            <div className="mb-6 grid grid-cols-2 gap-2.5 sm:grid-cols-4 lg:grid-cols-7">
+              {initialData.workflow.map((w) => {
+                const active = w.step === activeStep;
+                return (
+                  <button
+                    key={w.step}
+                    type="button"
+                    onClick={() => setActiveStep(w.step)}
+                    className={`rounded-xl border p-3.5 text-left transition duration-200 hover:-translate-y-1 ${
+                      active
+                        ? "border-md-orange bg-gradient-to-b from-md-orange/25 to-md-dark-elevated shadow-lg"
+                        : "border-white/10 bg-md-dark-elevated hover:border-md-orange/50"
+                    }`}
+                  >
+                    <span
+                      className={`mb-2.5 inline-flex h-6 w-6 items-center justify-center rounded-full font-mono text-xs font-bold ${
+                        active ? "bg-md-orange text-white" : "bg-white/10 text-white"
+                      }`}
+                    >
+                      {w.step}
+                    </span>
+                    <span className="block font-mono text-[11px] text-orange-300">{w.code}</span>
+                    <span className="mt-0.5 block text-xs font-bold leading-snug text-white">{w.title}</span>
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="grid items-center gap-8 rounded-2xl border border-white/10 bg-md-dark-elevated p-6 lg:grid-cols-[1.1fr_0.9fr]">
+              <div className="aspect-[16/10] overflow-hidden rounded-xl bg-white p-4">
+                <img
+                  src={resolveImageUrl(activeWorkflow.image)}
+                  alt={activeWorkflow.title}
+                  className="h-full w-full object-contain"
+                />
+              </div>
+              <div>
+                <span className="text-xs font-bold uppercase tracking-widest text-md-orange">
+                  Stage {activeWorkflow.step} of 7 · {activeWorkflow.code}
+                </span>
+                <h3 className="mt-2 font-display text-2xl font-extrabold text-white">
+                  {activeWorkflow.title}
+                </h3>
+                <p className="mt-3 text-sm leading-relaxed text-slate-300">{activeWorkflow.desc}</p>
+                <div className="my-5 flex flex-wrap gap-2">
+                  {activeWorkflow.specs.map((sp) => (
+                    <span
+                      key={sp}
+                      className="rounded-md border border-white/15 bg-white/10 px-3 py-1.5 text-xs text-slate-100"
+                    >
+                      {sp}
+                    </span>
+                  ))}
+                </div>
+                <button
+                  type="button"
+                  onClick={() => jumpToCategory(activeWorkflow.category)}
+                  className="h-9 rounded-md bg-md-orange px-4 text-xs font-semibold text-white transition hover:bg-md-orange-hover"
+                >
+                  Browse Matching Machines
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ============================ SOLUTIONS & OPTIONS ============================ */}
+        <section id="solutions" className="bg-white/80 py-20">
+          <div className="mx-auto max-w-[1320px] px-5">
+            <div className="mb-9">
+              <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-md-orange">
+                <span className="h-0.5 w-4 bg-md-orange" /> Engineered Systems
+              </span>
+              <h2 className="mt-2 font-display text-3xl font-extrabold tracking-tight text-slate-900">
+                Automated Industry Solutions
+              </h2>
+            </div>
+
+            <TiltCard
+              maxDeg={3.5}
+              className="mb-10 grid items-center gap-8 rounded-2xl border border-slate-200 bg-slate-50 p-6 lg:grid-cols-[1.15fr_0.85fr]"
+            >
+              <div className="overflow-hidden rounded-xl border border-slate-200 bg-white p-2">
+                <img
+                  src={resolveImageUrl("/images/pdf/solution-bakery-line.jpg")}
+                  alt="Automated bakery packaging line"
+                  className="aspect-[16/9] w-full object-contain"
+                />
+              </div>
+              <div>
+                <span className="text-xs font-bold uppercase tracking-widest text-md-orange">
+                  Hot Sale Solutions
+                </span>
+                <h3 className="mt-2 font-display text-2xl font-extrabold text-slate-900">
+                  Automated Packaging Lines for Bakery &amp; Confectionery
+                </h3>
+                <p className="mt-3 text-sm leading-relaxed text-slate-600">
+                  High-efficiency multi-lane feeding, automatic deoxidizer insertion, tray loading, and
+                  synchronized horizontal flow wrapping engineered for continuous high-output plants.
+                </p>
+                <div className="my-5 flex flex-wrap gap-2">
+                  {[
+                    "Cakes with Deoxidizer",
+                    "Cakes with/without Tray",
+                    "Swiss Rolls",
+                    "Wafers",
+                    "Sandwich Biscuits",
+                    "Rice Rollers"
+                  ].map((chip, i) => (
+                    <span
+                      key={chip}
+                      className={`rounded px-2.5 py-1 text-xs font-medium ${
+                        i < 2 ? "bg-md-orange-soft text-amber-800" : "bg-white text-slate-700 border border-slate-200"
+                      }`}
+                    >
+                      {chip}
+                    </span>
+                  ))}
+                </div>
+                <a
+                  href="#contact"
+                  className="inline-flex h-10 items-center rounded-md bg-md-orange px-5 text-sm font-semibold text-white transition hover:bg-md-orange-hover"
+                >
+                  Discuss a Custom Line
+                </a>
+              </div>
+            </TiltCard>
+
+            <div className="mb-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {initialData.solutions.map((sol) => (
+                <TiltCard
+                  key={sol.title}
+                  className="reveal-3d overflow-hidden rounded-xl border border-slate-200 bg-white"
+                >
+                  <div className="aspect-[16/10] border-b border-slate-200 bg-white p-3">
+                    <img
+                      src={resolveImageUrl(sol.image)}
+                      alt={sol.title}
+                      loading="lazy"
+                      className="h-full w-full object-contain"
+                    />
+                  </div>
+                  <div className="p-5">
+                    <h4 className="font-display text-base font-bold text-slate-900">{sol.title}</h4>
+                    <p className="mt-1.5 text-sm text-slate-500">{sol.desc}</p>
+                    <span className="mt-3 inline-block text-[11px] font-bold uppercase tracking-wider text-md-blue">
+                      {sol.tag}
+                    </span>
+                  </div>
+                </TiltCard>
+              ))}
+            </div>
+
+            <h3 className="mb-4 flex items-center gap-2.5 font-display text-xl font-extrabold text-slate-900">
+              <span className="h-5 w-1 rounded bg-md-orange" />
+              Optional Configurations &amp; Auxiliary Equipment
+            </h3>
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-5">
+              {initialData.optionalConfigs.map((opt) => (
+                <TiltCard
+                  key={opt.name}
+                  maxDeg={7}
+                  className="flex flex-col items-center gap-2 rounded-xl border border-slate-200 bg-white p-3 text-center"
+                >
+                  <div className="aspect-[4/3] w-full overflow-hidden rounded-md bg-white">
+                    <img
+                      src={resolveImageUrl(opt.image)}
+                      alt={opt.name}
+                      loading="lazy"
+                      className="h-full w-full object-contain"
+                    />
+                  </div>
+                  <span className="text-xs font-semibold text-slate-800">{opt.name}</span>
+                </TiltCard>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ============================ ABOUT & CONTACT ============================ */}
+        <section id="contact" className="border-t border-slate-200 bg-slate-50/85 py-20">
+          <div className="mx-auto grid max-w-[1320px] items-start gap-10 px-5 lg:grid-cols-[0.95fr_1.05fr]">
+            <div>
+              <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-md-orange">
+                <span className="h-0.5 w-4 bg-md-orange" /> Mark Device · www.markdevice.com
+              </span>
+              <h2 className="mt-2 font-display text-3xl font-extrabold tracking-tight text-slate-900">
+                Import &amp; Export Packaging &amp; Food Processing Machinery
+              </h2>
+              <p className="mt-4 text-sm leading-relaxed text-slate-600">
+                Mark Device is your one-stop packaging machinery importer delivering complete automatic packing
+                systems — from standalone servo wrappers and VFFS units to full robotic end-of-line automation.
+              </p>
+
+              <div className="mt-7 space-y-3.5">
+                <div className="rounded-xl border border-slate-200 bg-white p-5">
+                  <span className="mb-2 inline-block rounded bg-md-blue-soft px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider text-md-blue">
+                    Head Office (HO)
+                  </span>
+                  <h4 className="font-display text-base font-bold text-slate-900">Mark Device — Kannur</h4>
+                  <p className="text-sm text-slate-500">
+                    Al-Noor Plaza, Bellard Road, Kannur - 670 001, Kerala, India
+                  </p>
+                </div>
+                <div className="rounded-xl border border-slate-200 bg-white p-5">
+                  <span className="mb-2 inline-block rounded bg-md-blue-soft px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider text-md-blue">
+                    Branch Office (Br.)
+                  </span>
+                  <h4 className="font-display text-base font-bold text-slate-900">Mark Device — Mangalore</h4>
+                  <p className="text-sm text-slate-500">
+                    Arfa Mirage Towers, Room No. 202, Morgans Gate, Juppu, Mangalore - 575 002, India
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <QuoteForm
+              machines={initialData.machines}
+              selectedMachine={quoteMachine}
+              onChangeMachine={setQuoteMachine}
+              onToast={showToast}
+            />
+          </div>
+        </section>
+      </main>
+
+      {/* ============================ FOOTER ============================ */}
+      <footer className="relative z-10 bg-md-dark pb-7 pt-14 text-slate-300">
+        <div className="mx-auto grid max-w-[1320px] gap-10 border-b border-white/10 px-5 pb-10 sm:grid-cols-2 lg:grid-cols-4">
+          <div>
+            <div className="inline-flex rounded-full bg-white px-3 py-1.5">
+              <img
+                src={resolveImageUrl("/images/pdf/mark-device-logo.jpg")}
+                alt="MARK DEVICE"
+                className="h-8 w-auto object-contain"
+              />
+            </div>
+            <p className="mt-4 max-w-xs text-xs leading-relaxed text-slate-400">
+              One-stop packaging machinery importer supplying horizontal, vertical, premade pouch, vacuum,
+              cartoning, robotic, and food processing systems.
+            </p>
+          </div>
+          <div>
+            <h4 className="mb-3 text-xs font-bold uppercase tracking-widest text-white">Categories</h4>
+            <ul className="space-y-2 text-xs">
+              {initialData.categories.map((cat) => (
+                <li key={cat.id}>
+                  <button
+                    type="button"
+                    onClick={() => jumpToCategory(cat.id)}
+                    className="hover:text-orange-400"
+                  >
+                    {cat.name}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <h4 className="mb-3 text-xs font-bold uppercase tracking-widest text-white">Quick Links</h4>
+            <ul className="space-y-2 text-xs">
+              <li><a href="#top" className="hover:text-orange-400">Home</a></li>
+              <li><a href="#catalog" className="hover:text-orange-400">Full Catalog</a></li>
+              <li><a href="#workflow" className="hover:text-orange-400">7-Step Packing Line</a></li>
+              <li><a href="#solutions" className="hover:text-orange-400">Automated Solutions</a></li>
+              <li><a href="#contact" className="hover:text-orange-400">Request a Quote</a></li>
+            </ul>
+          </div>
+          <div className="text-xs leading-relaxed">
+            <h4 className="mb-3 text-xs font-bold uppercase tracking-widest text-white">Offices</h4>
+            <p>
+              <strong className="text-white">HO:</strong> Al-Noor Plaza, Bellard Road, Kannur - 670 001, Kerala
+            </p>
+            <p className="mt-2">
+              <strong className="text-white">Br:</strong> Arfa Mirage Towers, Room 202, Morgans Gate, Juppu,
+              Mangalore - 575 002
+            </p>
+            <p className="mt-3 font-mono text-orange-400">www.markdevice.com</p>
+          </div>
+        </div>
+        <div className="mx-auto flex max-w-[1320px] flex-wrap items-center justify-between gap-3 px-5 pt-6 text-xs text-slate-500">
+          <span>&copy; {new Date().getFullYear()} MARK DEVICE. Complete Packaging Solution.</span>
+          <span>
+            Catalog Ref: <strong className="font-mono text-white">{initialData.catalogRef}</strong>
+          </span>
+        </div>
+      </footer>
+
+      {/* Floating Compare Bar */}
+      {compareIds.length > 0 && (
+        <div className="fixed bottom-5 left-1/2 z-40 flex w-[min(860px,calc(100%-32px))] -translate-x-1/2 flex-wrap items-center justify-between gap-3 rounded-xl border border-white/15 bg-md-dark px-5 py-3 text-white shadow-2xl">
+          <div>
+            <div className="mb-1 text-[10px] font-bold uppercase tracking-widest text-orange-400">
+              Side-by-Side Comparison (max 4)
+            </div>
+            <div className="flex flex-wrap gap-2">
+              {comparedMachines.map((m) => (
+                <span
+                  key={m.id}
+                  className="inline-flex items-center gap-1.5 rounded bg-white/10 px-2.5 py-1 font-mono text-xs"
+                >
+                  {m.model}
+                  <button
+                    type="button"
+                    onClick={() => toggleCompare(m.id)}
+                    className="text-white/70 hover:text-white"
+                  >
+                    &times;
+                  </button>
+                </span>
+              ))}
+            </div>
+          </div>
+          <div className="flex gap-2">
+            <button
+              type="button"
+              onClick={() => setCompareIds([])}
+              className="h-8 rounded-md border border-white/25 px-3 text-xs font-semibold hover:bg-white/10"
+            >
+              Clear
+            </button>
+            <button
+              type="button"
+              onClick={() => setCompareOpen(true)}
+              className="h-8 rounded-md bg-md-orange px-3.5 text-xs font-semibold hover:bg-md-orange-hover"
+            >
+              Compare Now
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* 3D Modals */}
+      <MachineModal
+        machine={selectedMachine}
+        category={selectedMachine ? getCategory(selectedMachine.category) : undefined}
+        isCompared={selectedMachine ? compareIds.includes(selectedMachine.id) : false}
+        onClose={() => setSelectedMachine(null)}
+        onToggleCompare={toggleCompare}
+        onRequestQuote={jumpToQuote}
+      />
+
+      <CompareModal
+        open={compareOpen}
+        machines={comparedMachines}
+        categories={initialData.categories}
+        onClose={() => setCompareOpen(false)}
+        onRequestQuote={jumpToQuote}
+      />
+
+      {/* Toast */}
+      {toast && (
+        <div className="fixed right-5 top-20 z-50 rounded-md bg-slate-900 px-4 py-2.5 text-xs font-semibold text-white shadow-xl">
+          {toast}
+        </div>
+      )}
+    </>
+  );
+}

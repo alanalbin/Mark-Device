@@ -1,0 +1,27 @@
+# Environment secrets (NEVER commit these)
+.env
+.env.local
+.env*.local
+backend/.env
+frontend/.env.local
+
+# Node / Next.js
+node_modules/
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+*.log
+
+# Python / FastAPI
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+backend/.venv/
+backend/venv/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

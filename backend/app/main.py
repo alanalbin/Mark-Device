@@ -1,0 +1,303 @@
+from contextlib import asynccontextmanager
+from typing import List, Optional
+
+from fastapi import Depends, FastAPI, File, Header, HTTPException, Query, UploadFile, status
+from fastapi.middleware.cors import CORSMiddleware
+from sqlalchemy import asc, desc, text
+from sqlalchemy.orm import Session
+
+from .config import get_settings
+from .database import Base, SessionLocal, engine, get_db
+from .models import Category, Machine, OptionalConfig, QuoteRequest, Solution, WorkflowStep
+from .schemas import (
+    CatalogPayload,
+    CategoryOut,
+    MachineBase,
+    MachineOut,
+    OptionalConfigOut,
+    QuoteCreate,
+    QuoteOut,
+    QuoteStatusUpdate,
+    SolutionOut,
+    WorkflowStepOut,
+)
+from .seed import seed_database
+from .supabase_storage import upload_bytes
+
+settings = get_settings()
+
+
+@asynccontextmanager
+async def lifespan(_: FastAPI):
+    Base.metadata.create_all(bind=engine)
+    if settings.AUTO_SEED:
+        with SessionLocal() as db:
+            seed_database(db, force=False)
+    yield
+
+
+app = FastAPI(
+    title=settings.APP_NAME,
+    description="REST API powering the MARK DEVICE Complete Packaging Solution catalog, Supabase Storage images, and PostgreSQL quote management.",
+    version="1.0.0",
+    lifespan=lifespan,
+)
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=settings.cors_origin_list,
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+
+def require_admin(x_admin_key: Optional[str] = Header(default=None)):
+    if not x_admin_key or x_admin_key != settings.ADMIN_API_KEY:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Invalid or missing X-Admin-Key header.",
+        )
+
+
+@app.get("/api/health", tags=["System"])
+def health_check(db: Session = Depends(get_db)):
+    try:
+        db.execute(text("SELECT 1"))
+        db_ok = True
+    except Exception as exc:  # pragma: no cover
+        raise HTTPException(status_code=503, detail=f"Database unavailable: {exc}")
+    return {
+        "status": "ok",
+        "service": settings.APP_NAME,
+        "catalogRef": settings.CATALOG_REF,
+        "database": "connected" if db_ok else "error",
+        "supabaseStorage": settings.supabase_enabled,
+    }
+
+
+@app.get("/api/catalog", response_model=CatalogPayload, tags=["Catalog"])
+def get_full_catalog(db: Session = Depends(get_db)):
+    categories = db.query(Category).order_by(asc(Category.sort_order)).all()
+    machines = db.query(Machine).order_by(desc(Machine.featured), asc(Machine.sort_order)).all()
+    workflow = db.query(WorkflowStep).order_by(asc(WorkflowStep.step)).all()
+    solutions = db.query(Solution).order_by(asc(Solution.sort_order)).all()
+    optional = db.query(OptionalConfig).order_by(asc(OptionalConfig.sort_order)).all()
+
+    return CatalogPayload(
+        catalogRef=settings.CATALOG_REF,
+        categories=[CategoryOut.model_validate(c) for c in categories],
+        machines=[MachineOut.from_orm_obj(m) for m in machines],
+        workflow=[
+            WorkflowStepOut(
+                step=w.step,
+                code=w.code,
+                title=w.title,
+                category=w.category_id,
+                image=w.image_url,
+                desc=w.description,
+                specs=w.specs or [],
+            )
+            for w in workflow
+        ],
+        solutions=[
+            SolutionOut(title=s.title, tag=s.tag, image=s.image_url, desc=s.description)
+            for s in solutions
+        ],
+        optionalConfigs=[OptionalConfigOut(name=o.name, image=o.image_url) for o in optional],
+    )
+
+
+@app.get("/api/categories", response_model=List[CategoryOut], tags=["Catalog"])
+def list_categories(db: Session = Depends(get_db)):
+    cats = db.query(Category).order_by(asc(Category.sort_order)).all()
+    return [CategoryOut.model_validate(c) for c in cats]
+
+
+@app.get("/api/machines", response_model=List[MachineOut], tags=["Machines"])
+def list_machines(
+    category: Optional[str] = Query(default=None),
+    q: Optional[str] = Query(default=None),
+    power: Optional[str] = Query(default=None),
+    feature: Optional[str] = Query(default=None),
+    sort: str = Query(default="featured", pattern="^(featured|name-asc|speed-desc|power-asc)$"),
+    db: Session = Depends(get_db),
+):
+    query = db.query(Machine)
+    if category and category != "all":
+        query = query.filter(Machine.category_id == category)
+    if power and power != "all":
+        query = query.filter(Machine.power_supply.ilike(f"%{power}%"))
+
+    rows = query.all()
+
+    if feature and feature != "all":
+        f_low = feature.lower()
+        filtered = []
+        for m in rows:
+            hay = " ".join([m.name, m.summary, m.pouch_type, *(m.tags or []), *(m.features or [])]).lower()
+            if f_low == "robot":
+                if "robot" in hay or "cobot" in hay or m.category_id == "robotics":
+                    filtered.append(m)
+            elif f_low in hay:
+                filtered.append(m)
+        rows = filtered
+
+    if q and q.strip():
+        needle = q.strip().lower()
+        rows = [
+            m
+            for m in rows
+            if needle
+            in " ".join(
+                [
+                    m.model,
+                    m.name,
+                    m.summary,
+                    m.pouch_type,
+                    m.power_supply,
+                    *(m.tags or []),
+                    *(m.features or []),
+                    *(m.spec_headers or []),
+                    *(" ".join(r) for r in (m.specs or [])),
+                ]
+            ).lower()
+        ]
+
+    if sort == "name-asc":
+        rows.sort(key=lambda m: m.model)
+    elif sort == "speed-desc":
+        rows.sort(key=lambda m: m.speed_num or 0, reverse=True)
+    elif sort == "power-asc":
+        rows.sort(key=lambda m: m.power_num if m.power_num is not None else 999)
+    else:
+        rows.sort(key=lambda m: (not m.featured, m.sort_order))
+
+    return [MachineOut.from_orm_obj(m) for m in rows]
+
+
+@app.get("/api/machines/{machine_id}", response_model=MachineOut, tags=["Machines"])
+def get_machine(machine_id: str, db: Session = Depends(get_db)):
+    m = db.get(Machine, machine_id)
+    if not m:
+        raise HTTPException(status_code=404, detail=f"Machine '{machine_id}' not found.")
+    return MachineOut.from_orm_obj(m)
+
+
+@app.post("/api/machines", response_model=MachineOut, status_code=201, tags=["Admin"], dependencies=[Depends(require_admin)])
+def create_machine(payload: MachineBase, db: Session = Depends(get_db)):
+    if db.get(Machine, payload.id):
+        raise HTTPException(status_code=409, detail=f"Machine '{payload.id}' already exists.")
+    if not db.get(Category, payload.category):
+        raise HTTPException(status_code=400, detail=f"Unknown category '{payload.category}'.")
+
+    m = Machine(
+        id=payload.id,
+        model=payload.model,
+        name=payload.name,
+        category_id=payload.category,
+        image_url=payload.image,
+        featured=payload.featured,
+        variants=payload.variants,
+        speed_num=payload.speedNum,
+        speed_label=payload.speedLabel,
+        power_num=payload.powerNum,
+        power_label=payload.powerLabel,
+        weight_label=payload.weightLabel,
+        power_supply=payload.powerSupply,
+        pouch_type=payload.pouchType,
+        summary=payload.summary,
+        features=payload.features,
+        tags=payload.tags,
+        spec_headers=payload.specHeaders,
+        specs=payload.specs,
+    )
+    db.add(m)
+    db.commit()
+    db.refresh(m)
+    return MachineOut.from_orm_obj(m)
+
+
+@app.put("/api/machines/{machine_id}", response_model=MachineOut, tags=["Admin"], dependencies=[Depends(require_admin)])
+def update_machine(machine_id: str, payload: MachineBase, db: Session = Depends(get_db)):
+    m = db.get(Machine, machine_id)
+    if not m:
+        raise HTTPException(status_code=404, detail=f"Machine '{machine_id}' not found.")
+    m.model = payload.model
+    m.name = payload.name
+    m.category_id = payload.category
+    m.image_url = payload.image
+    m.featured = payload.featured
+    m.variants = payload.variants
+    m.speed_num = payload.speedNum
+    m.speed_label = payload.speedLabel
+    m.power_num = payload.powerNum
+    m.power_label = payload.powerLabel
+    m.weight_label = payload.weightLabel
+    m.power_supply = payload.powerSupply
+    m.pouch_type = payload.pouchType
+    m.summary = payload.summary
+    m.features = payload.features
+    m.tags = payload.tags
+    m.spec_headers = payload.specHeaders
+    m.specs = payload.specs
+    db.commit()
+    db.refresh(m)
+    return MachineOut.from_orm_obj(m)
+
+
+@app.delete("/api/machines/{machine_id}", status_code=204, tags=["Admin"], dependencies=[Depends(require_admin)])
+def delete_machine(machine_id: str, db: Session = Depends(get_db)):
+    m = db.get(Machine, machine_id)
+    if not m:
+        raise HTTPException(status_code=404, detail=f"Machine '{machine_id}' not found.")
+    db.delete(m)
+    db.commit()
+
+
+@app.post("/api/quotes", response_model=QuoteOut, status_code=201, tags=["Quotes"])
+def create_quote_request(payload: QuoteCreate, db: Session = Depends(get_db)):
+    q = QuoteRequest(
+        name=payload.name.strip(),
+        company=payload.company.strip(),
+        phone=payload.phone.strip(),
+        email=payload.email.strip(),
+        machine_interest=payload.machine.strip(),
+        notes=payload.notes.strip(),
+        status="new",
+    )
+    db.add(q)
+    db.commit()
+    db.refresh(q)
+    return q
+
+
+@app.get("/api/quotes", response_model=List[QuoteOut], tags=["Admin"], dependencies=[Depends(require_admin)])
+def list_quote_requests(db: Session = Depends(get_db)):
+    return db.query(QuoteRequest).order_by(desc(QuoteRequest.created_at)).all()
+
+
+@app.patch("/api/quotes/{quote_id}", response_model=QuoteOut, tags=["Admin"], dependencies=[Depends(require_admin)])
+def update_quote_status(quote_id: int, payload: QuoteStatusUpdate, db: Session = Depends(get_db)):
+    q = db.get(QuoteRequest, quote_id)
+    if not q:
+        raise HTTPException(status_code=404, detail="Quote request not found.")
+    q.status = payload.status
+    db.commit()
+    db.refresh(q)
+    return q
+
+
+@app.post("/api/upload", tags=["Admin"], dependencies=[Depends(require_admin)])
+async def upload_machine_image(file: UploadFile = File(...), folder: str = Query(default="machines")):
+    if not settings.supabase_enabled:
+        raise HTTPException(
+            status_code=400,
+            detail="Supabase Storage is not configured. Add SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY.",
+        )
+    content = await file.read()
+    if len(content) > 10 * 1024 * 1024:
+        raise HTTPException(status_code=413, detail="Image must be under 10 MB.")
+    safe_name = (file.filename or "image.jpg").replace(" ", "-")
+    public_url = upload_bytes(f"{folder}/{safe_name}", content, file.content_type or "image/jpeg")
+    return {"url": public_url, "filename": safe_name}
