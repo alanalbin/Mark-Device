@@ -287,9 +287,9 @@ export default function AdminPage() {
         <TiltCard maxDeg={5} className="modal-dialog-3d relative z-10 w-full max-w-md rounded-2xl border border-slate-200 bg-white/95 p-8 shadow-2xl backdrop-blur-md">
           <div className="mb-6 flex flex-col items-center text-center">
             <img
-              src={resolveImageUrl("/images/pdf/mark-device-logo.jpg")}
+              src={resolveImageUrl("/images/pdf/mark-device-logo.png")}
               alt="MARK DEVICE"
-              className="mb-4 h-11 w-auto object-contain"
+              className="mb-4 h-12 w-auto max-w-[230px] object-contain"
             />
             <h1 className="font-display text-2xl font-extrabold text-slate-900">Admin Login</h1>
             <p className="mt-1 text-xs text-slate-500">Sign in with your Mark Device administrator credentials.</p>
@@ -369,9 +369,9 @@ export default function AdminPage() {
           <div className="flex items-center gap-3">
             <Link href="/" className="shrink-0">
               <img
-                src={resolveImageUrl("/images/pdf/mark-device-logo.jpg")}
+                src={resolveImageUrl("/images/pdf/mark-device-logo.png")}
                 alt="MARK DEVICE"
-                className="h-8 w-auto object-contain"
+                className="h-9 w-auto max-w-[170px] object-contain"
               />
             </Link>
             <span className="rounded bg-md-blue px-2 py-0.5 font-mono text-[11px] font-bold text-white">

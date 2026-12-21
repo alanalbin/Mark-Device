@@ -4,13 +4,24 @@ import { useEffect, useMemo, useState } from "react";
 import {
   ArrowLeftRight,
   ChevronRight,
+  Cpu,
+  Factory,
+  Gauge,
+  Headphones,
+  Layers,
   LayoutGrid,
   List,
   Lock,
   Menu,
   MessageSquare,
+  Package,
   Search,
-  X
+  Settings2,
+  ShieldCheck,
+  Wheat,
+  Wrench,
+  X,
+  Zap
 } from "lucide-react";
 import type { CatalogPayload, Machine } from "@/lib/types";
 import { resolveImageUrl } from "@/lib/api";
@@ -183,11 +194,11 @@ export default function CatalogApp({ initialData, dataSource }: CatalogAppProps)
       {/* ============================ HEADER (OBSIDIAN LUXURY GLASS) ============================ */}
       <header className="sticky top-0 z-40 h-[72px] border-b border-white/10 bg-md-dark/90 backdrop-blur-xl">
         <div className="mx-auto flex h-full max-w-[1320px] items-center justify-between gap-4 px-5">
-          <a href="#top" className="inline-flex shrink-0 rounded-full bg-white px-3 py-1" aria-label="Mark Device Home">
+          <a href="#top" className="inline-flex shrink-0 items-center rounded-full bg-white px-4 py-1.5 shadow-sm" aria-label="Mark Device Home">
             <img
-              src={resolveImageUrl("/images/pdf/mark-device-logo.jpg")}
+              src={resolveImageUrl("/images/pdf/mark-device-logo.png")}
               alt="MARK DEVICE Complete Packaging Solution"
-              className="h-8 w-auto object-contain"
+              className="h-8 w-auto max-w-[165px] object-contain"
             />
           </a>
 
@@ -894,7 +905,163 @@ export default function CatalogApp({ initialData, dataSource }: CatalogAppProps)
         </section>
 
         {/* ============================ ABOUT & CONTACT ============================ */}
-        <section id="contact" className="border-t border-slate-200 bg-slate-50/85 py-20">
+        <section id="industries" className="border-t border-stone-200 bg-md-porcelain/90 py-20">
+          <div className="mx-auto max-w-[1320px] px-5">
+            <div className="mb-10 flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
+              <div>
+                <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-md-orange">
+                  <span className="h-0.5 w-4 bg-md-orange" /> Industries We Serve
+                </span>
+                <h2 className="mt-2 font-display text-3xl font-extrabold tracking-tight text-slate-900">
+                  Packaging Solutions Across Every Sector
+                </h2>
+              </div>
+              <p className="max-w-md text-sm text-slate-500">
+                Click any industry below to filter matching Mark Device machines directly inside the catalog.
+              </p>
+            </div>
+
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {[
+                {
+                  title: "Bakery & Confectionery",
+                  items: "Cakes, Swiss rolls, wafers, biscuits, sliced toast",
+                  icon: Wheat,
+                  cat: "horizontal",
+                  q: ""
+                },
+                {
+                  title: "Snacks, Nuts & Grains",
+                  items: "Chips, mixed nuts, pulses, spices, tea, dry foods",
+                  icon: Package,
+                  cat: "premade",
+                  q: ""
+                },
+                {
+                  title: "Liquids, Sauces & Pastes",
+                  items: "Oils, condiments, high-viscosity fluids (1 ml – 5 kg)",
+                  icon: Gauge,
+                  cat: "vertical",
+                  q: "liquid"
+                },
+                {
+                  title: "Frozen Food & Seafood",
+                  items: "Dumplings, siumai, wontons, shrimp peeling lines",
+                  icon: Layers,
+                  cat: "food",
+                  q: ""
+                },
+                {
+                  title: "Vacuum & Extended Shelf-Life",
+                  items: "Nylon, foil, deoxidizer & desiccant sachet packing",
+                  icon: ShieldCheck,
+                  cat: "vacuum",
+                  q: ""
+                },
+                {
+                  title: "Cartoning & End-of-Line Logistics",
+                  items: "Folding cartons, case erecting, robotic sorting & palletizing",
+                  icon: Factory,
+                  cat: "robotics",
+                  q: ""
+                }
+              ].map((ind) => {
+                const Icon = ind.icon;
+                return (
+                  <TiltCard
+                    key={ind.title}
+                    onClick={() => {
+                      setCategory(ind.cat);
+                      setSearch(ind.q);
+                      document.getElementById("catalog")?.scrollIntoView({ behavior: "smooth" });
+                    }}
+                    className="reveal-3d group cursor-pointer rounded-2xl border border-stone-200 bg-white p-6 transition hover:border-md-orange"
+                  >
+                    <div className="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-md-dark text-md-gold transition group-hover:bg-md-orange group-hover:text-white">
+                      <Icon className="h-5 w-5" />
+                    </div>
+                    <h3 className="font-display text-base font-bold text-slate-900">{ind.title}</h3>
+                    <p className="mt-1.5 text-sm text-slate-500">{ind.items}</p>
+                    <span className="mt-4 inline-flex items-center gap-1 text-xs font-bold text-md-blue group-hover:text-md-orange">
+                      View Machines <ChevronRight className="h-3.5 w-3.5" />
+                    </span>
+                  </TiltCard>
+                );
+              })}
+            </div>
+
+            {/* Why Choose Mark Device */}
+            <div className="mt-16 rounded-3xl bg-md-dark p-8 text-white shadow-2xl sm:p-10">
+              <div className="mb-8 max-w-2xl">
+                <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-md-gold">
+                  <span className="h-0.5 w-4 bg-md-gold" /> Why Choose Mark Device
+                </span>
+                <h3 className="mt-2 font-display text-2xl font-extrabold sm:text-3xl">
+                  Engineered for Reliability, Hygiene &amp; Output
+                </h3>
+              </div>
+
+              <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+                {[
+                  {
+                    icon: Cpu,
+                    title: "Servo & PLC Automation",
+                    desc: "Digital control over sealing temperature, pouch length, print registration, and line speed."
+                  },
+                  {
+                    icon: ShieldCheck,
+                    title: "304 Stainless Build",
+                    desc: "Corrosion-resistant, food-grade construction engineered for easy sanitation and durability."
+                  },
+                  {
+                    icon: Wrench,
+                    title: "Custom Line Integration",
+                    desc: "Configured around your bag sizes, multi-head weighers, fillers, and factory footprint."
+                  },
+                  {
+                    icon: Headphones,
+                    title: "Dedicated India Support",
+                    desc: "Direct consultation and technical assistance from Kannur (HO) and Mangalore (Br.)."
+                  }
+                ].map((item) => {
+                  const Icon = item.icon;
+                  return (
+                    <div key={item.title} className="rounded-2xl border border-white/10 bg-md-dark-elevated p-5">
+                      <Icon className="mb-3 h-5 w-5 text-md-gold" />
+                      <h4 className="font-display text-sm font-bold text-white">{item.title}</h4>
+                      <p className="mt-1.5 text-xs leading-relaxed text-slate-400">{item.desc}</p>
+                    </div>
+                  );
+                })}
+              </div>
+
+              {/* 5-Stage Core Machine Architecture */}
+              <div className="mt-10 border-t border-white/10 pt-8">
+                <div className="mb-5 flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-slate-400">
+                  <Settings2 className="h-4 w-4 text-md-orange" />
+                  Core Machine Architecture
+                </div>
+                <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+                  {[
+                    ["01", "Feeding System", "Powders, granules, liquids, biscuits, or trayed items via weigher or conveyor."],
+                    ["02", "Forming & Filling", "Automatic pouch forming/opening with accurate dosing and minimal waste."],
+                    ["03", "PLC Control Panel", "Touchscreen HMI managing recipes, speeds, alarms, and heat zones."],
+                    ["04", "Sealing Mechanism", "Rotary, box-motion, or vacuum sealing for airtight, leak-proof packs."],
+                    ["05", "Drive & Electrical", "Energy-efficient servo drives on 220V 1Ph or 380V 3Ph supplies."]
+                  ].map(([num, title, desc]) => (
+                    <div key={num} className="rounded-xl border border-white/10 bg-white/[0.03] p-4">
+                      <span className="font-mono text-xs font-bold text-md-orange">{num}</span>
+                      <h5 className="mt-1 text-sm font-bold text-white">{title}</h5>
+                      <p className="mt-1 text-[11px] leading-relaxed text-slate-400">{desc}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="contact" className="border-t border-slate-200 bg-white/85 py-20">
           <div className="mx-auto grid max-w-[1320px] items-start gap-10 px-5 lg:grid-cols-[0.95fr_1.05fr]">
             <div>
               <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-md-orange">
@@ -944,11 +1111,11 @@ export default function CatalogApp({ initialData, dataSource }: CatalogAppProps)
       <footer className="relative z-10 bg-md-dark pb-7 pt-14 text-slate-300">
         <div className="mx-auto grid max-w-[1320px] gap-10 border-b border-white/10 px-5 pb-10 sm:grid-cols-2 lg:grid-cols-4">
           <div>
-            <div className="inline-flex rounded-full bg-white px-3 py-1.5">
+            <div className="inline-flex rounded-full bg-white px-4 py-2 shadow-sm">
               <img
-                src={resolveImageUrl("/images/pdf/mark-device-logo.jpg")}
+                src={resolveImageUrl("/images/pdf/mark-device-logo.png")}
                 alt="MARK DEVICE"
-                className="h-8 w-auto object-contain"
+                className="h-8 w-auto max-w-[165px] object-contain"
               />
             </div>
             <p className="mt-4 max-w-xs text-xs leading-relaxed text-slate-400">
@@ -1078,6 +1245,18 @@ export default function CatalogApp({ initialData, dataSource }: CatalogAppProps)
         <div className="fixed right-5 top-20 z-50 rounded-md bg-slate-900 px-4 py-2.5 text-xs font-semibold text-white shadow-xl">
           {toast}
         </div>
+      )}
+
+      {/* Floating Quick-Quote Action Button */}
+      {compareIds.length === 0 && (
+        <a
+          href="#contact"
+          aria-label="Quick Quote Inquiry"
+          className="fixed bottom-5 right-5 z-30 inline-flex items-center gap-2 rounded-full border border-md-gold/40 bg-md-dark px-4 py-2.5 text-xs font-bold text-white shadow-2xl transition hover:-translate-y-0.5 hover:bg-md-orange"
+        >
+          <Zap className="h-3.5 w-3.5 text-md-gold" />
+          Quick Quote
+        </a>
       )}
     </>
   );
