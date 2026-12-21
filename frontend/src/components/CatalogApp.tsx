@@ -1020,9 +1020,17 @@ export default function CatalogApp({ initialData, dataSource }: CatalogAppProps)
         </div>
         <div className="mx-auto flex max-w-[1320px] flex-wrap items-center justify-between gap-3 px-5 pt-6 text-xs text-slate-500">
           <span>&copy; {new Date().getFullYear()} MARK DEVICE. Complete Packaging Solution.</span>
-          <span>
-            Catalog Ref: <strong className="font-mono text-white">{initialData.catalogRef}</strong>
-          </span>
+          <div className="flex items-center gap-4">
+            <span>
+              Catalog Ref: <strong className="font-mono text-white">{initialData.catalogRef}</strong>
+            </span>
+            <a
+              href="/admin"
+              className="rounded border border-white/15 px-2.5 py-1 font-semibold text-slate-300 transition hover:border-md-orange hover:text-white"
+            >
+              Admin
+            </a>
+          </div>
         </div>
       </footer>
 

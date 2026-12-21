@@ -16,8 +16,10 @@ class Settings(BaseSettings):
     # CORS
     CORS_ORIGINS: str = "http://localhost:3000,http://127.0.0.1:3000"
 
-    # Admin key for mutations / reading quote leads
+    # Admin auth (set in Render / Vercel Environment Variables — never commit plaintext passwords)
     ADMIN_API_KEY: str = "dev-admin-key-change-me"
+    ADMIN_EMAIL: str = ""
+    ADMIN_PASSWORD: str = ""
 
     # Supabase Storage configuration
     SUPABASE_URL: str = ""

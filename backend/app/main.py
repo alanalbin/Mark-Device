@@ -6,10 +6,13 @@ from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import asc, desc, text
 from sqlalchemy.orm import Session
 
+from .auth import create_admin_token, verify_admin_credentials, verify_admin_token
 from .config import get_settings
 from .database import Base, SessionLocal, engine, get_db
 from .models import Category, Machine, OptionalConfig, QuoteRequest, Solution, WorkflowStep
 from .schemas import (
+    AdminLoginRequest,
+    AdminLoginResponse,
     CatalogPayload,
     CategoryOut,
     MachineBase,
@@ -52,12 +55,46 @@ app.add_middleware(
 )
 
 
-def require_admin(x_admin_key: Optional[str] = Header(default=None)):
-    if not x_admin_key or x_admin_key != settings.ADMIN_API_KEY:
+def require_admin(
+    authorization: Optional[str] = Header(default=None),
+    x_admin_key: Optional[str] = Header(default=None),
+):
+    # Accept signed Bearer token from /api/admin/login
+    if authorization and authorization.lower().startswith("bearer "):
+        token = authorization[7:].strip()
+        payload = verify_admin_token(token)
+        if payload:
+            return payload
+
+    # Also accept legacy X-Admin-Key for CLI / Swagger usage
+    if x_admin_key and x_admin_key == settings.ADMIN_API_KEY:
+        return {"sub": "api-key", "role": "admin"}
+
+    raise HTTPException(
+        status_code=status.HTTP_401_UNAUTHORIZED,
+        detail="Unauthorized. Please sign in at /admin.",
+    )
+
+
+@app.post("/api/admin/login", response_model=AdminLoginResponse, tags=["Admin Auth"])
+def admin_login(payload: AdminLoginRequest):
+    if not settings.ADMIN_EMAIL.strip() or not settings.ADMIN_PASSWORD:
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail="Admin credentials are not configured on the server. Set ADMIN_EMAIL and ADMIN_PASSWORD in environment variables.",
+        )
+    if not verify_admin_credentials(payload.email, payload.password):
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
-            detail="Invalid or missing X-Admin-Key header.",
+            detail="Invalid email or password.",
         )
+    token, exp = create_admin_token(payload.email)
+    return AdminLoginResponse(token=token, email=payload.email.strip().lower(), expiresAt=exp)
+
+
+@app.get("/api/admin/me", tags=["Admin Auth"])
+def admin_me(user: dict = Depends(require_admin)):
+    return {"email": user.get("sub", "admin"), "role": user.get("role", "admin")}
 
 
 @app.get("/api/health", tags=["System"])

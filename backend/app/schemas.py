@@ -119,3 +119,14 @@ class QuoteOut(BaseModel):
     notes: str
     status: str
     created_at: datetime
+
+
+class AdminLoginRequest(BaseModel):
+    email: str = Field(..., min_length=3, max_length=180)
+    password: str = Field(..., min_length=1, max_length=200)
+
+
+class AdminLoginResponse(BaseModel):
+    token: str
+    email: str
+    expiresAt: int
