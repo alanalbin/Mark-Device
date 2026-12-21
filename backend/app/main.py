@@ -16,7 +16,9 @@ from .schemas import (
     CatalogPayload,
     CategoryOut,
     MachineBase,
+    MachineLatestUpdate,
     MachineOut,
+    MachineVisibilityUpdate,
     OptionalConfigOut,
     QuoteCreate,
     QuoteOut,
@@ -30,12 +32,29 @@ from .supabase_storage import upload_bytes
 settings = get_settings()
 
 
+def _ensure_machine_columns():
+    """Safely add new boolean columns on existing PostgreSQL databases without losing data."""
+    dialect = engine.dialect.name
+    with engine.begin() as conn:
+        if dialect == "postgresql":
+            conn.execute(text("ALTER TABLE machines ADD COLUMN IF NOT EXISTS is_hidden BOOLEAN NOT NULL DEFAULT FALSE"))
+            conn.execute(text("ALTER TABLE machines ADD COLUMN IF NOT EXISTS is_latest BOOLEAN NOT NULL DEFAULT FALSE"))
+        # Mark SZ-580 as default latest machine if none is marked yet
+        count_latest = conn.execute(text("SELECT COUNT(*) FROM machines WHERE is_latest = TRUE")).scalar() or 0
+        if count_latest == 0:
+            conn.execute(text("UPDATE machines SET is_latest = TRUE WHERE id = 'SZ-580'"))
+
+
 @asynccontextmanager
 async def lifespan(_: FastAPI):
     Base.metadata.create_all(bind=engine)
     if settings.AUTO_SEED:
         with SessionLocal() as db:
             seed_database(db, force=False)
+    try:
+        _ensure_machine_columns()
+    except Exception:
+        pass
     yield
 
 
@@ -114,9 +133,24 @@ def health_check(db: Session = Depends(get_db)):
 
 
 @app.get("/api/catalog", response_model=CatalogPayload, tags=["Catalog"])
-def get_full_catalog(db: Session = Depends(get_db)):
+def get_full_catalog(
+    include_hidden: bool = Query(default=False),
+    authorization: Optional[str] = Header(default=None),
+    x_admin_key: Optional[str] = Header(default=None),
+    db: Session = Depends(get_db),
+):
+    allow_hidden = False
+    if include_hidden:
+        if authorization and authorization.lower().startswith("bearer ") and verify_admin_token(authorization[7:].strip()):
+            allow_hidden = True
+        elif x_admin_key and x_admin_key == settings.ADMIN_API_KEY:
+            allow_hidden = True
+
     categories = db.query(Category).order_by(asc(Category.sort_order)).all()
-    machines = db.query(Machine).order_by(desc(Machine.featured), asc(Machine.sort_order)).all()
+    m_query = db.query(Machine)
+    if not allow_hidden:
+        m_query = m_query.filter(Machine.is_hidden.is_(False))
+    machines = m_query.order_by(desc(Machine.is_latest), desc(Machine.featured), asc(Machine.sort_order)).all()
     workflow = db.query(WorkflowStep).order_by(asc(WorkflowStep.step)).all()
     solutions = db.query(Solution).order_by(asc(Solution.sort_order)).all()
     optional = db.query(OptionalConfig).order_by(asc(OptionalConfig.sort_order)).all()
@@ -160,7 +194,7 @@ def list_machines(
     sort: str = Query(default="featured", pattern="^(featured|name-asc|speed-desc|power-asc)$"),
     db: Session = Depends(get_db),
 ):
-    query = db.query(Machine)
+    query = db.query(Machine).filter(Machine.is_hidden.is_(False))
     if category and category != "all":
         query = query.filter(Machine.category_id == category)
     if power and power != "all":
@@ -235,6 +269,8 @@ def create_machine(payload: MachineBase, db: Session = Depends(get_db)):
         category_id=payload.category,
         image_url=payload.image,
         featured=payload.featured,
+        is_hidden=payload.isHidden,
+        is_latest=payload.isLatest,
         variants=payload.variants,
         speed_num=payload.speedNum,
         speed_label=payload.speedLabel,
@@ -265,6 +301,8 @@ def update_machine(machine_id: str, payload: MachineBase, db: Session = Depends(
     m.category_id = payload.category
     m.image_url = payload.image
     m.featured = payload.featured
+    m.is_hidden = payload.isHidden
+    m.is_latest = payload.isLatest
     m.variants = payload.variants
     m.speed_num = payload.speedNum
     m.speed_label = payload.speedLabel
@@ -290,6 +328,31 @@ def delete_machine(machine_id: str, db: Session = Depends(get_db)):
         raise HTTPException(status_code=404, detail=f"Machine '{machine_id}' not found.")
     db.delete(m)
     db.commit()
+
+
+@app.patch("/api/machines/{machine_id}/visibility", response_model=MachineOut, tags=["Admin"], dependencies=[Depends(require_admin)])
+def toggle_machine_visibility(machine_id: str, payload: MachineVisibilityUpdate, db: Session = Depends(get_db)):
+    m = db.get(Machine, machine_id)
+    if not m:
+        raise HTTPException(status_code=404, detail=f"Machine '{machine_id}' not found.")
+    m.is_hidden = payload.isHidden
+    db.commit()
+    db.refresh(m)
+    return MachineOut.from_orm_obj(m)
+
+
+@app.patch("/api/machines/{machine_id}/latest", response_model=MachineOut, tags=["Admin"], dependencies=[Depends(require_admin)])
+def set_machine_latest(machine_id: str, payload: MachineLatestUpdate, db: Session = Depends(get_db)):
+    m = db.get(Machine, machine_id)
+    if not m:
+        raise HTTPException(status_code=404, detail=f"Machine '{machine_id}' not found.")
+    if payload.isLatest:
+        # Keep a single spotlight "latest" machine cleanly highlighted
+        db.query(Machine).update({Machine.is_latest: False})
+    m.is_latest = payload.isLatest
+    db.commit()
+    db.refresh(m)
+    return MachineOut.from_orm_obj(m)
 
 
 @app.post("/api/quotes", response_model=QuoteOut, status_code=201, tags=["Quotes"])

@@ -6,15 +6,17 @@ const config: Config = {
     extend: {
       colors: {
         md: {
-          orange: "#ea620b",
-          "orange-hover": "#d15306",
-          "orange-soft": "#fff4ec",
-          "orange-border": "#f8cca8",
-          blue: "#13398b",
-          "blue-deep": "#0b245c",
-          "blue-soft": "#eef3fc",
-          dark: "#0c1424",
-          "dark-elevated": "#141f35"
+          orange: "#d96a1b",
+          "orange-hover": "#bf5912",
+          "orange-soft": "#fcf2e8",
+          "orange-border": "#efd2b6",
+          gold: "#e9a65c",
+          blue: "#183e94",
+          "blue-deep": "#0b1e4a",
+          "blue-soft": "#eef2fb",
+          dark: "#070a10",
+          "dark-elevated": "#0e1420",
+          porcelain: "#f6f5f2"
         }
       },
       fontFamily: {
@@ -23,8 +25,8 @@ const config: Config = {
         mono: ["var(--font-jetbrains)", "ui-monospace", "monospace"]
       },
       boxShadow: {
-        card: "0 2px 10px rgba(15, 23, 42, 0.05)",
-        "card-hover": "0 22px 48px rgba(15, 23, 42, 0.14), 0 4px 12px rgba(234, 98, 11, 0.08)"
+        card: "0 2px 12px rgba(7, 10, 16, 0.05)",
+        "card-hover": "0 24px 52px rgba(7, 10, 16, 0.14), 0 4px 14px rgba(217, 106, 27, 0.10)"
       }
     }
   },

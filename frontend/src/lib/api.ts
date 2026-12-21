@@ -145,8 +145,10 @@ export async function updateAdminQuoteStatus(
   return res.json();
 }
 
-export async function fetchClientCatalog(): Promise<{ categories: Category[]; machines: Machine[] }> {
-  const res = await fetch(clientApiUrl("/api/catalog"), { cache: "no-store" });
+export async function fetchClientCatalog(adminToken?: string): Promise<{ categories: Category[]; machines: Machine[] }> {
+  const path = adminToken ? "/api/catalog?include_hidden=true" : "/api/catalog";
+  const headers: HeadersInit = adminToken ? { Authorization: `Bearer ${adminToken}` } : {};
+  const res = await fetch(clientApiUrl(path), { headers, cache: "no-store" });
   if (!res.ok) throw new Error(`Failed to fetch catalog (${res.status})`);
   const data = (await res.json()) as CatalogPayload;
   return { categories: data.categories, machines: data.machines };
@@ -204,5 +206,39 @@ export async function uploadAdminImage(token: string, file: File): Promise<{ url
     const data = await res.json().catch(() => ({}));
     throw new Error(data?.detail || `Upload failed (${res.status})`);
   }
+  return res.json();
+}
+
+export async function setAdminMachineVisibility(
+  token: string,
+  machineId: string,
+  isHidden: boolean
+): Promise<Machine> {
+  const res = await fetch(clientApiUrl(`/api/machines/${encodeURIComponent(machineId)}/visibility`), {
+    method: "PATCH",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${token}`
+    },
+    body: JSON.stringify({ isHidden })
+  });
+  if (!res.ok) throw new Error(`Failed to update visibility (${res.status})`);
+  return res.json();
+}
+
+export async function setAdminMachineLatest(
+  token: string,
+  machineId: string,
+  isLatest: boolean
+): Promise<Machine> {
+  const res = await fetch(clientApiUrl(`/api/machines/${encodeURIComponent(machineId)}/latest`), {
+    method: "PATCH",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${token}`
+    },
+    body: JSON.stringify({ isLatest })
+  });
+  if (!res.ok) throw new Error(`Failed to update latest spotlight (${res.status})`);
   return res.json();
 }

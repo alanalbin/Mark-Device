@@ -28,6 +28,8 @@ class Machine(Base):
     image_url: Mapped[str] = mapped_column(Text, nullable=False)
 
     featured: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False)
+    is_hidden: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False, index=True)
+    is_latest: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False, index=True)
     variants: Mapped[int | None] = mapped_column(Integer, nullable=True)
 
     speed_num: Mapped[float | None] = mapped_column(Float, nullable=True)

@@ -16,6 +16,7 @@ import type { CatalogPayload, Machine } from "@/lib/types";
 import { resolveImageUrl } from "@/lib/api";
 import Scene3D from "./Scene3D";
 import TiltCard from "./TiltCard";
+import LatestSpotlight from "./LatestSpotlight";
 import AppleShowcase from "./AppleShowcase";
 import MachineModal from "./MachineModal";
 import CompareModal from "./CompareModal";
@@ -40,23 +41,22 @@ export default function CatalogApp({ initialData, dataSource }: CatalogAppProps)
   const [mobileMenu, setMobileMenu] = useState(false);
   const [quoteMachine, setQuoteMachine] = useState("General Inquiry / Complete Packaging Line");
   const [toast, setToast] = useState<string | null>(null);
-  const [heroScrollY, setHeroScrollY] = useState(0);
 
-  useEffect(() => {
-    let raf = 0;
-    const onScroll = () => {
-      if (raf) return;
-      raf = requestAnimationFrame(() => {
-        setHeroScrollY(Math.min(720, window.scrollY));
-        raf = 0;
-      });
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => {
-      if (raf) cancelAnimationFrame(raf);
-      window.removeEventListener("scroll", onScroll);
-    };
-  }, []);
+  // Exclude any machine marked hidden (double-safety on client)
+  const visibleMachines = useMemo(
+    () => initialData.machines.filter((m) => !m.isHidden),
+    [initialData.machines]
+  );
+
+  // Spotlight machine at the very top (admin-selected Latest, falling back to SZ-580 or first featured)
+  const latestMachine = useMemo(
+    () =>
+      visibleMachines.find((m) => m.isLatest) ||
+      visibleMachines.find((m) => m.id === "SZ-580") ||
+      visibleMachines.find((m) => m.featured) ||
+      visibleMachines[0],
+    [visibleMachines]
+  );
 
   const showToast = (msg: string) => {
     setToast(msg);
@@ -83,20 +83,20 @@ export default function CatalogApp({ initialData, dataSource }: CatalogAppProps)
   }, [category, view, search, power, feature]);
 
   const totalVariants = useMemo(
-    () => initialData.machines.reduce((sum, m) => sum + (m.variants || 1), 0),
-    [initialData.machines]
+    () => visibleMachines.reduce((sum, m) => sum + (m.variants || 1), 0),
+    [visibleMachines]
   );
 
   const getCategory = (id: string) => initialData.categories.find((c) => c.id === id);
 
   const countInCategory = (id: string) =>
     id === "all"
-      ? initialData.machines.length
-      : initialData.machines.filter((m) => m.category === id).length;
+      ? visibleMachines.length
+      : visibleMachines.filter((m) => m.category === id).length;
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
-    const list = initialData.machines.filter((m) => {
+    const list = visibleMachines.filter((m) => {
       if (category !== "all" && m.category !== category) return false;
       if (power !== "all" && !m.powerSupply.includes(power)) return false;
       if (feature !== "all") {
@@ -132,7 +132,7 @@ export default function CatalogApp({ initialData, dataSource }: CatalogAppProps)
     else list.sort((a, b) => Number(b.featured) - Number(a.featured));
 
     return list;
-  }, [initialData.machines, category, search, power, feature, sort]);
+  }, [visibleMachines, category, search, power, feature, sort]);
 
   const toggleCompare = (id: string) => {
     setCompareIds((prev) => {
@@ -180,14 +180,14 @@ export default function CatalogApp({ initialData, dataSource }: CatalogAppProps)
     <>
       <Scene3D />
 
-      {/* ============================ HEADER ============================ */}
-      <header className="sticky top-0 z-40 h-[72px] border-b border-slate-200 bg-white/90 backdrop-blur-md">
+      {/* ============================ HEADER (OBSIDIAN LUXURY GLASS) ============================ */}
+      <header className="sticky top-0 z-40 h-[72px] border-b border-white/10 bg-md-dark/90 backdrop-blur-xl">
         <div className="mx-auto flex h-full max-w-[1320px] items-center justify-between gap-4 px-5">
-          <a href="#top" className="shrink-0" aria-label="Mark Device Home">
+          <a href="#top" className="inline-flex shrink-0 rounded-full bg-white px-3 py-1" aria-label="Mark Device Home">
             <img
               src={resolveImageUrl("/images/pdf/mark-device-logo.jpg")}
               alt="MARK DEVICE Complete Packaging Solution"
-              className="h-10 w-auto object-contain"
+              className="h-8 w-auto object-contain"
             />
           </a>
 
@@ -202,7 +202,7 @@ export default function CatalogApp({ initialData, dataSource }: CatalogAppProps)
               <a
                 key={href}
                 href={href}
-                className="rounded-md px-3.5 py-2 text-sm font-medium text-slate-600 transition hover:bg-slate-100 hover:text-slate-900"
+                className="rounded-full px-3.5 py-2 text-sm font-medium text-slate-300 transition hover:bg-white/10 hover:text-white"
               >
                 {label}
               </a>
@@ -215,10 +215,10 @@ export default function CatalogApp({ initialData, dataSource }: CatalogAppProps)
               onClick={() =>
                 compareIds.length > 0 ? setCompareOpen(true) : showToast("Select at least 1 machine to compare")
               }
-              className={`inline-flex h-10 items-center gap-2 rounded-md border px-3 text-xs font-semibold transition ${
+              className={`inline-flex h-10 items-center gap-2 rounded-full border px-3.5 text-xs font-semibold transition ${
                 compareIds.length > 0
-                  ? "border-md-blue bg-md-blue-soft text-md-blue"
-                  : "border-slate-200 bg-white text-slate-600 hover:border-md-blue hover:text-md-blue"
+                  ? "border-md-gold bg-md-gold/15 text-md-gold"
+                  : "border-white/15 bg-white/5 text-slate-200 hover:border-md-gold/60 hover:text-white"
               }`}
             >
               <ArrowLeftRight className="h-3.5 w-3.5" />
@@ -229,7 +229,7 @@ export default function CatalogApp({ initialData, dataSource }: CatalogAppProps)
             </button>
             <a
               href="#contact"
-              className="hidden h-9 items-center rounded-md bg-md-orange px-4 text-xs font-semibold text-white transition hover:bg-md-orange-hover sm:inline-flex"
+              className="hidden h-9 items-center rounded-full bg-gradient-to-r from-md-orange to-amber-500 px-4 text-xs font-bold text-white transition hover:brightness-110 sm:inline-flex"
             >
               Request Quote
             </a>
@@ -237,7 +237,7 @@ export default function CatalogApp({ initialData, dataSource }: CatalogAppProps)
               type="button"
               onClick={() => setMobileMenu((v) => !v)}
               aria-label="Toggle Menu"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-slate-200 bg-white md:hidden"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/5 text-white md:hidden"
             >
               <Menu className="h-5 w-5" />
             </button>
@@ -245,20 +245,21 @@ export default function CatalogApp({ initialData, dataSource }: CatalogAppProps)
         </div>
 
         {mobileMenu && (
-          <div className="border-b border-slate-200 bg-white px-5 pb-5 pt-2 shadow-xl md:hidden">
+          <div className="border-b border-white/10 bg-md-dark px-5 pb-5 pt-2 shadow-2xl md:hidden">
             <div className="flex flex-col gap-1">
               {[
                 ["Categories", "#categories"],
                 ["All Machines", "#catalog"],
                 ["7-Step Packing Line", "#workflow"],
                 ["Solutions", "#solutions"],
-                ["About & Contact", "#contact"]
+                ["About & Contact", "#contact"],
+                ["Admin Login", "/admin"]
               ].map(([label, href]) => (
                 <a
                   key={href}
                   href={href}
                   onClick={() => setMobileMenu(false)}
-                  className="rounded-md px-3 py-2.5 text-sm font-semibold text-slate-800 hover:bg-slate-100"
+                  className="rounded-md px-3 py-2.5 text-sm font-semibold text-slate-200 hover:bg-white/10 hover:text-white"
                 >
                   {label}
                 </a>
@@ -269,102 +270,26 @@ export default function CatalogApp({ initialData, dataSource }: CatalogAppProps)
       </header>
 
       <main id="top" className="relative z-10">
-        {/* ============================ HERO (APPLE-STYLE 3D GLIDE) ============================ */}
-        <section className="overflow-hidden border-b-[3px] border-md-orange bg-gradient-to-b from-white/80 to-slate-100/70">
-          <div className="mx-auto grid max-w-[1320px] items-center gap-10 px-5 py-12 lg:grid-cols-[0.95fr_1.05fr] lg:py-16">
-            <div
-              className="hero-glide-left"
-              style={{
-                transform: `translate3d(0, ${(heroScrollY * -0.14).toFixed(1)}px, 0)`,
-                opacity: Math.max(0.25, 1 - heroScrollY / 900)
-              }}
-            >
-              <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-md-orange-border bg-md-orange-soft px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-wider text-amber-800">
-                <span className="h-1.5 w-1.5 rounded-full bg-md-orange" />
-                One-Stop Packaging Machinery Importer
-              </div>
-              <h1 className="font-display text-4xl font-extrabold leading-[1.08] tracking-tight text-slate-900 sm:text-5xl">
-                Precision Packaging &amp; <span className="text-md-orange">Automatic Packing</span> Systems
-              </h1>
-              <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-600">
-                From high-speed horizontal flow wrappers and rotary premade pouch packers to robotic case erecting,
-                collaborative palletizing, and food processing lines — engineered for dependable 24/7 production.
-              </p>
-              <div className="mt-7 flex flex-wrap gap-3">
-                <a
-                  href="#catalog"
-                  className="inline-flex h-11 items-center gap-2 rounded-md bg-md-orange px-5 text-sm font-semibold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-md-orange-hover"
-                >
-                  <Search className="h-4 w-4" />
-                  Explore Machine Catalog
-                </a>
-                <a
-                  href="#workflow"
-                  className="inline-flex h-11 items-center rounded-md border border-slate-300 bg-white px-5 text-sm font-semibold text-slate-800 transition hover:border-slate-900"
-                >
-                  View 7-Step Packing Line
-                </a>
-              </div>
-
-              <div className="mt-10 grid grid-cols-2 gap-5 border-t border-slate-200 pt-6 sm:grid-cols-4">
-                <div>
-                  <strong className="block font-display text-2xl font-extrabold text-md-blue">
-                    {totalVariants}
-                  </strong>
-                  <span className="text-xs text-slate-500">Model Variants &amp; Configs</span>
-                </div>
-                <div>
-                  <strong className="block font-display text-2xl font-extrabold text-md-blue">8</strong>
-                  <span className="text-xs text-slate-500">Core Machinery Families</span>
-                </div>
-                <div>
-                  <strong className="block font-display text-2xl font-extrabold text-md-blue">
-                    500/min
-                  </strong>
-                  <span className="text-xs text-slate-500">Peak Flow-Wrap Speed</span>
-                </div>
-                <div>
-                  <strong className="block font-display text-2xl font-extrabold text-md-blue">2</strong>
-                  <span className="text-xs text-slate-500">India Offices · Kannur &amp; Mangalore</span>
-                </div>
-              </div>
-            </div>
-
-            <div
-              style={{
-                transform: `perspective(1300px) translate3d(0, ${(heroScrollY * 0.08).toFixed(1)}px, ${(heroScrollY * -0.08).toFixed(1)}px) rotateX(${(heroScrollY * 0.012).toFixed(2)}deg) rotateY(${(-heroScrollY * 0.008).toFixed(2)}deg) scale(${(1 + Math.min(0.05, heroScrollY / 5000)).toFixed(3)})`,
-                transformStyle: "preserve-3d"
-              }}
-            >
-              <TiltCard maxDeg={6} className="hero-float relative rounded-2xl border border-slate-200 bg-white p-4">
-                <img
-                  src={resolveImageUrl("/images/pdf/hero-line.jpg")}
-                  alt="Mark Device automated packaging line"
-                  className="w-full rounded-xl bg-white object-contain"
-                />
-                <div className="pointer-events-none absolute -bottom-3 -left-3 hidden rounded-xl border border-slate-200 bg-white/95 px-3.5 py-2 shadow-lg backdrop-blur sm:block">
-                  <span className="block text-[10px] font-bold uppercase tracking-widest text-md-orange">
-                    3D Interactive
-                  </span>
-                  <span className="font-mono text-xs font-bold text-slate-900">
-                    Hover &amp; Scroll to Glide
-                  </span>
-                </div>
-              </TiltCard>
-            </div>
-          </div>
-        </section>
+        {/* ============================ BIG APPLE-STYLE LATEST MACHINE SPOTLIGHT ============================ */}
+        {latestMachine && (
+          <LatestSpotlight
+            machine={latestMachine}
+            totalVariants={totalVariants}
+            onInspect={setSelectedMachine}
+            onQuote={jumpToQuote}
+          />
+        )}
 
         {/* ============================ APPLE-STYLE 3D STICKY SHOWCASE ============================ */}
         <AppleShowcase
           onSelectModel={(modelId) => {
-            const found = initialData.machines.find((m) => m.id === modelId);
+            const found = visibleMachines.find((m) => m.id === modelId);
             if (found) setSelectedMachine(found);
           }}
         />
 
         {/* ============================ CATEGORIES ============================ */}
-        <section id="categories" className="bg-white/75 py-16">
+        <section id="categories" className="bg-md-porcelain/90 py-16">
           <div className="mx-auto max-w-[1320px] px-5">
             <div className="mb-9 flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
               <div>
@@ -427,7 +352,7 @@ export default function CatalogApp({ initialData, dataSource }: CatalogAppProps)
         </section>
 
         {/* ============================ CATALOG ============================ */}
-        <section id="catalog" className="border-y border-slate-200 bg-slate-50/80 py-16">
+        <section id="catalog" className="border-y border-stone-200 bg-white/85 py-16">
           <div className="mx-auto max-w-[1320px] px-5">
             <div className="mb-8 flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
               <div>
@@ -563,7 +488,7 @@ export default function CatalogApp({ initialData, dataSource }: CatalogAppProps)
             <div className="mb-4 flex items-center justify-between text-xs text-slate-500">
               <span>
                 Showing <strong className="text-slate-900">{filtered.length}</strong> of{" "}
-                <strong className="text-slate-900">{initialData.machines.length}</strong> catalog entries
+                <strong className="text-slate-900">{visibleMachines.length}</strong> catalog entries
               </span>
               {isFiltered && (
                 <button
@@ -1006,7 +931,7 @@ export default function CatalogApp({ initialData, dataSource }: CatalogAppProps)
             </div>
 
             <QuoteForm
-              machines={initialData.machines}
+              machines={visibleMachines}
               selectedMachine={quoteMachine}
               onChangeMachine={setQuoteMachine}
               onToast={showToast}

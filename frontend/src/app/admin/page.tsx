@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, LogOut, Pencil, Plus, RefreshCw, Trash2, Upload, X } from "lucide-react";
+import { ArrowLeft, Eye, EyeOff, LogOut, Pencil, Plus, RefreshCw, Sparkles, Trash2, Upload, X } from "lucide-react";
 import type { Category, Machine, QuoteResponse } from "@/lib/types";
 import Scene3D from "@/components/Scene3D";
 import TiltCard from "@/components/TiltCard";
@@ -14,6 +14,8 @@ import {
   fetchAdminQuotes,
   fetchClientCatalog,
   resolveImageUrl,
+  setAdminMachineLatest,
+  setAdminMachineVisibility,
   updateAdminMachine,
   updateAdminQuoteStatus,
   uploadAdminImage
@@ -28,6 +30,8 @@ const EMPTY_MACHINE: Machine = {
   category: "horizontal",
   image: "/images/pdf/SI-150.jpg",
   featured: false,
+  isHidden: false,
+  isLatest: false,
   variants: null,
   speedNum: null,
   speedLabel: "",
@@ -99,7 +103,7 @@ export default function AdminPage() {
     try {
       const [q, cat] = await Promise.all([
         fetchAdminQuotes(activeToken),
-        fetchClientCatalog()
+        fetchClientCatalog(activeToken)
       ]);
       setQuotes(q);
       setMachines(cat.machines);
@@ -238,6 +242,34 @@ export default function AdminPage() {
     }
   };
 
+  const handleToggleHidden = async (m: Machine) => {
+    if (!token) return;
+    const nextHidden = !m.isHidden;
+    try {
+      const updated = await setAdminMachineVisibility(token, m.id, nextHidden);
+      setMachines((prev) => prev.map((x) => (x.id === updated.id ? updated : x)));
+      showToast(nextHidden ? `${m.model} hidden from website` : `${m.model} is now visible on website`);
+    } catch {
+      showToast("Failed to update visibility");
+    }
+  };
+
+  const handleToggleLatest = async (m: Machine) => {
+    if (!token) return;
+    const nextLatest = !m.isLatest;
+    try {
+      const updated = await setAdminMachineLatest(token, m.id, nextLatest);
+      setMachines((prev) =>
+        prev.map((x) =>
+          x.id === updated.id ? updated : nextLatest ? { ...x, isLatest: false } : x
+        )
+      );
+      showToast(nextLatest ? `${m.model} set as Latest Hero Showcase!` : `Removed Latest tag from ${m.model}`);
+    } catch {
+      showToast("Failed to update latest spotlight");
+    }
+  };
+
   // Loading check
   if (checkingAuth) {
     return (
@@ -327,7 +359,7 @@ export default function AdminPage() {
 
   // ============================== ADMIN DASHBOARD ==============================
   const newQuotesCount = quotes.filter((q) => q.status === "new").length;
-  const featuredCount = machines.filter((m) => m.featured).length;
+  const hiddenCount = machines.filter((m) => m.isHidden).length;
 
   return (
     <div className="min-h-screen bg-slate-50">
@@ -375,7 +407,7 @@ export default function AdminPage() {
             ["Total Quotes", quotes.length, "text-md-blue"],
             ["New Quote Leads", newQuotesCount, "text-md-orange"],
             ["Catalog Machines", machines.length, "text-slate-900"],
-            ["Featured Machines", featuredCount, "text-emerald-600"]
+            ["Hidden Machines", hiddenCount, "text-amber-600"]
           ].map(([label, val, color]) => (
             <div key={String(label)} className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
               <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">{label}</span>
@@ -506,13 +538,13 @@ export default function AdminPage() {
                   <th className="px-4 py-3">Name</th>
                   <th className="px-4 py-3">Category</th>
                   <th className="px-4 py-3">Speed</th>
-                  <th className="px-4 py-3">Featured</th>
+                  <th className="px-4 py-3">Status</th>
                   <th className="px-4 py-3 text-right">Actions</th>
                 </tr>
               </thead>
               <tbody>
                 {machines.map((m) => (
-                  <tr key={m.id} className="border-b border-slate-100 hover:bg-slate-50">
+                  <tr key={m.id} className={`border-b border-slate-100 hover:bg-slate-50 ${m.isHidden ? "bg-amber-50/40 opacity-80" : ""}`}>
                     <td className="px-4 py-2">
                       <img
                         src={resolveImageUrl(m.image)}
@@ -529,19 +561,57 @@ export default function AdminPage() {
                     </td>
                     <td className="px-4 py-3 font-mono text-xs text-slate-700">{m.speedLabel}</td>
                     <td className="px-4 py-3">
-                      {m.featured ? (
-                        <span className="rounded-full bg-md-orange-soft px-2.5 py-0.5 text-[11px] font-semibold text-amber-800">
-                          Featured
-                        </span>
-                      ) : (
-                        <span className="text-xs text-slate-400">—</span>
-                      )}
+                      <div className="flex flex-wrap gap-1">
+                        {m.isHidden ? (
+                          <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[11px] font-semibold text-amber-800">
+                            Hidden
+                          </span>
+                        ) : (
+                          <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-[11px] font-semibold text-emerald-700">
+                            Visible
+                          </span>
+                        )}
+                        {m.isLatest && (
+                          <span className="rounded-full bg-md-dark px-2 py-0.5 text-[11px] font-semibold text-md-gold">
+                            Latest
+                          </span>
+                        )}
+                        {m.featured && (
+                          <span className="rounded-full bg-md-orange-soft px-2 py-0.5 text-[11px] font-semibold text-amber-800">
+                            Featured
+                          </span>
+                        )}
+                      </div>
                     </td>
                     <td className="whitespace-nowrap px-4 py-3 text-right">
                       <button
                         type="button"
+                        onClick={() => handleToggleLatest(m)}
+                        className={`inline-flex h-8 w-8 items-center justify-center rounded-md border transition ${
+                          m.isLatest
+                            ? "border-md-gold bg-md-dark text-md-gold"
+                            : "border-slate-200 text-slate-500 hover:border-md-gold hover:text-md-orange"
+                        }`}
+                        title={m.isLatest ? "Remove from Latest Hero" : "Show Big in Latest Hero"}
+                      >
+                        <Sparkles className="h-3.5 w-3.5" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => handleToggleHidden(m)}
+                        className={`ml-1.5 inline-flex h-8 w-8 items-center justify-center rounded-md border transition ${
+                          m.isHidden
+                            ? "border-amber-400 bg-amber-50 text-amber-700 hover:bg-amber-100"
+                            : "border-slate-200 text-slate-600 hover:border-amber-400 hover:text-amber-700"
+                        }`}
+                        title={m.isHidden ? "Show on Website" : "Hide from Website"}
+                      >
+                        {m.isHidden ? <Eye className="h-3.5 w-3.5" /> : <EyeOff className="h-3.5 w-3.5" />}
+                      </button>
+                      <button
+                        type="button"
                         onClick={() => openEditMachine(m)}
-                        className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-slate-200 text-slate-600 hover:border-md-blue hover:text-md-blue"
+                        className="ml-1.5 inline-flex h-8 w-8 items-center justify-center rounded-md border border-slate-200 text-slate-600 hover:border-md-blue hover:text-md-blue"
                         title="Edit"
                       >
                         <Pencil className="h-3.5 w-3.5" />
@@ -663,16 +733,33 @@ export default function AdminPage() {
                   className="h-10 w-full rounded-md border border-slate-300 px-3 text-sm"
                 />
               </div>
-              <div className="flex items-center gap-2 pt-5">
-                <input
-                  id="featToggle"
-                  type="checkbox"
-                  checked={draft.featured}
-                  onChange={(e) => setDraft({ ...draft, featured: e.target.checked })}
-                  className="h-4 w-4 accent-md-orange"
-                />
-                <label htmlFor="featToggle" className="text-sm font-medium text-slate-700">
-                  Featured Machine
+              <div className="flex flex-wrap items-center gap-4 pt-2 sm:col-span-2">
+                <label className="inline-flex items-center gap-2 text-sm font-medium text-slate-700">
+                  <input
+                    type="checkbox"
+                    checked={draft.featured}
+                    onChange={(e) => setDraft({ ...draft, featured: e.target.checked })}
+                    className="h-4 w-4 accent-md-orange"
+                  />
+                  Featured
+                </label>
+                <label className="inline-flex items-center gap-2 text-sm font-medium text-slate-700">
+                  <input
+                    type="checkbox"
+                    checked={Boolean(draft.isLatest)}
+                    onChange={(e) => setDraft({ ...draft, isLatest: e.target.checked })}
+                    className="h-4 w-4 accent-md-blue"
+                  />
+                  Latest Hero Spotlight
+                </label>
+                <label className="inline-flex items-center gap-2 text-sm font-medium text-amber-800">
+                  <input
+                    type="checkbox"
+                    checked={Boolean(draft.isHidden)}
+                    onChange={(e) => setDraft({ ...draft, isHidden: e.target.checked })}
+                    className="h-4 w-4 accent-amber-600"
+                  />
+                  Hidden from public site
                 </label>
               </div>
               <div className="sm:col-span-2">

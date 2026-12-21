@@ -20,6 +20,8 @@ class MachineBase(BaseModel):
     category: str
     image: str
     featured: bool = False
+    isHidden: bool = False
+    isLatest: bool = False
     variants: Optional[int] = None
     speedNum: Optional[float] = None
     speedLabel: str = ""
@@ -47,6 +49,8 @@ class MachineOut(MachineBase):
             category=m.category_id,
             image=m.image_url,
             featured=m.featured,
+            isHidden=bool(getattr(m, "is_hidden", False)),
+            isLatest=bool(getattr(m, "is_latest", False)),
             variants=m.variants,
             speedNum=m.speed_num,
             speedLabel=m.speed_label,
@@ -130,3 +134,11 @@ class AdminLoginResponse(BaseModel):
     token: str
     email: str
     expiresAt: int
+
+
+class MachineVisibilityUpdate(BaseModel):
+    isHidden: bool
+
+
+class MachineLatestUpdate(BaseModel):
+    isLatest: bool

@@ -13,6 +13,8 @@ export interface Machine {
   category: string;
   image: string;
   featured: boolean;
+  isHidden?: boolean;
+  isLatest?: boolean;
   variants?: number | null;
   speedNum?: number | null;
   speedLabel: string;
