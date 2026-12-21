@@ -6,6 +6,7 @@ import {
   ChevronRight,
   LayoutGrid,
   List,
+  Lock,
   Menu,
   MessageSquare,
   Search,
@@ -15,6 +16,7 @@ import type { CatalogPayload, Machine } from "@/lib/types";
 import { resolveImageUrl } from "@/lib/api";
 import Scene3D from "./Scene3D";
 import TiltCard from "./TiltCard";
+import AppleShowcase from "./AppleShowcase";
 import MachineModal from "./MachineModal";
 import CompareModal from "./CompareModal";
 import QuoteForm from "./QuoteForm";
@@ -38,6 +40,23 @@ export default function CatalogApp({ initialData, dataSource }: CatalogAppProps)
   const [mobileMenu, setMobileMenu] = useState(false);
   const [quoteMachine, setQuoteMachine] = useState("General Inquiry / Complete Packaging Line");
   const [toast, setToast] = useState<string | null>(null);
+  const [heroScrollY, setHeroScrollY] = useState(0);
+
+  useEffect(() => {
+    let raf = 0;
+    const onScroll = () => {
+      if (raf) return;
+      raf = requestAnimationFrame(() => {
+        setHeroScrollY(Math.min(720, window.scrollY));
+        raf = 0;
+      });
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      if (raf) cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", onScroll);
+    };
+  }, []);
 
   const showToast = (msg: string) => {
     setToast(msg);
@@ -250,10 +269,16 @@ export default function CatalogApp({ initialData, dataSource }: CatalogAppProps)
       </header>
 
       <main id="top" className="relative z-10">
-        {/* ============================ HERO ============================ */}
-        <section className="border-b-[3px] border-md-orange bg-gradient-to-b from-white/80 to-slate-100/70">
+        {/* ============================ HERO (APPLE-STYLE 3D GLIDE) ============================ */}
+        <section className="overflow-hidden border-b-[3px] border-md-orange bg-gradient-to-b from-white/80 to-slate-100/70">
           <div className="mx-auto grid max-w-[1320px] items-center gap-10 px-5 py-12 lg:grid-cols-[0.95fr_1.05fr] lg:py-16">
-            <div>
+            <div
+              className="hero-glide-left"
+              style={{
+                transform: `translate3d(0, ${(heroScrollY * -0.14).toFixed(1)}px, 0)`,
+                opacity: Math.max(0.25, 1 - heroScrollY / 900)
+              }}
+            >
               <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-md-orange-border bg-md-orange-soft px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-wider text-amber-800">
                 <span className="h-1.5 w-1.5 rounded-full bg-md-orange" />
                 One-Stop Packaging Machinery Importer
@@ -305,15 +330,38 @@ export default function CatalogApp({ initialData, dataSource }: CatalogAppProps)
               </div>
             </div>
 
-            <TiltCard maxDeg={4.5} className="hero-float rounded-2xl border border-slate-200 bg-white p-4">
-              <img
-                src={resolveImageUrl("/images/pdf/hero-line.jpg")}
-                alt="Mark Device automated packaging line"
-                className="w-full rounded-xl bg-white object-contain"
-              />
-            </TiltCard>
+            <div
+              style={{
+                transform: `perspective(1300px) translate3d(0, ${(heroScrollY * 0.08).toFixed(1)}px, ${(heroScrollY * -0.08).toFixed(1)}px) rotateX(${(heroScrollY * 0.012).toFixed(2)}deg) rotateY(${(-heroScrollY * 0.008).toFixed(2)}deg) scale(${(1 + Math.min(0.05, heroScrollY / 5000)).toFixed(3)})`,
+                transformStyle: "preserve-3d"
+              }}
+            >
+              <TiltCard maxDeg={6} className="hero-float relative rounded-2xl border border-slate-200 bg-white p-4">
+                <img
+                  src={resolveImageUrl("/images/pdf/hero-line.jpg")}
+                  alt="Mark Device automated packaging line"
+                  className="w-full rounded-xl bg-white object-contain"
+                />
+                <div className="pointer-events-none absolute -bottom-3 -left-3 hidden rounded-xl border border-slate-200 bg-white/95 px-3.5 py-2 shadow-lg backdrop-blur sm:block">
+                  <span className="block text-[10px] font-bold uppercase tracking-widest text-md-orange">
+                    3D Interactive
+                  </span>
+                  <span className="font-mono text-xs font-bold text-slate-900">
+                    Hover &amp; Scroll to Glide
+                  </span>
+                </div>
+              </TiltCard>
+            </div>
           </div>
         </section>
+
+        {/* ============================ APPLE-STYLE 3D STICKY SHOWCASE ============================ */}
+        <AppleShowcase
+          onSelectModel={(modelId) => {
+            const found = initialData.machines.find((m) => m.id === modelId);
+            if (found) setSelectedMachine(found);
+          }}
+        />
 
         {/* ============================ CATEGORIES ============================ */}
         <section id="categories" className="bg-white/75 py-16">
@@ -766,7 +814,10 @@ export default function CatalogApp({ initialData, dataSource }: CatalogAppProps)
               })}
             </div>
 
-            <div className="grid items-center gap-8 rounded-2xl border border-white/10 bg-md-dark-elevated p-6 lg:grid-cols-[1.1fr_0.9fr]">
+            <div
+              key={activeWorkflow.step}
+              className="workflow-glide grid items-center gap-8 rounded-2xl border border-white/10 bg-md-dark-elevated p-6 lg:grid-cols-[1.1fr_0.9fr]"
+            >
               <div className="aspect-[16/10] overflow-hidden rounded-xl bg-white p-4">
                 <img
                   src={resolveImageUrl(activeWorkflow.image)}
@@ -1018,17 +1069,18 @@ export default function CatalogApp({ initialData, dataSource }: CatalogAppProps)
             <p className="mt-3 font-mono text-orange-400">www.markdevice.com</p>
           </div>
         </div>
-        <div className="mx-auto flex max-w-[1320px] flex-wrap items-center justify-between gap-3 px-5 pt-6 text-xs text-slate-500">
+        <div className="mx-auto flex max-w-[1320px] flex-wrap items-center justify-between gap-4 px-5 pt-6 text-xs text-slate-400">
           <span>&copy; {new Date().getFullYear()} MARK DEVICE. Complete Packaging Solution.</span>
-          <div className="flex items-center gap-4">
+          <div className="flex flex-wrap items-center gap-4">
             <span>
               Catalog Ref: <strong className="font-mono text-white">{initialData.catalogRef}</strong>
             </span>
             <a
               href="/admin"
-              className="rounded border border-white/15 px-2.5 py-1 font-semibold text-slate-300 transition hover:border-md-orange hover:text-white"
+              className="admin-footer-btn inline-flex items-center gap-1.5 rounded-full bg-md-orange px-4 py-1.5 text-xs font-bold text-white transition hover:-translate-y-0.5 hover:bg-md-orange-hover"
             >
-              Admin
+              <Lock className="h-3.5 w-3.5" />
+              Admin Login
             </a>
           </div>
         </div>

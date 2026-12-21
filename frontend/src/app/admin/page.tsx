@@ -4,6 +4,8 @@ import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, LogOut, Pencil, Plus, RefreshCw, Trash2, Upload, X } from "lucide-react";
 import type { Category, Machine, QuoteResponse } from "@/lib/types";
+import Scene3D from "@/components/Scene3D";
+import TiltCard from "@/components/TiltCard";
 import {
   adminLogin,
   createAdminMachine,
@@ -248,8 +250,9 @@ export default function AdminPage() {
   // ============================== LOGIN SCREEN (ONLY Email + Password) ==============================
   if (!token) {
     return (
-      <div className="flex min-h-screen flex-col items-center justify-center bg-gradient-to-b from-slate-50 to-slate-100 px-4 py-12">
-        <div className="modal-dialog-3d w-full max-w-md rounded-2xl border border-slate-200 bg-white p-8 shadow-xl">
+      <div className="relative flex min-h-screen flex-col items-center justify-center bg-gradient-to-b from-slate-50/70 to-slate-100/80 px-4 py-12">
+        <Scene3D />
+        <TiltCard maxDeg={5} className="modal-dialog-3d relative z-10 w-full max-w-md rounded-2xl border border-slate-200 bg-white/95 p-8 shadow-2xl backdrop-blur-md">
           <div className="mb-6 flex flex-col items-center text-center">
             <img
               src={resolveImageUrl("/images/pdf/mark-device-logo.jpg")}
@@ -317,7 +320,7 @@ export default function AdminPage() {
               Back to Mark Device Catalog
             </Link>
           </div>
-        </div>
+        </TiltCard>
       </div>
     );
   }
