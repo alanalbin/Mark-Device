@@ -383,8 +383,8 @@ export default function CatalogApp({ initialData, dataSource }: CatalogAppProps)
           <div className="mx-auto max-w-[1320px] px-5">
             <div className="mb-10 flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
               <div>
-                <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-amber-400">
-                  <span className="h-0.5 w-4 rounded bg-amber-400" /> Product Families
+                <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-blue-400">
+                  <span className="h-0.5 w-4 rounded bg-blue-400" /> Product Families
                 </span>
                 <h2 className="heading-accent mt-2 font-display text-3xl font-bold tracking-tight">
                   Browse by Machine Category
@@ -448,8 +448,8 @@ export default function CatalogApp({ initialData, dataSource }: CatalogAppProps)
           <div className="mx-auto max-w-[1320px] px-5">
             <div className="mb-8 flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
               <div>
-                <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-amber-400">
-                  <span className="h-0.5 w-4 rounded bg-amber-400" /> Technical Catalog · {catalogData.catalogRef}
+                <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-blue-400">
+                  <span className="h-0.5 w-4 rounded bg-blue-400" /> Technical Catalog · {catalogData.catalogRef}
                 </span>
                 <h2 className="heading-accent mt-2 font-display text-3xl font-bold tracking-tight">
                   All Mark Device Machines
@@ -790,8 +790,8 @@ export default function CatalogApp({ initialData, dataSource }: CatalogAppProps)
           <div className="mx-auto max-w-[1320px] px-5">
             <div className="mb-9 flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
               <div>
-                <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-amber-400">
-                  <span className="h-0.5 w-4 bg-amber-400" /> Turnkey Integration
+                <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-blue-400">
+                  <span className="h-0.5 w-4 bg-blue-400" /> Turnkey Integration
                 </span>
                 <h2 className="heading-accent mt-2 font-display text-3xl font-bold tracking-tight">
                   One-Stop 7-Step Automatic Packing Line
@@ -876,8 +876,8 @@ export default function CatalogApp({ initialData, dataSource }: CatalogAppProps)
         <section id="solutions" className="border-t border-white/10 bg-[#0b1020]/30 py-20">
           <div className="mx-auto max-w-[1320px] px-5">
             <div className="mb-9">
-              <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-amber-400">
-                <span className="h-0.5 w-4 rounded bg-amber-400" /> Engineered Systems
+              <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-blue-400">
+                <span className="h-0.5 w-4 rounded bg-blue-400" /> Engineered Systems
               </span>
               <h2 className="heading-accent mt-2 font-display text-3xl font-bold tracking-tight">
                 Automated Industry Solutions
@@ -992,8 +992,8 @@ export default function CatalogApp({ initialData, dataSource }: CatalogAppProps)
           <div className="mx-auto max-w-[1320px] px-5">
             <div className="mb-10 flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
               <div>
-                <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-amber-400">
-                  <span className="h-0.5 w-4 rounded bg-amber-400" /> Industries We Serve
+                <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-blue-400">
+                  <span className="h-0.5 w-4 rounded bg-blue-400" /> Industries We Serve
                 </span>
                 <h2 className="heading-accent mt-2 font-display text-3xl font-bold tracking-tight">
                   Packaging Solutions Across Every Sector
@@ -1147,8 +1147,8 @@ export default function CatalogApp({ initialData, dataSource }: CatalogAppProps)
         <section id="contact" className="border-t border-white/10 bg-[#0b1020]/35 py-20">
           <div className="mx-auto grid max-w-[1320px] items-start gap-10 px-5 lg:grid-cols-[0.95fr_1.05fr]">
             <div>
-              <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-amber-400">
-                <span className="h-0.5 w-4 rounded bg-amber-400" /> Mark Device · www.markdevice.com
+              <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-blue-400">
+                <span className="h-0.5 w-4 rounded bg-blue-400" /> Mark Device · www.markdevice.com
               </span>
               <h2 className="heading-accent mt-2 font-display text-3xl font-bold tracking-tight">
                 Import &amp; Export Packaging &amp; Food Processing Machinery

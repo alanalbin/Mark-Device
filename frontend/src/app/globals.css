@@ -353,27 +353,23 @@ body {
   pointer-events: none;
 }
 
-/* Clearly Visible 3D Headline Entrance & Molten Amber-Gold Shimmer */
+/* Editorial Headline Reveal & Liquid Silver Shimmer (GPU-only, zero mobile lag) */
 @keyframes headlineRise {
   0% {
     opacity: 0;
-    transform: perspective(950px) translate3d(0, 44px, -60px) rotateX(18deg) scale(0.93);
-  }
-  65% {
-    opacity: 1;
-    transform: perspective(950px) translate3d(0, -4px, 0) rotateX(-2deg) scale(1.015);
+    transform: translate3d(0, 22px, 0);
   }
   100% {
     opacity: 1;
-    transform: perspective(950px) translate3d(0, 0, 0) rotateX(0deg) scale(1);
+    transform: translate3d(0, 0, 0);
   }
 }
 
 @keyframes eyebrowSlide {
   0% {
     opacity: 0;
-    transform: translate3d(-24px, 0, 0);
-    letter-spacing: 0.34em;
+    transform: translate3d(-12px, 0, 0);
+    letter-spacing: 0.28em;
   }
   100% {
     opacity: 1;
@@ -383,49 +379,49 @@ body {
 }
 
 @keyframes headlineShimmer {
-  0% { background-position: 0% 50%; }
-  100% { background-position: 100% 50%; }
+  0% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
 }
 
 .eyebrow-slide {
-  animation: eyebrowSlide 850ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: eyebrowSlide 760ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .headline-reveal {
-  animation: headlineRise 1050ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: headlineRise 820ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .headline-reveal-d1 {
-  animation: headlineRise 950ms 160ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: headlineRise 820ms 120ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .headline-reveal-d2 {
-  animation: headlineRise 950ms 300ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: headlineRise 820ms 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .headline-reveal-d3 {
-  animation: headlineRise 950ms 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: headlineRise 820ms 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .headline-shimmer {
   background: linear-gradient(
-    105deg,
-    #f59e0b 0%,
-    #fde68a 26%,
-    #fffbeb 48%,
-    #fb923c 70%,
-    #f59e0b 100%
+    110deg,
+    #38bdf8 0%,
+    #60a5fa 28%,
+    #e0f2fe 50%,
+    #60a5fa 72%,
+    #38bdf8 100%
   );
-  background-size: 260% 100%;
+  background-size: 240% 100%;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  animation: headlineShimmer 4.2s ease-in-out infinite alternate;
+  animation: headlineShimmer 6.5s ease-in-out infinite alternate;
 }
 
-/* Warm Brushed Amber-Gold Section Headings (contrasts dramatically on deep slate smoke) */
+/* Subtle Glacier-Blue Heading Accent for Section Titles */
 .heading-accent {
-  background: linear-gradient(95deg, #fef3c7 0%, #fbbf24 52%, #f97316 100%);
+  background: linear-gradient(95deg, #f8fafc 0%, #bae6fd 55%, #60a5fa 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -439,41 +435,23 @@ body {
 
 .rule-draw {
   transform-origin: 0 50%;
-  animation: ruleDraw 950ms 180ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: ruleDraw 900ms 160ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-/* Staggered Row, Photo & KPI Entrance */
+/* Staggered Row & KPI Entrance */
 @keyframes itemSlideUp {
   0% {
     opacity: 0;
-    transform: translate3d(0, 32px, 0) scale(0.95);
+    transform: translate3d(0, 14px, 0);
   }
   100% {
     opacity: 1;
-    transform: translate3d(0, 0, 0) scale(1);
+    transform: translate3d(0, 0, 0);
   }
 }
 
 .stagger-item {
-  animation: itemSlideUp 820ms cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-
-/* Gentle Visible Floating Motion on Hero Photo Tiles (desktop only -> zero mobile lag!) */
-@keyframes tileFloatSlow {
-  0%, 100% { transform: translate3d(0, 0, 0); }
-  50% { transform: translate3d(0, -8px, 0); }
-}
-
-@media (min-width: 1024px) {
-  .float-tile-a {
-    animation: itemSlideUp 850ms 160ms cubic-bezier(0.16, 1, 0.3, 1) both, tileFloatSlow 5.6s 1.1s ease-in-out infinite;
-  }
-  .float-tile-b {
-    animation: itemSlideUp 850ms 280ms cubic-bezier(0.16, 1, 0.3, 1) both, tileFloatSlow 6.4s 1.5s ease-in-out infinite;
-  }
-  .float-tile-c {
-    animation: itemSlideUp 850ms 400ms cubic-bezier(0.16, 1, 0.3, 1) both, tileFloatSlow 5.2s 1.9s ease-in-out infinite;
-  }
+  animation: itemSlideUp 680ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 /* Mobile-first utilities & lag elimination */

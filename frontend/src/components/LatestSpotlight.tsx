@@ -121,8 +121,8 @@ export default function LatestSpotlight({
             opacity: Math.max(0.28, 1 - scrollP * 1.1)
           }}
         >
-          <span className="eyebrow-slide inline-flex items-center gap-2 font-mono text-[10px] font-medium uppercase tracking-[0.2em] text-amber-300 sm:text-[11px]">
-            <span className="h-[1px] w-6 bg-amber-400" />
+          <span className="eyebrow-slide inline-flex items-center gap-2 font-mono text-[10px] font-medium uppercase tracking-[0.2em] text-blue-300 sm:text-[11px]">
+            <span className="h-[1px] w-6 bg-blue-400" />
             Flagship Showfloor · Interactive 3D
           </span>
           <h2 className="headline-reveal mt-3 font-display text-[clamp(30px,7vw,70px)] font-bold uppercase leading-[0.98] tracking-[-0.02em] sm:mt-4 sm:leading-[0.95]">

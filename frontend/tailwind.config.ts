@@ -22,7 +22,7 @@ const config: Config = {
         }
       },
       fontFamily: {
-        display: ["var(--font-syne)", "DM Sans", "sans-serif"],
+        display: ["var(--font-space-grotesk)", "DM Sans", "sans-serif"],
         sans: ["var(--font-dm-sans)", "system-ui", "sans-serif"],
         mono: ["var(--font-jetbrains)", "ui-monospace", "monospace"]
       },

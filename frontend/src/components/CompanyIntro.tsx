@@ -20,7 +20,7 @@ const SHOWCASE_TILES = [
     label: "Horizontal Flow",
     fallbackModel: "SZ-580",
     fallbackImage: "/images/pdf/SZ-580.jpg",
-    floatClass: "float-tile-a"
+    span: "col-span-2 aspect-[16/9]"
   },
   {
     id: "GDS210-10",
@@ -28,7 +28,7 @@ const SHOWCASE_TILES = [
     label: "Rotary Pouch",
     fallbackModel: "GDS210-10",
     fallbackImage: "/images/pdf/GDS210-10.jpg",
-    floatClass: "float-tile-b"
+    span: "aspect-[4/3]"
   },
   {
     id: "WP-20",
@@ -36,7 +36,7 @@ const SHOWCASE_TILES = [
     label: "Cobot Palletizer",
     fallbackModel: "WP-20",
     fallbackImage: "/images/pdf/WP-20.jpg",
-    floatClass: "float-tile-c"
+    span: "aspect-[4/3]"
   }
 ];
 
@@ -70,34 +70,34 @@ export default function CompanyIntro({
         {/* Top Architectural Metadata Bar */}
         <div>
           <div className="eyebrow-slide flex flex-wrap items-center justify-between gap-2 pb-3 font-mono text-[10px] font-medium uppercase tracking-[0.2em] text-slate-400 sm:text-[11px]">
-            <span className="inline-flex items-center gap-2 text-amber-200">
-              <span className="h-2 w-2 animate-pulse rounded-full bg-amber-400 shadow-[0_0_12px_rgba(251,191,36,0.8)]" />
+            <span className="inline-flex items-center gap-2 text-sky-200">
+              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-sky-400" />
               Mark Device · Est. 2010
             </span>
             <span className="hidden sm:inline">Kannur · Mangalore · www.markdevice.com</span>
-            <span className="text-amber-300">Import &amp; Export</span>
+            <span className="text-sky-300">Import &amp; Export</span>
           </div>
-          <div className="rule-draw h-[1px] w-full bg-gradient-to-r from-amber-400/70 via-white/15 to-transparent" />
+          <div className="rule-draw h-[1px] w-full bg-gradient-to-r from-sky-400/50 via-white/15 to-transparent" />
         </div>
 
-        {/* Main Split Hero: Editorial Left + Floating Authentic Machine Photo Grid Right */}
+        {/* Main Split Hero: Editorial Left + Authentic Machine Photo Grid Right */}
         <div className="my-auto grid items-center gap-8 py-6 lg:grid-cols-[1.06fr_0.94fr] lg:gap-12 lg:py-5">
           {/* Left Column */}
           <div>
-            <h1 className="headline-reveal font-display text-[clamp(28px,4.4vw,54px)] font-extrabold leading-[1.04] tracking-[-0.03em]">
-              <span className="text-white">Engineering </span>
-              <span className="headline-shimmer">Complete Packaging Lines</span>{" "}
-              <span className="text-amber-100/90">for Modern Industry.</span>
+            <h1 className="headline-reveal font-display text-[clamp(30px,4.8vw,60px)] font-semibold leading-[1.03] tracking-[-0.035em]">
+              <span className="text-slate-100">Engineering </span>
+              <span className="headline-shimmer font-bold">Complete Packaging Lines</span>{" "}
+              <span className="text-sky-100/80">for Modern Industry.</span>
             </h1>
 
-            <div className="rule-draw mt-4 h-[3px] w-24 rounded-full bg-gradient-to-r from-amber-400 via-orange-400 to-transparent" />
+            <div className="rule-draw mt-4 h-[2px] w-20 rounded-full bg-gradient-to-r from-sky-400 to-blue-500" />
 
             <p className="headline-reveal-d1 mt-5 max-w-xl text-sm leading-[1.72] text-slate-200 sm:text-[15.5px]">
               <strong className="font-semibold text-white">MARK DEVICE</strong> is a dedicated
               importer and supplier of automatic packaging and food processing machinery serving
-              manufacturers from <span className="text-amber-200">Kannur, Kerala</span> and{" "}
-              <span className="text-amber-200">Mangalore</span> — delivering turnkey lines tailored
-              to your product, pouch format, and output.
+              manufacturers from <span className="text-sky-200">Kannur, Kerala</span> and{" "}
+              <span className="text-sky-200">Mangalore</span> — delivering turnkey lines tailored to
+              your product, pouch format, and output.
             </p>
 
             {/* Quick inline division links (borderless) */}
@@ -113,9 +113,9 @@ export default function CompanyIntro({
                   key={catId}
                   type="button"
                   onClick={() => onSelectCategory?.(catId)}
-                  className="inline-flex items-center gap-1.5 transition hover:text-amber-300"
+                  className="inline-flex items-center gap-1.5 transition hover:text-sky-300"
                 >
-                  <span className="h-1.5 w-1.5 rounded-full bg-amber-400" />
+                  <span className="h-1 w-1 rounded-full bg-sky-400" />
                   {lbl}
                 </button>
               ))}
@@ -124,14 +124,14 @@ export default function CompanyIntro({
             <div className="headline-reveal-d3 mt-7 flex flex-wrap items-center gap-5">
               <a
                 href="#catalog"
-                className="inline-flex h-11 items-center gap-2 rounded-full bg-gradient-to-r from-amber-400 to-orange-400 px-6 text-sm font-bold text-slate-950 shadow-[0_8px_24px_rgba(245,158,11,0.32)] transition hover:-translate-y-0.5 hover:brightness-110"
+                className="inline-flex h-11 items-center gap-2 rounded-full bg-sky-400 px-6 text-sm font-semibold text-slate-950 shadow-card transition hover:-translate-y-0.5 hover:bg-sky-300"
               >
                 Explore {totalMachines} Machines
                 <ArrowRight className="h-4 w-4" />
               </a>
               <a
                 href="#contact"
-                className="group inline-flex items-center gap-1.5 border-b border-amber-300/50 pb-1 text-sm font-medium text-amber-100 transition hover:border-amber-300 hover:text-white"
+                className="group inline-flex items-center gap-1.5 border-b border-sky-300/40 pb-1 text-sm font-medium text-sky-100 transition hover:border-sky-300 hover:text-white"
               >
                 Request a Quote
                 <ArrowUpRight className="h-4 w-4 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
@@ -139,7 +139,7 @@ export default function CompanyIntro({
             </div>
           </div>
 
-          {/* Right Column: Floating Borderless Studio Photo Mosaic (100% Authentic PDF Photos) */}
+          {/* Right Column: Clean Borderless Studio Photo Mosaic (100% Authentic PDF Photos) */}
           <div className="grid grid-cols-2 gap-3.5 sm:gap-4">
             {tiles.map((tile, i) => (
               <button
@@ -149,7 +149,8 @@ export default function CompanyIntro({
                   if (tile.live && onInspectMachine) onInspectMachine(tile.live);
                   else onSelectCategory?.(tile.catId);
                 }}
-                className={`${tile.floatClass} group relative overflow-hidden rounded-3xl bg-slate-900/55 p-2 text-left shadow-card transition duration-300 hover:bg-slate-900/75 sm:p-2.5 ${
+                style={{ animationDelay: `${180 + i * 110}ms` }}
+                className={`stagger-item group relative overflow-hidden rounded-3xl bg-slate-900/55 p-2 text-left shadow-card transition duration-300 hover:-translate-y-1 hover:bg-slate-900/75 sm:p-2.5 ${
                   i === 0 ? "col-span-2" : ""
                 }`}
               >
@@ -161,19 +162,19 @@ export default function CompanyIntro({
                   <img
                     src={resolveImageUrl(tile.image)}
                     alt={`${tile.model} ${tile.label}`}
-                    className="h-full w-full object-contain transition duration-500 group-hover:scale-[1.06]"
+                    className="h-full w-full object-contain transition duration-500 group-hover:scale-[1.05]"
                   />
                 </div>
                 <div className="flex items-center justify-between px-2 pb-0.5 pt-2">
                   <div className="min-w-0">
-                    <span className="block truncate font-display text-xs font-bold text-white group-hover:text-amber-200 sm:text-[13px]">
+                    <span className="block truncate font-display text-xs font-semibold text-white group-hover:text-sky-200 sm:text-[13px]">
                       {tile.label}
                     </span>
-                    <span className="block font-mono text-[10px] text-amber-300/95">
+                    <span className="block font-mono text-[10px] text-sky-300/90">
                       {tile.model}
                     </span>
                   </div>
-                  <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-slate-400 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-amber-300" />
+                  <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-slate-400 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-sky-300" />
                 </div>
               </button>
             ))}
@@ -191,9 +192,9 @@ export default function CompanyIntro({
             <div
               key={label}
               className="stagger-item"
-              style={{ animationDelay: `${420 + i * 95}ms` }}
+              style={{ animationDelay: `${420 + i * 80}ms` }}
             >
-              <div className="font-display text-2xl font-bold tracking-[-0.02em] text-amber-200 sm:text-3xl lg:text-[32px]">
+              <div className="font-display text-2xl font-semibold tracking-[-0.03em] text-sky-100 sm:text-3xl lg:text-[32px]">
                 {num}
               </div>
               <div className="mt-0.5 font-mono text-[10px] uppercase tracking-[0.16em] text-slate-400">
