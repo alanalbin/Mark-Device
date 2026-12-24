@@ -305,7 +305,7 @@ export default function CatalogApp({ initialData, dataSource }: CatalogAppProps)
         />
 
         {/* ============================ CATEGORIES ============================ */}
-        <section id="categories" className="bg-md-porcelain/90 py-16">
+        <section id="categories" className="bg-md-porcelain/70 py-16">
           <div className="mx-auto max-w-[1320px] px-5">
             <div className="mb-9 flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
               <div>
@@ -368,7 +368,7 @@ export default function CatalogApp({ initialData, dataSource }: CatalogAppProps)
         </section>
 
         {/* ============================ CATALOG ============================ */}
-        <section id="catalog" className="border-y border-stone-200 bg-white/85 py-16">
+        <section id="catalog" className="border-y border-stone-200 bg-white/65 py-16">
           <div className="mx-auto max-w-[1320px] px-5">
             <div className="mb-8 flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
               <div>
@@ -797,7 +797,7 @@ export default function CatalogApp({ initialData, dataSource }: CatalogAppProps)
         </section>
 
         {/* ============================ SOLUTIONS & OPTIONS ============================ */}
-        <section id="solutions" className="bg-white/80 py-20">
+        <section id="solutions" className="bg-white/60 py-20">
           <div className="mx-auto max-w-[1320px] px-5">
             <div className="mb-9">
               <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-md-orange">
@@ -910,7 +910,7 @@ export default function CatalogApp({ initialData, dataSource }: CatalogAppProps)
         </section>
 
         {/* ============================ ABOUT & CONTACT ============================ */}
-        <section id="industries" className="border-t border-stone-200 bg-md-porcelain/90 py-20">
+        <section id="industries" className="border-t border-stone-200 bg-md-porcelain/70 py-20">
           <div className="mx-auto max-w-[1320px] px-5">
             <div className="mb-10 flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
               <div>
@@ -1066,7 +1066,7 @@ export default function CatalogApp({ initialData, dataSource }: CatalogAppProps)
           </div>
         </section>
 
-        <section id="contact" className="border-t border-slate-200 bg-white/85 py-20">
+        <section id="contact" className="border-t border-slate-200 bg-white/65 py-20">
           <div className="mx-auto grid max-w-[1320px] items-start gap-10 px-5 lg:grid-cols-[0.95fr_1.05fr]">
             <div>
               <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-md-orange">
@@ -1268,7 +1268,7 @@ export default function CatalogApp({ initialData, dataSource }: CatalogAppProps)
         <a
           href="#contact"
           aria-label="Quick Quote Inquiry"
-          className="fixed bottom-4 right-4 z-30 inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-md-dark px-3.5 py-2 text-[11px] font-bold text-white shadow-2xl transition hover:-translate-y-0.5 hover:bg-md-blue sm:bottom-5 sm:right-5 sm:gap-2 sm:px-4 sm:py-2.5 sm:text-xs"
+          className="fixed bottom-4 left-4 z-30 inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-md-dark px-3.5 py-2 text-[11px] font-bold text-white shadow-2xl transition hover:-translate-y-0.5 hover:bg-md-blue sm:bottom-5 sm:left-5 sm:gap-2 sm:px-4 sm:py-2.5 sm:text-xs"
         >
           <Zap className="h-3.5 w-3.5 text-blue-400" />
           Quick Quote

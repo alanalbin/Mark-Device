@@ -282,7 +282,7 @@ export default function AdminPage() {
   // ============================== LOGIN SCREEN (ONLY Email + Password) ==============================
   if (!token) {
     return (
-      <div className="relative flex min-h-screen flex-col items-center justify-center bg-gradient-to-b from-[#faf9f7] via-white to-[#f1efe9] px-4 py-12">
+      <div className="relative flex min-h-screen flex-col items-center justify-center bg-gradient-to-b from-[#faf9f7]/55 via-white/30 to-[#f1efe9]/55 px-4 py-12">
         <Scene3D />
         <TiltCard maxDeg={5} className="modal-dialog-3d relative z-10 w-full max-w-md rounded-2xl border border-stone-200 bg-white/95 p-8 shadow-2xl backdrop-blur-md">
           <div className="mb-6 flex flex-col items-center text-center">

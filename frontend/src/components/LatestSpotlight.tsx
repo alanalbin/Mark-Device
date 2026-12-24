@@ -93,7 +93,7 @@ export default function LatestSpotlight({
         });
       }}
       onPointerLeave={() => setPointer({ x: 0, y: 0, px: 50, py: 45 })}
-      className="relative z-10 overflow-hidden border-b border-stone-200 bg-gradient-to-b from-[#faf9f7] via-white to-[#f1efe9] text-slate-950"
+      className="relative z-10 overflow-hidden border-b border-stone-200 bg-gradient-to-b from-[#faf9f7]/55 via-white/30 to-[#f1efe9]/55 text-slate-950"
     >
       {/* Dynamic soft studio spotlight */}
       <div
