@@ -348,7 +348,9 @@ export default function CatalogApp({ initialData, dataSource }: CatalogAppProps)
           totalMachines={visibleMachines.length}
           totalCategories={catalogData.categories.length}
           totalVariants={totalVariants}
+          machines={visibleMachines}
           onSelectCategory={jumpToCategory}
+          onInspectMachine={setSelectedMachine}
         />
 
         {/* ============================ 3D CINEMA SHOWFLOOR HERO ============================ */}

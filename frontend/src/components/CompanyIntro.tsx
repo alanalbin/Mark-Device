@@ -1,38 +1,42 @@
 "use client";
 
 import { ArrowRight, ArrowUpRight } from "lucide-react";
+import type { Machine } from "@/lib/types";
+import { resolveImageUrl } from "@/lib/api";
 
 interface CompanyIntroProps {
   totalMachines: number;
   totalCategories: number;
   totalVariants: number;
+  machines?: Machine[];
   onSelectCategory?: (catId: string) => void;
+  onInspectMachine?: (machine: Machine) => void;
 }
 
-const CAPABILITIES = [
+const SHOWCASE_TILES = [
   {
-    num: "01",
+    id: "SZ-580",
     catId: "horizontal",
-    title: "Primary Flow & VFFS",
-    detail: "High-speed horizontal wrappers, biscuit feeders & vertical form-fill-seal units"
+    label: "Horizontal Flow",
+    fallbackModel: "SZ-580",
+    fallbackImage: "/images/pdf/SZ-580.jpg",
+    span: "col-span-2 aspect-[16/9]"
   },
   {
-    num: "02",
+    id: "GDS210-10",
     catId: "premade",
-    title: "Premade Pouch & Vacuum",
-    detail: "Rotary multi-station baggers for stand-up, zipper, spout & extended shelf-life packs"
+    label: "Rotary Pouch",
+    fallbackModel: "GDS210-10",
+    fallbackImage: "/images/pdf/GDS210-10.jpg",
+    span: "aspect-[4/3]"
   },
   {
-    num: "03",
+    id: "WP-20",
     catId: "robotics",
-    title: "Cartoning & Robotics",
-    detail: "Automatic cartoning, case erecting, dynamic sorting & cobot palletizing"
-  },
-  {
-    num: "04",
-    catId: "food",
-    title: "Food Processing Systems",
-    detail: "Precision dumpling, siumai, wonton forming & shrimp peeling machinery"
+    label: "Cobot Palletizer",
+    fallbackModel: "WP-20",
+    fallbackImage: "/images/pdf/WP-20.jpg",
+    span: "aspect-[4/3]"
   }
 ];
 
@@ -40,13 +44,27 @@ export default function CompanyIntro({
   totalMachines,
   totalCategories,
   totalVariants,
-  onSelectCategory
+  machines = [],
+  onSelectCategory,
+  onInspectMachine
 }: CompanyIntroProps) {
+  const tiles = SHOWCASE_TILES.map((t) => {
+    const live =
+      machines.find((m) => m.id === t.id) ||
+      machines.find((m) => m.model.toLowerCase() === t.fallbackModel.toLowerCase());
+    return {
+      ...t,
+      live,
+      model: live?.model || t.fallbackModel,
+      image: live?.image || t.fallbackImage
+    };
+  });
+
   return (
     <section
       id="about"
       aria-label="About Mark Device"
-      className="relative z-10 bg-[#070b14]/38 py-8 text-white sm:py-10 lg:flex lg:min-h-[calc(100svh-72px)] lg:flex-col lg:justify-between lg:py-8"
+      className="relative z-10 bg-[#070b14]/38 py-8 text-white sm:py-10 lg:flex lg:min-h-[calc(100svh-72px)] lg:flex-col lg:justify-between lg:py-7"
     >
       <div className="mx-auto flex w-full max-w-[1320px] flex-1 flex-col justify-between px-4 sm:px-6">
         {/* Top Architectural Metadata Bar */}
@@ -62,39 +80,48 @@ export default function CompanyIntro({
           <div className="rule-draw h-[1px] w-full bg-gradient-to-r from-sky-400/50 via-white/15 to-transparent" />
         </div>
 
-        {/* Commanding Editorial Headline — Sized to Fit Cleanly Above the Fold */}
-        <div className="py-5 sm:py-6 lg:py-5">
-          <h1 className="headline-reveal max-w-5xl font-display text-[clamp(30px,4.8vw,62px)] font-semibold leading-[1.03] tracking-[-0.035em]">
-            <span className="text-slate-100">Engineering </span>
-            <span className="headline-shimmer font-bold">Complete Packaging Lines</span>{" "}
-            <span className="text-sky-100/80">for Modern Industry.</span>
-          </h1>
-          <div className="rule-draw mt-4 h-[2px] w-20 rounded-full bg-gradient-to-r from-sky-400 to-blue-500" />
-        </div>
+        {/* Main Split Hero: Editorial Left + Authentic Machine Photo Grid Right */}
+        <div className="my-auto grid items-center gap-8 py-6 lg:grid-cols-[1.06fr_0.94fr] lg:gap-12 lg:py-5">
+          {/* Left Column */}
+          <div>
+            <h1 className="headline-reveal font-display text-[clamp(30px,4.8vw,60px)] font-semibold leading-[1.03] tracking-[-0.035em]">
+              <span className="text-slate-100">Engineering </span>
+              <span className="headline-shimmer font-bold">Complete Packaging Lines</span>{" "}
+              <span className="text-sky-100/80">for Modern Industry.</span>
+            </h1>
 
-        {/* Two-Column Executive Statement + Hairline Capability Index */}
-        <div className="grid items-start gap-7 border-t border-white/10 pt-5 sm:pt-6 lg:grid-cols-[0.92fr_1.08fr] lg:gap-14 lg:pt-6">
-          {/* Left: Authoritative Company Overview + Clean Actions */}
-          <div className="headline-reveal-d1 flex flex-col justify-between">
-            <div>
-              <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-sky-300 sm:text-[11px]">
-                About the Company
-              </p>
-              <p className="mt-3 max-w-xl text-sm leading-[1.7] text-slate-200 sm:text-[15.5px]">
-                <strong className="font-semibold text-white">MARK DEVICE</strong> is a dedicated
-                importer and supplier of automatic packaging and food processing machinery serving
-                manufacturers from our headquarters in{" "}
-                <span className="text-sky-200">Kannur, Kerala</span> and branch office in{" "}
-                <span className="text-sky-200">Mangalore</span>.
-              </p>
-              <p className="mt-3 max-w-xl text-xs leading-[1.7] text-slate-400 sm:text-[14px]">
-                We deliver cohesive, turnkey production lines covering coding, primary wrapping,
-                weighing, cartoning, case packing, and robotic palletizing — configured around your
-                exact pouch formats, sanitation standards, and plant throughput.
-              </p>
+            <div className="rule-draw mt-4 h-[2px] w-20 rounded-full bg-gradient-to-r from-sky-400 to-blue-500" />
+
+            <p className="headline-reveal-d1 mt-5 max-w-xl text-sm leading-[1.72] text-slate-200 sm:text-[15.5px]">
+              <strong className="font-semibold text-white">MARK DEVICE</strong> is a dedicated
+              importer and supplier of automatic packaging and food processing machinery serving
+              manufacturers from <span className="text-sky-200">Kannur, Kerala</span> and{" "}
+              <span className="text-sky-200">Mangalore</span> — delivering turnkey lines tailored to
+              your product, pouch format, and output.
+            </p>
+
+            {/* Quick inline division links (borderless) */}
+            <div className="headline-reveal-d2 mt-5 flex flex-wrap gap-x-5 gap-y-2 text-xs font-medium text-slate-300">
+              {[
+                ["Flow & VFFS", "horizontal"],
+                ["Premade Pouch", "premade"],
+                ["Vacuum", "vacuum"],
+                ["Robotics & Cases", "robotics"],
+                ["Food Processing", "food"]
+              ].map(([lbl, catId]) => (
+                <button
+                  key={catId}
+                  type="button"
+                  onClick={() => onSelectCategory?.(catId)}
+                  className="inline-flex items-center gap-1.5 transition hover:text-sky-300"
+                >
+                  <span className="h-1 w-1 rounded-full bg-sky-400" />
+                  {lbl}
+                </button>
+              ))}
             </div>
 
-            <div className="mt-6 flex flex-wrap items-center gap-5">
+            <div className="headline-reveal-d3 mt-7 flex flex-wrap items-center gap-5">
               <a
                 href="#catalog"
                 className="inline-flex h-11 items-center gap-2 rounded-full bg-sky-400 px-6 text-sm font-semibold text-slate-950 shadow-card transition hover:-translate-y-0.5 hover:bg-sky-300"
@@ -112,38 +139,50 @@ export default function CompanyIntro({
             </div>
           </div>
 
-          {/* Right: Clean Hairline Core Divisions Index (Staggered Reveal, Zero Boxes) */}
-          <div>
-            <p className="mb-2 font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-slate-400 sm:text-[11px]">
-              Core Machinery Divisions
-            </p>
-            <div className="divide-y divide-white/10 border-t border-white/10">
-              {CAPABILITIES.map((cap, i) => (
-                <button
-                  key={cap.num}
-                  type="button"
-                  onClick={() => onSelectCategory?.(cap.catId)}
-                  style={{ animationDelay: `${220 + i * 90}ms` }}
-                  className="stagger-item group grid w-full grid-cols-[34px_1fr] items-start gap-2.5 py-2.5 text-left transition sm:grid-cols-[40px_1fr_auto] sm:items-center sm:py-3"
+          {/* Right Column: Clean Borderless Studio Photo Mosaic (100% Authentic PDF Photos) */}
+          <div className="grid grid-cols-2 gap-3.5 sm:gap-4">
+            {tiles.map((tile, i) => (
+              <button
+                key={tile.id}
+                type="button"
+                onClick={() => {
+                  if (tile.live && onInspectMachine) onInspectMachine(tile.live);
+                  else onSelectCategory?.(tile.catId);
+                }}
+                style={{ animationDelay: `${180 + i * 110}ms` }}
+                className={`stagger-item group relative overflow-hidden rounded-3xl bg-slate-900/55 p-2 text-left shadow-card transition duration-300 hover:-translate-y-1 hover:bg-slate-900/75 sm:p-2.5 ${
+                  i === 0 ? "col-span-2" : ""
+                }`}
+              >
+                <div
+                  className={`relative w-full overflow-hidden rounded-2xl bg-[#f8fafc] ${
+                    i === 0 ? "aspect-[16/8.2] p-3 sm:p-4" : "aspect-[4/3] p-2.5 sm:p-3"
+                  }`}
                 >
-                  <span className="font-mono text-xs font-semibold text-sky-400">{cap.num}</span>
-                  <div>
-                    <h2 className="font-display text-[15px] font-semibold tracking-tight text-white transition group-hover:text-sky-300 sm:text-base">
-                      {cap.title}
-                    </h2>
-                    <p className="text-[11.5px] leading-snug text-slate-400 sm:text-xs">
-                      {cap.detail}
-                    </p>
+                  <img
+                    src={resolveImageUrl(tile.image)}
+                    alt={`${tile.model} ${tile.label}`}
+                    className="h-full w-full object-contain transition duration-500 group-hover:scale-[1.05]"
+                  />
+                </div>
+                <div className="flex items-center justify-between px-2 pb-0.5 pt-2">
+                  <div className="min-w-0">
+                    <span className="block truncate font-display text-xs font-semibold text-white group-hover:text-sky-200 sm:text-[13px]">
+                      {tile.label}
+                    </span>
+                    <span className="block font-mono text-[10px] text-sky-300/90">
+                      {tile.model}
+                    </span>
                   </div>
-                  <ArrowUpRight className="hidden h-4 w-4 text-slate-500 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-sky-300 sm:block" />
-                </button>
-              ))}
-            </div>
+                  <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-slate-400 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-sky-300" />
+                </div>
+              </button>
+            ))}
           </div>
         </div>
 
         {/* Bottom Architectural KPI Ledger — Fits Cleanly Inside First Viewport! */}
-        <div className="mt-6 grid grid-cols-2 gap-x-6 gap-y-4 border-t border-white/10 pt-5 sm:grid-cols-4 sm:gap-x-8 lg:mt-5 lg:pt-4">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-4 border-t border-white/10 pt-4 sm:grid-cols-4 sm:gap-x-8">
           {[
             ["2010", "Trusted Since"],
             [String(totalMachines), "Machine Series"],
@@ -155,7 +194,7 @@ export default function CompanyIntro({
               className="stagger-item"
               style={{ animationDelay: `${420 + i * 80}ms` }}
             >
-              <div className="font-display text-2xl font-semibold tracking-[-0.03em] text-sky-100 sm:text-3xl lg:text-[34px]">
+              <div className="font-display text-2xl font-semibold tracking-[-0.03em] text-sky-100 sm:text-3xl lg:text-[32px]">
                 {num}
               </div>
               <div className="mt-0.5 font-mono text-[10px] uppercase tracking-[0.16em] text-slate-400">
