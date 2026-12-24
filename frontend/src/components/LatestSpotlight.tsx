@@ -113,31 +113,31 @@ export default function LatestSpotlight({
         className="pointer-events-none absolute inset-x-0 bottom-0 h-[44%] origin-bottom [transform:perspective(680px)_rotateX(58deg)] bg-[linear-gradient(to_right,rgba(56,189,248,0.08)_1px,transparent_1px),linear-gradient(to_top,rgba(56,189,248,0.08)_1px,transparent_1px)] bg-[size:68px_68px]"
       />
 
-      <div className="relative mx-auto flex min-h-[88vh] max-w-[1360px] flex-col justify-between px-5 pb-10 pt-10 lg:pt-12">
+      <div className="relative mx-auto flex min-h-[calc(100svh-68px)] max-w-[1360px] flex-col justify-between px-4 pb-6 pt-7 sm:px-5 sm:pb-10 sm:pt-10 lg:min-h-[88vh] lg:pt-12">
         {/* Top Monumental Masthead */}
         <div
           className="text-center"
           style={{
-            transform: `translate3d(0, ${(scrollP * -32).toFixed(1)}px, 0)`,
-            opacity: Math.max(0.22, 1 - scrollP * 1.15)
+            transform: `translate3d(0, ${(scrollP * -28).toFixed(1)}px, 0)`,
+            opacity: Math.max(0.25, 1 - scrollP * 1.1)
           }}
         >
-          <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.28em] text-sky-300/90">
-            Mark Device · Automated Packaging Showfloor · Since 2010
+          <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-sky-300/90 sm:text-[11px] sm:tracking-[0.28em]">
+            Mark Device · Automated Packaging · Since 2010
           </p>
-          <h1 className="mt-3 font-display text-[clamp(34px,6.2vw,76px)] font-extrabold uppercase leading-[0.96] tracking-[0.06em]">
+          <h1 className="mt-2.5 font-display text-[clamp(30px,8vw,76px)] font-extrabold uppercase leading-[0.98] tracking-[0.04em] sm:mt-3 sm:leading-[0.96] sm:tracking-[0.06em]">
             <span className="bg-gradient-to-b from-white via-slate-100 to-sky-300/80 bg-clip-text text-transparent">
               Precision in Motion
             </span>
           </h1>
-          <p className="mx-auto mt-3 max-w-xl text-sm text-slate-300/90 sm:text-base">
+          <p className="mx-auto mt-2.5 max-w-xl text-xs leading-relaxed text-slate-300/90 sm:mt-3 sm:text-base">
             {totalMachines} industrial machine series · {totalVariants} model variants across coding,
             packaging, robotics &amp; conveying.
           </p>
         </div>
 
         {/* Center 3D Orbital Showfloor Stage */}
-        <div className="relative my-8 grid items-center gap-6 lg:grid-cols-[200px_1fr_200px]">
+        <div className="relative my-5 grid items-center gap-4 sm:my-8 sm:gap-6 lg:grid-cols-[200px_1fr_200px]">
           {/* Left Edge Telemetry */}
           <div className="hidden space-y-5 text-left lg:block">
             <div className="border-l-2 border-sky-400/70 pl-4">
@@ -197,9 +197,31 @@ export default function LatestSpotlight({
                 key={active.id}
                 src={resolveImageUrl(active.image)}
                 alt={`${active.model} ${active.name}`}
-                className="stage-machine-swap aspect-[16/8] max-h-[300px] w-full object-contain transition duration-500 group-hover:scale-[1.03]"
+                className="stage-machine-swap aspect-[16/10] max-h-[220px] w-full object-contain transition duration-500 group-hover:scale-[1.03] sm:aspect-[16/8] sm:max-h-[300px]"
               />
             </button>
+
+            {/* Compact Mobile Telemetry Strip (shown on phones/tablets) */}
+            <div className="relative z-10 mt-4 grid w-full grid-cols-3 gap-2 rounded-2xl border border-white/15 bg-white/[0.06] p-3 text-center backdrop-blur-md lg:hidden">
+              <div className="min-w-0">
+                <span className="block font-mono text-[9px] uppercase tracking-wider text-sky-300">Output</span>
+                <strong className="mt-0.5 block truncate font-mono text-[11px] font-bold text-white">
+                  {active.speedLabel}
+                </strong>
+              </div>
+              <div className="min-w-0 border-x border-white/10 px-1">
+                <span className="block font-mono text-[9px] uppercase tracking-wider text-sky-300">Power</span>
+                <strong className="mt-0.5 block truncate font-mono text-[11px] font-bold text-white">
+                  {active.powerLabel}
+                </strong>
+              </div>
+              <div className="min-w-0">
+                <span className="block font-mono text-[9px] uppercase tracking-wider text-sky-300">Supply</span>
+                <strong className="mt-0.5 block truncate font-mono text-[11px] font-bold text-white">
+                  {active.powerSupply.split("/")[0].trim()}
+                </strong>
+              </div>
+            </div>
           </div>
 
           {/* Right Edge Telemetry */}
@@ -224,8 +246,8 @@ export default function LatestSpotlight({
         </div>
 
         {/* Bottom Docked Glass Control Bar (Switch Machines Live on 3D Stage!) */}
-        <div className="relative z-20 mx-auto flex w-full max-w-4xl flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/15 bg-white/[0.06] p-2.5 shadow-2xl backdrop-blur-xl">
-          <div className="flex flex-wrap items-center gap-1.5">
+        <div className="relative z-20 mx-auto flex w-full max-w-4xl flex-col gap-2.5 rounded-2xl border border-white/15 bg-white/[0.06] p-2.5 shadow-2xl backdrop-blur-xl sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-3">
+          <div className="no-scrollbar flex flex-nowrap items-center gap-1.5 overflow-x-auto sm:flex-wrap">
             {dockMachines.map((m) => {
               const isAct = m.id === active.id;
               return (
@@ -233,7 +255,7 @@ export default function LatestSpotlight({
                   key={m.id}
                   type="button"
                   onClick={() => setActiveId(m.id)}
-                  className={`rounded-xl px-3.5 py-2 font-mono text-xs font-bold transition ${
+                  className={`shrink-0 whitespace-nowrap rounded-xl px-3.5 py-2 font-mono text-[11px] font-bold transition sm:text-xs ${
                     isAct
                       ? "bg-gradient-to-r from-blue-600 to-sky-500 text-white shadow-[0_8px_22px_rgba(37,99,235,0.45)]"
                       : "text-slate-300 hover:bg-white/10 hover:text-white"
@@ -245,18 +267,18 @@ export default function LatestSpotlight({
             })}
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center">
             <button
               type="button"
               onClick={() => onInspect(active)}
-              className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-white/20 bg-white/10 px-4 text-xs font-semibold text-white transition hover:bg-white/20"
+              className="inline-flex h-10 items-center justify-center gap-1.5 rounded-xl border border-white/20 bg-white/10 px-4 text-xs font-semibold text-white transition hover:bg-white/20 sm:h-9"
             >
               Inspect Specs
             </button>
             <button
               type="button"
               onClick={() => onQuote(active)}
-              className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-white px-4 text-xs font-bold text-md-dark transition hover:bg-sky-200"
+              className="inline-flex h-10 items-center justify-center gap-1.5 rounded-xl bg-white px-4 text-xs font-bold text-md-dark transition hover:bg-sky-200 sm:h-9"
             >
               Get Quote <ArrowRight className="h-3.5 w-3.5" />
             </button>

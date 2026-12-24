@@ -39,15 +39,15 @@ export default function MachineModal({
 
   return (
     <div
-      className="modal-backdrop-3d fixed inset-0 z-50 flex items-center justify-center bg-slate-950/65 p-5 backdrop-blur-sm"
+      className="modal-backdrop-3d fixed inset-0 z-50 flex items-end justify-center bg-slate-950/65 p-0 backdrop-blur-sm sm:items-center sm:p-5"
       role="dialog"
       aria-modal="true"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="modal-dialog-3d flex max-h-[90vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl bg-white">
-        <div className="flex items-center justify-between gap-4 border-b border-slate-200 px-6 py-4">
+      <div className="modal-dialog-3d flex max-h-[92svh] w-full max-w-4xl flex-col overflow-hidden rounded-t-2xl bg-white sm:max-h-[90vh] sm:rounded-2xl">
+        <div className="flex items-start justify-between gap-3 border-b border-slate-200 px-4 py-3.5 sm:items-center sm:px-6 sm:py-4">
           <div className="flex flex-wrap items-center gap-3">
             <span className="rounded-md bg-md-blue px-2.5 py-1 font-mono text-xs font-bold tracking-wide text-white">
               {machine.model}
@@ -66,7 +66,7 @@ export default function MachineModal({
           </button>
         </div>
 
-        <div className="flex-1 overflow-y-auto p-6">
+        <div className="flex-1 overflow-y-auto p-4 sm:p-6">
           <div className="mb-6 grid gap-6 md:grid-cols-2">
             <div className="modal-stagger-1 rounded-xl border border-slate-200 bg-white p-4">
               <img
@@ -135,11 +135,11 @@ export default function MachineModal({
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 bg-slate-50 px-6 py-4">
+        <div className="flex flex-col gap-2.5 border-t border-slate-200 bg-slate-50 px-4 py-3.5 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-3 sm:px-6 sm:py-4">
           <button
             type="button"
             onClick={() => onToggleCompare(machine.id)}
-            className={`h-9 rounded-md border px-3.5 text-xs font-semibold transition ${
+            className={`h-10 rounded-md border px-3.5 text-xs font-semibold transition sm:h-9 ${
               isCompared
                 ? "border-md-blue bg-md-blue text-white"
                 : "border-slate-300 bg-white text-slate-700 hover:border-md-blue hover:text-md-blue"
@@ -147,11 +147,11 @@ export default function MachineModal({
           >
             {isCompared ? "✓ Added to Comparison" : "+ Add to Comparison"}
           </button>
-          <div className="flex items-center gap-2.5">
+          <div className="grid grid-cols-2 gap-2 sm:flex sm:items-center sm:gap-2.5">
             <button
               type="button"
               onClick={onClose}
-              className="h-9 rounded-md border border-slate-300 bg-white px-4 text-xs font-semibold text-slate-700 transition hover:bg-slate-100"
+              className="h-10 rounded-md border border-slate-300 bg-white px-4 text-xs font-semibold text-slate-700 transition hover:bg-slate-100 sm:h-9"
             >
               Close
             </button>
@@ -161,9 +161,9 @@ export default function MachineModal({
                 onClose();
                 onRequestQuote(machine);
               }}
-              className="h-9 rounded-md bg-md-orange px-4 text-xs font-semibold text-white transition hover:bg-md-orange-hover"
+              className="h-10 truncate rounded-md bg-md-orange px-3 text-xs font-semibold text-white transition hover:bg-md-orange-hover sm:h-9 sm:px-4"
             >
-              Request Quote for {machine.model}
+              Quote {machine.model}
             </button>
           </div>
         </div>

@@ -123,10 +123,10 @@ export default function AppleShowcase({ onSelectModel }: AppleShowcaseProps) {
     <section
       ref={trackRef}
       aria-label="Flagship 3D Scroll Showcase"
-      className="relative z-10 h-[270vh] bg-[#06090f] text-white"
+      className="relative z-10 h-[220vh] bg-[#06090f] text-white sm:h-[270vh]"
     >
       <div
-        className="sticky top-0 flex h-screen flex-col justify-center overflow-hidden"
+        className="sticky top-0 flex h-[100svh] flex-col justify-center overflow-hidden"
         onPointerMove={(e) => {
           if (e.pointerType !== "mouse") return;
           setPointer({
@@ -142,7 +142,7 @@ export default function AppleShowcase({ onSelectModel }: AppleShowcaseProps) {
         />
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.06),transparent_65%)]" />
 
-        <div className="relative mx-auto grid w-full max-w-[1320px] items-center gap-10 px-5 py-10 lg:grid-cols-[0.9fr_1.1fr]">
+        <div className="relative mx-auto grid w-full max-w-[1320px] items-center gap-6 px-4 py-6 sm:gap-10 sm:px-5 sm:py-10 lg:grid-cols-[0.9fr_1.1fr]">
           {/* Left copy gliding smoothly */}
           <div
             style={{
@@ -157,7 +157,7 @@ export default function AppleShowcase({ onSelectModel }: AppleShowcaseProps) {
 
             <h2
               key={active.id}
-              className="apple-text-glide font-display text-4xl font-extrabold leading-[1.06] tracking-tight sm:text-5xl lg:text-[54px]"
+              className="apple-text-glide font-display text-3xl font-extrabold leading-[1.06] tracking-tight sm:text-5xl lg:text-[54px]"
             >
               <span className="bg-gradient-to-r from-white via-white to-sky-300 bg-clip-text text-transparent">
                 {active.title}
@@ -245,19 +245,19 @@ export default function AppleShowcase({ onSelectModel }: AppleShowcaseProps) {
 
             {/* 3D Gliding Machine Card */}
             <div
-              className="relative w-full overflow-hidden rounded-3xl border border-white/20 bg-white p-5 shadow-[0_40px_110px_rgba(0,0,0,0.65)] sm:p-7"
+              className="relative w-full overflow-hidden rounded-2xl border border-white/20 bg-white p-3.5 shadow-[0_40px_110px_rgba(0,0,0,0.65)] sm:rounded-3xl sm:p-7"
               style={{
                 transform: `perspective(1400px) translate3d(${glideX.toFixed(1)}px, 0, 20px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) scale(${scale.toFixed(3)})`,
                 transformStyle: "preserve-3d",
                 transition: "transform 140ms linear"
               }}
             >
-              <div className="mb-3 flex items-center justify-between">
-                <span className="rounded-md bg-md-blue px-2.5 py-1 font-mono text-xs font-bold text-white">
+              <div className="mb-2 flex items-center justify-between gap-2 sm:mb-3">
+                <span className="rounded-md bg-md-blue px-2.5 py-1 font-mono text-[11px] font-bold text-white sm:text-xs">
                   {active.model}
                 </span>
-                <span className="font-mono text-[11px] font-semibold text-slate-400">
-                  SCROLL TO EXPLORE · {Math.round(progress * 100)}%
+                <span className="font-mono text-[10px] font-semibold text-slate-500 sm:text-[11px] sm:text-slate-400">
+                  {active.calloutTop.value} · {Math.round(progress * 100)}%
                 </span>
               </div>
               <img

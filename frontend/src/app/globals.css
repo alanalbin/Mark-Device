@@ -343,3 +343,47 @@ body {
 .stage-machine-swap {
   animation: stageMachineSwap 520ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
+
+/* ============================================================================
+   MOBILE ERGONOMICS & OVERFLOW GUARDS
+   ============================================================================ */
+html,
+body {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Smooth momentum horizontal scrolling on mobile tables & tab rails */
+.overflow-x-auto {
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Keep touch devices crisp & prevent stuck hover tilts while scrolling */
+@media (hover: none) and (pointer: coarse) {
+  .tilt-card:hover,
+  .tilt-card.tilt-active {
+    transform: none !important;
+  }
+  .tilt-card::after {
+    display: none !important;
+  }
+}
+
+/* Tighter, faster mobile 3D reveal */
+@media (max-width: 640px) {
+  .reveal-3d {
+    transform: perspective(900px) translate3d(0, 16px, 0) rotateX(3deg);
+  }
+  .stage-floor-ring,
+  .stage-floor-ring-inner {
+    max-width: 92vw;
+  }
+}

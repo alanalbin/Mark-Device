@@ -194,13 +194,13 @@ export default function CatalogApp({ initialData, dataSource }: CatalogAppProps)
       <Scene3D />
 
       {/* ============================ HEADER (OBSIDIAN LUXURY GLASS) ============================ */}
-      <header className="sticky top-0 z-40 h-[72px] border-b border-white/10 bg-md-dark/90 backdrop-blur-xl">
-        <div className="mx-auto flex h-full max-w-[1320px] items-center justify-between gap-4 px-5">
+      <header className="sticky top-0 z-40 h-[68px] border-b border-white/10 bg-md-dark/92 backdrop-blur-xl sm:h-[72px]">
+        <div className="mx-auto flex h-full max-w-[1320px] items-center justify-between gap-2.5 px-3.5 sm:gap-4 sm:px-5">
           <a href="#top" className="inline-flex shrink-0 items-center transition hover:opacity-90" aria-label="Mark Device Home">
             <img
               src={resolveImageUrl("/images/pdf/mark-device-logo.png")}
               alt="MARK DEVICE Complete Packaging Solution"
-              className="h-10 w-auto object-contain"
+              className="h-8 w-auto max-w-[148px] object-contain sm:h-10 sm:max-w-none"
             />
           </a>
 
@@ -391,15 +391,15 @@ export default function CatalogApp({ initialData, dataSource }: CatalogAppProps)
             </div>
 
             {/* Filter Toolbar */}
-            <div className="mb-6 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
-              <div className="flex flex-wrap items-center gap-3">
-                <div className="relative min-w-[240px] flex-1">
+            <div className="mb-6 rounded-2xl border border-slate-200 bg-white p-3.5 shadow-sm sm:p-4">
+              <div className="grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap sm:items-center sm:gap-3">
+                <div className="relative col-span-2 sm:min-w-[240px] sm:flex-1">
                   <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
                   <input
                     type="text"
                     value={search}
                     onChange={(e) => setSearch(e.target.value)}
-                    placeholder="Search model or application (GDS210, SZ-580, vacuum, liquid, dumpling)..."
+                    placeholder="Search model (SZ5800, GDS210, liquid...)"
                     className="h-10 w-full rounded-md border border-slate-200 bg-slate-50 pl-10 pr-9 text-sm outline-none transition focus:border-md-orange focus:bg-white focus:ring-2 focus:ring-md-orange/15"
                   />
                   {search && (
@@ -417,38 +417,38 @@ export default function CatalogApp({ initialData, dataSource }: CatalogAppProps)
                 <select
                   value={power}
                   onChange={(e) => setPower(e.target.value)}
-                  className="h-10 rounded-md border border-slate-200 bg-white px-3 text-xs font-medium text-slate-700"
+                  className="h-10 w-full rounded-md border border-slate-200 bg-white px-2.5 text-xs font-medium text-slate-700 sm:w-auto sm:px-3"
                 >
                   <option value="all">Power: All</option>
-                  <option value="220V">220V / 1Ph / 50Hz</option>
-                  <option value="380V">380V / 3Ph / 50Hz</option>
+                  <option value="220V">220V / 1Ph</option>
+                  <option value="380V">380V / 3Ph</option>
                 </select>
 
                 <select
                   value={feature}
                   onChange={(e) => setFeature(e.target.value)}
-                  className="h-10 rounded-md border border-slate-200 bg-white px-3 text-xs font-medium text-slate-700"
+                  className="h-10 w-full rounded-md border border-slate-200 bg-white px-2.5 text-xs font-medium text-slate-700 sm:w-auto sm:px-3"
                 >
                   <option value="all">Feature: All</option>
-                  <option value="Stainless steel">Stainless Steel Body</option>
-                  <option value="Box motion">Box Motion Sealing</option>
-                  <option value="Rotary motion">Rotary Motion Sealing</option>
+                  <option value="Stainless steel">Stainless Steel</option>
+                  <option value="Box motion">Box Motion</option>
+                  <option value="Rotary motion">Rotary Motion</option>
                   <option value="robot">Robotic / Cobot</option>
-                  <option value="Carbon steel">Carbon Steel Body</option>
+                  <option value="Carbon steel">Carbon Steel</option>
                 </select>
 
                 <select
                   value={sort}
                   onChange={(e) => setSort(e.target.value)}
-                  className="h-10 rounded-md border border-slate-200 bg-white px-3 text-xs font-medium text-slate-700"
+                  className="h-10 w-full rounded-md border border-slate-200 bg-white px-2.5 text-xs font-medium text-slate-700 sm:w-auto sm:px-3"
                 >
                   <option value="featured">Sort: Featured</option>
                   <option value="name-asc">Sort: Model A–Z</option>
-                  <option value="speed-desc">Sort: Speed (High→Low)</option>
-                  <option value="power-asc">Sort: Power (Low→High)</option>
+                  <option value="speed-desc">Sort: Speed ↓</option>
+                  <option value="power-asc">Sort: Power ↑</option>
                 </select>
 
-                <div className="inline-flex overflow-hidden rounded-md border border-slate-200 bg-slate-50">
+                <div className="inline-flex h-10 w-fit justify-self-end overflow-hidden rounded-md border border-slate-200 bg-slate-50">
                   <button
                     type="button"
                     onClick={() => setView("grid")}
@@ -472,11 +472,11 @@ export default function CatalogApp({ initialData, dataSource }: CatalogAppProps)
                 </div>
               </div>
 
-              <div className="mt-3.5 flex flex-wrap gap-2 border-t border-slate-200 pt-3.5">
+              <div className="no-scrollbar mt-3.5 flex flex-nowrap gap-2 overflow-x-auto border-t border-slate-200 pt-3.5 sm:flex-wrap">
                 <button
                   type="button"
                   onClick={() => setCategory("all")}
-                  className={`h-8 rounded-full border px-3 text-xs font-medium transition ${
+                  className={`h-8 shrink-0 whitespace-nowrap rounded-full border px-3 text-xs font-medium transition ${
                     category === "all"
                       ? "border-slate-900 bg-slate-900 text-white"
                       : "border-slate-200 bg-white text-slate-600 hover:border-slate-400"
@@ -489,7 +489,7 @@ export default function CatalogApp({ initialData, dataSource }: CatalogAppProps)
                     key={cat.id}
                     type="button"
                     onClick={() => setCategory(cat.id)}
-                    className={`h-8 rounded-full border px-3 text-xs font-medium transition ${
+                    className={`h-8 shrink-0 whitespace-nowrap rounded-full border px-3 text-xs font-medium transition ${
                       category === cat.id
                         ? "border-slate-900 bg-slate-900 text-white"
                         : "border-slate-200 bg-white text-slate-600 hover:border-slate-400"
@@ -1196,16 +1196,16 @@ export default function CatalogApp({ initialData, dataSource }: CatalogAppProps)
 
       {/* Floating Compare Bar */}
       {compareIds.length > 0 && (
-        <div className="fixed bottom-5 left-1/2 z-40 flex w-[min(860px,calc(100%-32px))] -translate-x-1/2 flex-wrap items-center justify-between gap-3 rounded-xl border border-white/15 bg-md-dark px-5 py-3 text-white shadow-2xl">
+        <div className="fixed bottom-3 left-1/2 z-40 flex w-[calc(100%-24px)] max-w-[860px] -translate-x-1/2 flex-col items-stretch gap-2.5 rounded-xl border border-white/15 bg-md-dark px-4 py-3 text-white shadow-2xl sm:bottom-5 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-3 sm:px-5">
           <div>
             <div className="mb-1 text-[10px] font-bold uppercase tracking-widest text-sky-300">
-              Side-by-Side Comparison (max 4)
+              Comparison ({compareIds.length}/4)
             </div>
-            <div className="flex flex-wrap gap-2">
+            <div className="no-scrollbar flex flex-nowrap gap-1.5 overflow-x-auto sm:flex-wrap sm:gap-2">
               {comparedMachines.map((m) => (
                 <span
                   key={m.id}
-                  className="inline-flex items-center gap-1.5 rounded bg-white/10 px-2.5 py-1 font-mono text-xs"
+                  className="inline-flex shrink-0 items-center gap-1.5 rounded bg-white/10 px-2.5 py-1 font-mono text-[11px] sm:text-xs"
                 >
                   {m.model}
                   <button
@@ -1219,18 +1219,18 @@ export default function CatalogApp({ initialData, dataSource }: CatalogAppProps)
               ))}
             </div>
           </div>
-          <div className="flex gap-2">
+          <div className="grid grid-cols-2 gap-2 sm:flex">
             <button
               type="button"
               onClick={() => setCompareIds([])}
-              className="h-8 rounded-md border border-white/25 px-3 text-xs font-semibold hover:bg-white/10"
+              className="h-9 rounded-md border border-white/25 px-3 text-xs font-semibold hover:bg-white/10 sm:h-8"
             >
               Clear
             </button>
             <button
               type="button"
               onClick={() => setCompareOpen(true)}
-              className="h-8 rounded-md bg-md-orange px-3.5 text-xs font-semibold hover:bg-md-orange-hover"
+              className="h-9 rounded-md bg-md-orange px-3.5 text-xs font-semibold hover:bg-md-orange-hover sm:h-8"
             >
               Compare Now
             </button>
@@ -1268,7 +1268,7 @@ export default function CatalogApp({ initialData, dataSource }: CatalogAppProps)
         <a
           href="#contact"
           aria-label="Quick Quote Inquiry"
-          className="fixed bottom-5 right-5 z-30 inline-flex items-center gap-2 rounded-full border border-md-gold/40 bg-md-dark px-4 py-2.5 text-xs font-bold text-white shadow-2xl transition hover:-translate-y-0.5 hover:bg-md-orange"
+          className="fixed bottom-4 right-4 z-30 inline-flex items-center gap-1.5 rounded-full border border-md-gold/40 bg-md-dark px-3.5 py-2 text-[11px] font-bold text-white shadow-2xl transition hover:-translate-y-0.5 hover:bg-md-orange sm:bottom-5 sm:right-5 sm:gap-2 sm:px-4 sm:py-2.5 sm:text-xs"
         >
           <Zap className="h-3.5 w-3.5 text-md-gold" />
           Quick Quote

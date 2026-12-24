@@ -383,18 +383,18 @@ export default function AdminPage() {
             <span className="hidden text-xs font-medium text-slate-300 sm:inline">{adminEmail}</span>
             <Link
               href="/"
-              className="inline-flex h-9 items-center gap-1.5 rounded-md border border-white/20 px-3 text-xs font-semibold text-white hover:bg-white/10"
+              className="inline-flex h-9 items-center gap-1 rounded-md border border-white/20 px-2.5 text-xs font-semibold text-white hover:bg-white/10 sm:gap-1.5 sm:px-3"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
-              View Site
+              <span className="hidden sm:inline">View Site</span>
             </Link>
             <button
               type="button"
               onClick={handleLogout}
-              className="inline-flex h-9 items-center gap-1.5 rounded-md bg-white/10 px-3 text-xs font-semibold text-white hover:bg-red-600"
+              className="inline-flex h-9 items-center gap-1 rounded-md bg-white/10 px-2.5 text-xs font-semibold text-white hover:bg-red-600 sm:gap-1.5 sm:px-3"
             >
               <LogOut className="h-3.5 w-3.5" />
-              Sign Out
+              <span className="hidden sm:inline">Sign Out</span>
             </button>
           </div>
         </div>
@@ -402,7 +402,7 @@ export default function AdminPage() {
 
       <main className="mx-auto max-w-7xl px-5 py-8">
         {/* KPI Cards */}
-        <div className="mb-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mb-7 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
           {[
             ["Total Quotes", quotes.length, "text-md-blue"],
             ["New Quote Leads", newQuotesCount, "text-md-orange"],
@@ -636,7 +636,7 @@ export default function AdminPage() {
       {/* Machine Add / Edit Modal */}
       {editorOpen && (
         <div
-          className="modal-backdrop-3d fixed inset-0 z-50 flex items-center justify-center bg-slate-950/65 p-5 backdrop-blur-sm"
+          className="modal-backdrop-3d fixed inset-0 z-50 flex items-end justify-center bg-slate-950/65 p-0 backdrop-blur-sm sm:items-center sm:p-5"
           onClick={(e) => {
             if (e.target === e.currentTarget) setEditorOpen(false);
           }}

@@ -49,15 +49,15 @@ export default function CompareModal({
 
   return (
     <div
-      className="modal-backdrop-3d fixed inset-0 z-50 flex items-center justify-center bg-slate-950/65 p-5 backdrop-blur-sm"
+      className="modal-backdrop-3d fixed inset-0 z-50 flex items-end justify-center bg-slate-950/65 p-0 backdrop-blur-sm sm:items-center sm:p-5"
       role="dialog"
       aria-modal="true"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="modal-dialog-3d flex max-h-[90vh] w-full max-w-6xl flex-col overflow-hidden rounded-2xl bg-white">
-        <div className="flex items-center justify-between gap-4 border-b border-slate-200 px-6 py-4">
+      <div className="modal-dialog-3d flex max-h-[92svh] w-full max-w-6xl flex-col overflow-hidden rounded-t-2xl bg-white sm:max-h-[90vh] sm:rounded-2xl">
+        <div className="flex items-center justify-between gap-3 border-b border-slate-200 px-4 py-3.5 sm:px-6 sm:py-4">
           <div className="flex items-center gap-3">
             <span className="rounded-md bg-md-orange px-2.5 py-1 font-mono text-xs font-bold text-white">
               COMPARE
@@ -76,7 +76,7 @@ export default function CompareModal({
           </button>
         </div>
 
-        <div className="flex-1 overflow-auto p-6">
+        <div className="flex-1 overflow-auto p-4 sm:p-6">
           <div className="overflow-x-auto rounded-xl border border-slate-200">
             <table className="w-full border-collapse text-left text-sm">
               <thead>
