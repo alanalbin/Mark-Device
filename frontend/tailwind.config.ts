@@ -6,19 +6,19 @@ const config: Config = {
     extend: {
       colors: {
         md: {
-          /* Primary Brand — Harmonized Sapphire & Cyan matching uploaded Mark Device logo */
-          orange: "#1d4ed8",
-          "orange-hover": "#1e40af",
-          "orange-soft": "#eff6ff",
-          "orange-border": "#bfdbfe",
-          gold: "#38bdf8",
-          blue: "#0f3a8a",
-          "blue-deep": "#081c44",
-          "blue-soft": "#eef4fc",
-          /* Surfaces — Deep Sapphire Navy & Brushed Titanium */
-          dark: "#071120",
-          "dark-elevated": "#0d1c33",
-          porcelain: "#f4f7fb"
+          /* Controlled Brand Cobalt — echoes Mark Device logo cleanly without flooding UI */
+          orange: "#111318",
+          "orange-hover": "#1b4fd8",
+          "orange-soft": "#eef2fb",
+          "orange-border": "#c7d6f5",
+          gold: "#1b4fd8",
+          blue: "#0f3d91",
+          "blue-deep": "#0a2760",
+          "blue-soft": "#f1f4fb",
+          /* Surfaces — Nordic Light Alabaster & Matte Charcoal Graphite */
+          dark: "#14161b",
+          "dark-elevated": "#1d2027",
+          porcelain: "#f5f4f0"
         }
       },
       fontFamily: {
@@ -27,8 +27,8 @@ const config: Config = {
         mono: ["var(--font-jetbrains)", "ui-monospace", "monospace"]
       },
       boxShadow: {
-        card: "0 4px 20px rgba(7, 17, 32, 0.05)",
-        "card-hover": "0 24px 56px rgba(7, 17, 32, 0.14), 0 0 0 1px rgba(56, 189, 248, 0.25)"
+        card: "0 2px 14px rgba(17, 19, 24, 0.05)",
+        "card-hover": "0 22px 50px rgba(17, 19, 24, 0.11), 0 0 0 1px rgba(17, 19, 24, 0.08)"
       }
     }
   },

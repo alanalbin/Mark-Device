@@ -119,10 +119,10 @@ export default function Scene3D() {
       const yaw = pointer.x * 0.12 + Math.sin(t * 0.45) * 0.02 + (smoothScroll - 0.5) * 0.12;
       const pitch = 0.28 + pointer.y * 0.07;
 
-      // 1. Subtle architectural 3D gyroscope rings (rotary engineering motif)
-      drawRing3D(250, 1.12, yaw * 0.7, t * 0.35 + smoothScroll * 1.4, "rgba(15, 58, 138, 0.09)");
-      drawRing3D(330, 1.24, yaw * 0.5, -t * 0.22 - smoothScroll * 0.9, "rgba(56, 189, 248, 0.11)", [6, 10]);
-      drawRing3D(410, 1.32, yaw * 0.35, t * 0.12, "rgba(15, 58, 138, 0.055)");
+      // 1. Subtle architectural 3D gyroscope rings (pewter / warm graphite)
+      drawRing3D(250, 1.12, yaw * 0.7, t * 0.35 + smoothScroll * 1.4, "rgba(17, 19, 24, 0.065)");
+      drawRing3D(330, 1.24, yaw * 0.5, -t * 0.22 - smoothScroll * 0.9, "rgba(15, 61, 145, 0.075)", [6, 10]);
+      drawRing3D(410, 1.32, yaw * 0.35, t * 0.12, "rgba(17, 19, 24, 0.04)");
 
       // 2. Flowing satin 3D contour wave ribbon mesh
       const grid: ({ x: number; y: number; s: number; z: number } | null)[][] = [];
@@ -146,8 +146,8 @@ export default function Scene3D() {
         const alpha = Math.max(0.015, depthFade * 0.125);
         ctx.strokeStyle =
           r % 3 === 0
-            ? `rgba(14, 165, 233, ${(alpha * 0.95).toFixed(3)})`
-            : `rgba(15, 58, 138, ${alpha.toFixed(3)})`;
+            ? `rgba(15, 61, 145, ${(alpha * 0.65).toFixed(3)})`
+            : `rgba(17, 19, 24, ${(alpha * 0.58).toFixed(3)})`;
         ctx.lineWidth = r % 3 === 0 ? 1.05 : 0.8;
         ctx.beginPath();
         let active = false;
@@ -174,8 +174,8 @@ export default function Scene3D() {
             const dotA = Math.max(0.02, depthFade * 0.22);
             ctx.fillStyle =
               (r + c) % 4 === 0
-                ? `rgba(56, 189, 248, ${dotA.toFixed(3)})`
-                : `rgba(15, 58, 138, ${(dotA * 0.8).toFixed(3)})`;
+                ? `rgba(15, 61, 145, ${(dotA * 0.72).toFixed(3)})`
+                : `rgba(17, 19, 24, ${(dotA * 0.55).toFixed(3)})`;
             ctx.beginPath();
             ctx.arc(p.x, p.y, Math.max(0.9, p.s * 1.45), 0, Math.PI * 2);
             ctx.fill();

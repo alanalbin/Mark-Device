@@ -193,8 +193,8 @@ export default function CatalogApp({ initialData, dataSource }: CatalogAppProps)
       <IntroLoader />
       <Scene3D />
 
-      {/* ============================ HEADER (OBSIDIAN LUXURY GLASS) ============================ */}
-      <header className="sticky top-0 z-40 h-[68px] border-b border-white/10 bg-md-dark/92 backdrop-blur-xl sm:h-[72px]">
+      {/* ============================ HEADER (NORDIC FROSTED GLASS) ============================ */}
+      <header className="sticky top-0 z-40 h-[68px] border-b border-stone-200/90 bg-white/90 backdrop-blur-xl sm:h-[72px]">
         <div className="mx-auto flex h-full max-w-[1320px] items-center justify-between gap-2.5 px-3.5 sm:gap-4 sm:px-5">
           <a href="#top" className="inline-flex shrink-0 items-center transition hover:opacity-90" aria-label="Mark Device Home">
             <img
@@ -215,7 +215,7 @@ export default function CatalogApp({ initialData, dataSource }: CatalogAppProps)
               <a
                 key={href}
                 href={href}
-                className="rounded-full px-3.5 py-2 text-sm font-medium text-slate-300 transition hover:bg-white/10 hover:text-white"
+                className="rounded-full px-3.5 py-2 text-sm font-medium text-slate-600 transition hover:bg-stone-100 hover:text-slate-950"
               >
                 {label}
               </a>
@@ -230,19 +230,19 @@ export default function CatalogApp({ initialData, dataSource }: CatalogAppProps)
               }
               className={`inline-flex h-10 items-center gap-2 rounded-full border px-3.5 text-xs font-semibold transition ${
                 compareIds.length > 0
-                  ? "border-md-gold bg-md-gold/15 text-md-gold"
-                  : "border-white/15 bg-white/5 text-slate-200 hover:border-md-gold/60 hover:text-white"
+                  ? "border-md-blue bg-md-blue-soft text-md-blue"
+                  : "border-stone-200 bg-white text-slate-700 hover:border-md-blue/50 hover:text-slate-950"
               }`}
             >
               <ArrowLeftRight className="h-3.5 w-3.5" />
               <span className="hidden sm:inline">Compare</span>
-              <span className="inline-flex h-5 min-w-[20px] items-center justify-center rounded-full bg-md-orange px-1.5 text-[11px] font-bold text-white">
+              <span className="inline-flex h-5 min-w-[20px] items-center justify-center rounded-full bg-md-dark px-1.5 text-[11px] font-bold text-white">
                 {compareIds.length}
               </span>
             </button>
             <a
               href="#contact"
-              className="hidden h-9 items-center rounded-full bg-gradient-to-r from-blue-600 to-sky-500 px-4 text-xs font-bold text-white shadow-[0_4px_16px_rgba(37,99,235,0.32)] transition hover:brightness-110 sm:inline-flex"
+              className="hidden h-9 items-center rounded-full bg-md-dark px-4 text-xs font-bold text-white shadow-sm transition hover:bg-md-blue sm:inline-flex"
             >
               Request Quote
             </a>
@@ -250,7 +250,7 @@ export default function CatalogApp({ initialData, dataSource }: CatalogAppProps)
               type="button"
               onClick={() => setMobileMenu((v) => !v)}
               aria-label="Toggle Menu"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/5 text-white md:hidden"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-stone-200 bg-white text-slate-900 md:hidden"
             >
               <Menu className="h-5 w-5" />
             </button>
@@ -258,7 +258,7 @@ export default function CatalogApp({ initialData, dataSource }: CatalogAppProps)
         </div>
 
         {mobileMenu && (
-          <div className="border-b border-white/10 bg-md-dark px-5 pb-5 pt-2 shadow-2xl md:hidden">
+          <div className="border-b border-stone-200 bg-white px-5 pb-5 pt-2 shadow-xl md:hidden">
             <div className="flex flex-col gap-1">
               {[
                 ["Categories", "#categories"],
@@ -272,7 +272,7 @@ export default function CatalogApp({ initialData, dataSource }: CatalogAppProps)
                   key={href}
                   href={href}
                   onClick={() => setMobileMenu(false)}
-                  className="rounded-md px-3 py-2.5 text-sm font-semibold text-slate-200 hover:bg-white/10 hover:text-white"
+                  className="rounded-md px-3 py-2.5 text-sm font-semibold text-slate-700 hover:bg-stone-100 hover:text-slate-950"
                 >
                   {label}
                 </a>
@@ -714,14 +714,14 @@ export default function CatalogApp({ initialData, dataSource }: CatalogAppProps)
           <div className="mx-auto max-w-[1320px] px-5">
             <div className="mb-9 flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
               <div>
-                <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-md-orange">
-                  <span className="h-0.5 w-4 bg-md-orange" /> Turnkey Integration
+                <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-blue-400">
+                  <span className="h-0.5 w-4 bg-blue-400" /> Turnkey Integration
                 </span>
                 <h2 className="mt-2 font-display text-3xl font-extrabold tracking-tight text-white">
                   One-Stop 7-Step Automatic Packing Line
                 </h2>
               </div>
-              <p className="max-w-md text-sm text-slate-300">
+              <p className="max-w-md text-sm text-stone-300">
                 Click any station below to explore how Mark Device synchronizes primary wrapping, sorting,
                 cartoning, case packing, sealing, and palletizing.
               </p>
@@ -737,18 +737,18 @@ export default function CatalogApp({ initialData, dataSource }: CatalogAppProps)
                     onClick={() => setActiveStep(w.step)}
                     className={`rounded-xl border p-3.5 text-left transition duration-200 hover:-translate-y-1 ${
                       active
-                        ? "border-md-orange bg-gradient-to-b from-md-orange/25 to-md-dark-elevated shadow-lg"
-                        : "border-white/10 bg-md-dark-elevated hover:border-md-orange/50"
+                        ? "border-blue-500/80 bg-gradient-to-b from-blue-600/25 to-md-dark-elevated shadow-lg"
+                        : "border-white/10 bg-md-dark-elevated hover:border-blue-400/50"
                     }`}
                   >
                     <span
                       className={`mb-2.5 inline-flex h-6 w-6 items-center justify-center rounded-full font-mono text-xs font-bold ${
-                        active ? "bg-md-orange text-white" : "bg-white/10 text-white"
+                        active ? "bg-blue-500 text-white" : "bg-white/10 text-white"
                       }`}
                     >
                       {w.step}
                     </span>
-                    <span className="block font-mono text-[11px] text-sky-300">{w.code}</span>
+                    <span className="block font-mono text-[11px] text-blue-300">{w.code}</span>
                     <span className="mt-0.5 block text-xs font-bold leading-snug text-white">{w.title}</span>
                   </button>
                 );
@@ -767,18 +767,18 @@ export default function CatalogApp({ initialData, dataSource }: CatalogAppProps)
                 />
               </div>
               <div>
-                <span className="text-xs font-bold uppercase tracking-widest text-md-orange">
+                <span className="text-xs font-bold uppercase tracking-widest text-blue-400">
                   Stage {activeWorkflow.step} of 7 · {activeWorkflow.code}
                 </span>
                 <h3 className="mt-2 font-display text-2xl font-extrabold text-white">
                   {activeWorkflow.title}
                 </h3>
-                <p className="mt-3 text-sm leading-relaxed text-slate-300">{activeWorkflow.desc}</p>
+                <p className="mt-3 text-sm leading-relaxed text-stone-300">{activeWorkflow.desc}</p>
                 <div className="my-5 flex flex-wrap gap-2">
                   {activeWorkflow.specs.map((sp) => (
                     <span
                       key={sp}
-                      className="rounded-md border border-white/15 bg-white/10 px-3 py-1.5 text-xs text-slate-100"
+                      className="rounded-md border border-white/15 bg-white/10 px-3 py-1.5 text-xs text-stone-100"
                     >
                       {sp}
                     </span>
@@ -787,7 +787,7 @@ export default function CatalogApp({ initialData, dataSource }: CatalogAppProps)
                 <button
                   type="button"
                   onClick={() => jumpToCategory(activeWorkflow.category)}
-                  className="h-9 rounded-md bg-md-orange px-4 text-xs font-semibold text-white transition hover:bg-md-orange-hover"
+                  className="h-9 rounded-md bg-white px-4 text-xs font-bold text-md-dark transition hover:bg-blue-50"
                 >
                   Browse Matching Machines
                 </button>
@@ -982,7 +982,7 @@ export default function CatalogApp({ initialData, dataSource }: CatalogAppProps)
                     }}
                     className="reveal-3d group cursor-pointer rounded-2xl border border-stone-200 bg-white p-6 transition hover:border-md-orange"
                   >
-                    <div className="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-md-dark text-md-gold transition group-hover:bg-md-orange group-hover:text-white">
+                    <div className="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-md-blue-soft text-md-blue transition group-hover:bg-md-dark group-hover:text-white">
                       <Icon className="h-5 w-5" />
                     </div>
                     <h3 className="font-display text-base font-bold text-slate-900">{ind.title}</h3>
@@ -998,8 +998,8 @@ export default function CatalogApp({ initialData, dataSource }: CatalogAppProps)
             {/* Why Choose Mark Device */}
             <div className="mt-16 rounded-3xl bg-md-dark p-8 text-white shadow-2xl sm:p-10">
               <div className="mb-8 max-w-2xl">
-                <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-md-gold">
-                  <span className="h-0.5 w-4 bg-md-gold" /> Why Choose Mark Device
+                <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-blue-400">
+                  <span className="h-0.5 w-4 bg-blue-400" /> Why Choose Mark Device
                 </span>
                 <h3 className="mt-2 font-display text-2xl font-extrabold sm:text-3xl">
                   Engineered for Reliability, Hygiene &amp; Output
@@ -1032,9 +1032,9 @@ export default function CatalogApp({ initialData, dataSource }: CatalogAppProps)
                   const Icon = item.icon;
                   return (
                     <div key={item.title} className="rounded-2xl border border-white/10 bg-md-dark-elevated p-5">
-                      <Icon className="mb-3 h-5 w-5 text-md-gold" />
+                      <Icon className="mb-3 h-5 w-5 text-blue-400" />
                       <h4 className="font-display text-sm font-bold text-white">{item.title}</h4>
-                      <p className="mt-1.5 text-xs leading-relaxed text-slate-400">{item.desc}</p>
+                      <p className="mt-1.5 text-xs leading-relaxed text-stone-400">{item.desc}</p>
                     </div>
                   );
                 })}
@@ -1042,8 +1042,8 @@ export default function CatalogApp({ initialData, dataSource }: CatalogAppProps)
 
               {/* 5-Stage Core Machine Architecture */}
               <div className="mt-10 border-t border-white/10 pt-8">
-                <div className="mb-5 flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-slate-400">
-                  <Settings2 className="h-4 w-4 text-md-orange" />
+                <div className="mb-5 flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-stone-400">
+                  <Settings2 className="h-4 w-4 text-blue-400" />
                   Core Machine Architecture
                 </div>
                 <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
@@ -1055,9 +1055,9 @@ export default function CatalogApp({ initialData, dataSource }: CatalogAppProps)
                     ["05", "Drive & Electrical", "Energy-efficient servo drives on 220V 1Ph or 380V 3Ph supplies."]
                   ].map(([num, title, desc]) => (
                     <div key={num} className="rounded-xl border border-white/10 bg-white/[0.03] p-4">
-                      <span className="font-mono text-xs font-bold text-md-orange">{num}</span>
+                      <span className="font-mono text-xs font-bold text-blue-400">{num}</span>
                       <h5 className="mt-1 text-sm font-bold text-white">{title}</h5>
-                      <p className="mt-1 text-[11px] leading-relaxed text-slate-400">{desc}</p>
+                      <p className="mt-1 text-[11px] leading-relaxed text-stone-400">{desc}</p>
                     </div>
                   ))}
                 </div>
@@ -1123,7 +1123,7 @@ export default function CatalogApp({ initialData, dataSource }: CatalogAppProps)
       </main>
 
       {/* ============================ FOOTER ============================ */}
-      <footer className="relative z-10 bg-md-dark pb-7 pt-14 text-slate-300">
+      <footer className="relative z-10 bg-md-dark pb-7 pt-14 text-stone-300">
         <div className="mx-auto grid max-w-[1320px] gap-10 border-b border-white/10 px-5 pb-10 sm:grid-cols-2 lg:grid-cols-4">
           <div>
             <div className="inline-flex">
@@ -1133,7 +1133,7 @@ export default function CatalogApp({ initialData, dataSource }: CatalogAppProps)
                 className="h-10 w-auto object-contain"
               />
             </div>
-            <p className="mt-4 max-w-xs text-xs leading-relaxed text-slate-400">
+            <p className="mt-4 max-w-xs text-xs leading-relaxed text-stone-400">
               One-stop packaging machinery importer supplying horizontal, vertical, premade pouch, vacuum,
               cartoning, robotic, and food processing systems.
             </p>
@@ -1146,7 +1146,7 @@ export default function CatalogApp({ initialData, dataSource }: CatalogAppProps)
                   <button
                     type="button"
                     onClick={() => jumpToCategory(cat.id)}
-                    className="hover:text-sky-300"
+                    className="hover:text-blue-300"
                   >
                     {cat.name}
                   </button>
@@ -1157,11 +1157,11 @@ export default function CatalogApp({ initialData, dataSource }: CatalogAppProps)
           <div>
             <h4 className="mb-3 text-xs font-bold uppercase tracking-widest text-white">Quick Links</h4>
             <ul className="space-y-2 text-xs">
-              <li><a href="#top" className="hover:text-sky-300">Home</a></li>
-              <li><a href="#catalog" className="hover:text-sky-300">Full Catalog</a></li>
-              <li><a href="#workflow" className="hover:text-sky-300">7-Step Packing Line</a></li>
-              <li><a href="#solutions" className="hover:text-sky-300">Automated Solutions</a></li>
-              <li><a href="#contact" className="hover:text-sky-300">Request a Quote</a></li>
+              <li><a href="#top" className="hover:text-blue-300">Home</a></li>
+              <li><a href="#catalog" className="hover:text-blue-300">Full Catalog</a></li>
+              <li><a href="#workflow" className="hover:text-blue-300">7-Step Packing Line</a></li>
+              <li><a href="#solutions" className="hover:text-blue-300">Automated Solutions</a></li>
+              <li><a href="#contact" className="hover:text-blue-300">Request a Quote</a></li>
             </ul>
           </div>
           <div className="text-xs leading-relaxed">
@@ -1169,15 +1169,15 @@ export default function CatalogApp({ initialData, dataSource }: CatalogAppProps)
             <p>
               <strong className="text-white">HO:</strong> CW 35-3960, Al-Noor Plaza, Bellard Road, Kannur - 670 001, Kerala
             </p>
-            <p className="mt-1 font-mono text-[11px] text-slate-400">+91 94476 90983 · markknr@gmail.com</p>
+            <p className="mt-1 font-mono text-[11px] text-stone-400">+91 94476 90983 · markknr@gmail.com</p>
             <p className="mt-2.5">
               <strong className="text-white">Br:</strong> Room No. 202, Arfa Mirage Towers, Morgans Gate, Jeepu, Mangalore - 575 002
             </p>
-            <p className="mt-1 font-mono text-[11px] text-slate-400">+91 86064 09992 · markmnglr@gmail.com</p>
-            <p className="mt-3 font-mono text-sky-300">www.markdevice.com</p>
+            <p className="mt-1 font-mono text-[11px] text-stone-400">+91 86064 09992 · markmnglr@gmail.com</p>
+            <p className="mt-3 font-mono text-blue-300">www.markdevice.com</p>
           </div>
         </div>
-        <div className="mx-auto flex max-w-[1320px] flex-wrap items-center justify-between gap-4 px-5 pt-6 text-xs text-slate-400">
+        <div className="mx-auto flex max-w-[1320px] flex-wrap items-center justify-between gap-4 px-5 pt-6 text-xs text-stone-400">
           <span>&copy; {new Date().getFullYear()} MARK DEVICE. Complete Packaging Solution.</span>
           <div className="flex flex-wrap items-center gap-4">
             <span>
@@ -1185,7 +1185,7 @@ export default function CatalogApp({ initialData, dataSource }: CatalogAppProps)
             </span>
             <a
               href="/admin"
-              className="admin-footer-btn inline-flex items-center gap-1.5 rounded-full bg-md-orange px-4 py-1.5 text-xs font-bold text-white transition hover:-translate-y-0.5 hover:bg-md-orange-hover"
+              className="admin-footer-btn inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-4 py-1.5 text-xs font-bold text-white transition hover:-translate-y-0.5 hover:border-md-blue hover:bg-md-blue"
             >
               <Lock className="h-3.5 w-3.5" />
               Admin Login
@@ -1198,7 +1198,7 @@ export default function CatalogApp({ initialData, dataSource }: CatalogAppProps)
       {compareIds.length > 0 && (
         <div className="fixed bottom-3 left-1/2 z-40 flex w-[calc(100%-24px)] max-w-[860px] -translate-x-1/2 flex-col items-stretch gap-2.5 rounded-xl border border-white/15 bg-md-dark px-4 py-3 text-white shadow-2xl sm:bottom-5 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-3 sm:px-5">
           <div>
-            <div className="mb-1 text-[10px] font-bold uppercase tracking-widest text-sky-300">
+            <div className="mb-1 text-[10px] font-bold uppercase tracking-widest text-blue-300">
               Comparison ({compareIds.length}/4)
             </div>
             <div className="no-scrollbar flex flex-nowrap gap-1.5 overflow-x-auto sm:flex-wrap sm:gap-2">
@@ -1230,7 +1230,7 @@ export default function CatalogApp({ initialData, dataSource }: CatalogAppProps)
             <button
               type="button"
               onClick={() => setCompareOpen(true)}
-              className="h-9 rounded-md bg-md-orange px-3.5 text-xs font-semibold hover:bg-md-orange-hover sm:h-8"
+              className="h-9 rounded-md bg-blue-600 px-3.5 text-xs font-semibold text-white hover:bg-blue-500 sm:h-8"
             >
               Compare Now
             </button>
@@ -1268,9 +1268,9 @@ export default function CatalogApp({ initialData, dataSource }: CatalogAppProps)
         <a
           href="#contact"
           aria-label="Quick Quote Inquiry"
-          className="fixed bottom-4 right-4 z-30 inline-flex items-center gap-1.5 rounded-full border border-md-gold/40 bg-md-dark px-3.5 py-2 text-[11px] font-bold text-white shadow-2xl transition hover:-translate-y-0.5 hover:bg-md-orange sm:bottom-5 sm:right-5 sm:gap-2 sm:px-4 sm:py-2.5 sm:text-xs"
+          className="fixed bottom-4 right-4 z-30 inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-md-dark px-3.5 py-2 text-[11px] font-bold text-white shadow-2xl transition hover:-translate-y-0.5 hover:bg-md-blue sm:bottom-5 sm:right-5 sm:gap-2 sm:px-4 sm:py-2.5 sm:text-xs"
         >
-          <Zap className="h-3.5 w-3.5 text-md-gold" />
+          <Zap className="h-3.5 w-3.5 text-blue-400" />
           Quick Quote
         </a>
       )}

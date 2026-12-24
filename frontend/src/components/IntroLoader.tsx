@@ -36,7 +36,7 @@ export default function IntroLoader() {
   return (
     <div
       aria-label="Mark Device"
-      className={`intro-simple-overlay fixed inset-0 z-[300] flex items-center justify-center bg-[#061122] ${
+      className={`intro-simple-overlay fixed inset-0 z-[300] flex items-center justify-center bg-[#faf9f7] ${
         phase === "leaving" ? "intro-simple-exit" : ""
       }`}
     >
