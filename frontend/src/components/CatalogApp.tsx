@@ -26,6 +26,7 @@ import {
 import type { CatalogPayload, Machine } from "@/lib/types";
 import { resolveImageUrl } from "@/lib/api";
 import Scene3D from "./Scene3D";
+import IntroLoader from "./IntroLoader";
 import TiltCard from "./TiltCard";
 import LatestSpotlight from "./LatestSpotlight";
 import AppleShowcase from "./AppleShowcase";
@@ -189,6 +190,7 @@ export default function CatalogApp({ initialData, dataSource }: CatalogAppProps)
 
   return (
     <>
+      <IntroLoader />
       <Scene3D />
 
       {/* ============================ HEADER (OBSIDIAN LUXURY GLASS) ============================ */}
@@ -281,17 +283,14 @@ export default function CatalogApp({ initialData, dataSource }: CatalogAppProps)
       </header>
 
       <main id="top" className="relative z-10">
-        {/* ============================ ARCHITECTURAL SPLIT BENTO HERO ============================ */}
+        {/* ============================ 3D CINEMA SHOWFLOOR HERO ============================ */}
         {latestMachine && (
           <LatestSpotlight
             machine={latestMachine}
+            machines={visibleMachines}
             totalMachines={visibleMachines.length}
             totalVariants={totalVariants}
             onInspect={setSelectedMachine}
-            onInspectById={(id) => {
-              const found = visibleMachines.find((m) => m.id === id);
-              if (found) setSelectedMachine(found);
-            }}
             onQuote={jumpToQuote}
             onJumpCategory={jumpToCategory}
           />
