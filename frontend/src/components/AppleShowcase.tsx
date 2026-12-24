@@ -29,7 +29,7 @@ const SLIDES: ShowcaseSlide[] = [
     calloutTop: { label: "Peak Speed", value: "500 bags/min" },
     calloutBottom: { label: "Control", value: "Servo Rotary" },
     specs: ["Double & Triple Cutter", "Stainless Steel Body", "220V / 1Ph / 50Hz"],
-    accent: "from-stone-700/35 via-transparent to-blue-900/20"
+    accent: "from-slate-700/20 via-transparent to-blue-900/18"
   },
   {
     id: "GDS210-10",
@@ -123,7 +123,7 @@ export default function AppleShowcase({ onSelectModel }: AppleShowcaseProps) {
     <section
       ref={trackRef}
       aria-label="Flagship 3D Scroll Showcase"
-      className="relative z-10 h-[220vh] bg-[#14161b] text-white sm:h-[270vh]"
+      className="relative z-10 h-[220vh] bg-[#070b14]/35 text-white sm:h-[270vh]"
     >
       <div
         className="sticky top-0 flex h-[100svh] flex-col justify-center overflow-hidden"
@@ -159,12 +159,12 @@ export default function AppleShowcase({ onSelectModel }: AppleShowcaseProps) {
               key={active.id}
               className="apple-text-glide font-display text-3xl font-extrabold leading-[1.06] tracking-tight sm:text-5xl lg:text-[54px]"
             >
-              <span className="bg-gradient-to-r from-white via-stone-100 to-blue-200 bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-white via-slate-100 to-blue-200 bg-clip-text text-transparent">
                 {active.title}
               </span>
             </h2>
 
-            <p className="mt-5 max-w-lg text-sm leading-relaxed text-stone-300 sm:text-base">
+            <p className="mt-5 max-w-lg text-sm leading-relaxed text-slate-300 sm:text-base">
               {active.subtitle}
             </p>
 
@@ -172,7 +172,7 @@ export default function AppleShowcase({ onSelectModel }: AppleShowcaseProps) {
               {active.specs.map((sp) => (
                 <span
                   key={sp}
-                  className="inline-flex items-center gap-1.5 rounded-md border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-medium text-stone-200 backdrop-blur-md"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-slate-900/50 px-3.5 py-1.5 text-xs font-medium text-slate-200 backdrop-blur-xl"
                 >
                   <ShieldCheck className="h-3.5 w-3.5 text-blue-400" />
                   {sp}
@@ -243,40 +243,42 @@ export default function AppleShowcase({ onSelectModel }: AppleShowcaseProps) {
               </div>
             </div>
 
-            {/* 3D Gliding Machine Card */}
+            {/* 3D Gliding Fluid Glass Machine Card */}
             <div
-              className="relative w-full overflow-hidden rounded-2xl border border-white/20 bg-white p-3.5 shadow-[0_40px_110px_rgba(0,0,0,0.65)] sm:rounded-3xl sm:p-7"
+              className="relative w-full overflow-hidden rounded-[28px] border border-white/15 bg-slate-900/55 p-3 shadow-[0_40px_110px_rgba(2,6,23,0.72)] backdrop-blur-2xl sm:p-4"
               style={{
                 transform: `perspective(1400px) translate3d(${glideX.toFixed(1)}px, 0, 20px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) scale(${scale.toFixed(3)})`,
                 transformStyle: "preserve-3d",
                 transition: "transform 140ms linear"
               }}
             >
-              <div className="mb-2 flex items-center justify-between gap-2 sm:mb-3">
-                <span className="rounded-md bg-md-blue px-2.5 py-1 font-mono text-[11px] font-bold text-white sm:text-xs">
+              <div className="mb-2.5 flex items-center justify-between gap-2 px-2 pt-1">
+                <span className="rounded-full border border-blue-400/30 bg-blue-500/20 px-3 py-1 font-mono text-[11px] font-bold text-blue-200 sm:text-xs">
                   {active.model}
                 </span>
-                <span className="font-mono text-[10px] font-semibold text-slate-500 sm:text-[11px] sm:text-slate-400">
+                <span className="font-mono text-[10px] font-semibold text-slate-300 sm:text-[11px]">
                   {active.calloutTop.value} · {Math.round(progress * 100)}%
                 </span>
               </div>
-              <img
-                key={active.image}
-                src={resolveImageUrl(active.image)}
-                alt={active.model}
-                className="apple-img-glide aspect-[16/10] w-full object-contain"
-                style={{ transform: "translateZ(35px)" }}
-              />
+              <div className="overflow-hidden rounded-[20px] bg-[#f8fafc] p-3 ring-1 ring-white/25 sm:p-5">
+                <img
+                  key={active.image}
+                  src={resolveImageUrl(active.image)}
+                  alt={active.model}
+                  className="apple-img-glide aspect-[16/10] w-full object-contain"
+                  style={{ transform: "translateZ(35px)" }}
+                />
+              </div>
             </div>
           </div>
         </div>
 
         {/* Bottom Scroll Hint */}
-        <div className="mx-auto flex w-full max-w-[1320px] items-center justify-between px-5 pb-4 text-[11px] font-mono text-stone-400">
+        <div className="mx-auto flex w-full max-w-[1320px] items-center justify-between px-5 pb-4 text-[11px] font-mono text-slate-400">
           <span>MARK DEVICE PRO SHOWCASE</span>
           <div className="h-1 w-36 overflow-hidden rounded-full bg-white/10 sm:w-56">
             <div
-              className="h-full rounded-full bg-gradient-to-r from-blue-600 via-blue-400 to-stone-200"
+              className="h-full rounded-full bg-gradient-to-r from-blue-600 via-blue-400 to-slate-200"
               style={{ width: `${Math.min(100, Math.max(4, progress * 100)).toFixed(1)}%` }}
             />
           </div>

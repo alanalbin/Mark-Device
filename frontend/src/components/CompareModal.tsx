@@ -49,20 +49,20 @@ export default function CompareModal({
 
   return (
     <div
-      className="modal-backdrop-3d fixed inset-0 z-50 flex items-end justify-center bg-slate-950/65 p-0 backdrop-blur-sm sm:items-center sm:p-5"
+      className="modal-backdrop-3d fixed inset-0 z-50 flex items-end justify-center bg-[#020617]/75 p-0 backdrop-blur-md sm:items-center sm:p-5"
       role="dialog"
       aria-modal="true"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="modal-dialog-3d flex max-h-[92svh] w-full max-w-6xl flex-col overflow-hidden rounded-t-2xl bg-white sm:max-h-[90vh] sm:rounded-2xl">
-        <div className="flex items-center justify-between gap-3 border-b border-slate-200 px-4 py-3.5 sm:px-6 sm:py-4">
+      <div className="modal-dialog-3d flex max-h-[92svh] w-full max-w-6xl flex-col overflow-hidden rounded-t-3xl border border-white/15 bg-[#0b1020]/92 text-slate-100 backdrop-blur-2xl sm:max-h-[90vh] sm:rounded-3xl">
+        <div className="flex items-center justify-between gap-3 border-b border-white/10 px-4 py-3.5 sm:px-6 sm:py-4">
           <div className="flex items-center gap-3">
-            <span className="rounded-md bg-md-orange px-2.5 py-1 font-mono text-xs font-bold text-white">
+            <span className="rounded-full bg-blue-600 px-3 py-1 font-mono text-xs font-bold text-white">
               COMPARE
             </span>
-            <h3 className="font-display text-lg font-extrabold text-slate-900">
+            <h3 className="font-display text-lg font-extrabold text-white">
               Side-by-Side Specification Comparison
             </h3>
           </div>
@@ -70,17 +70,17 @@ export default function CompareModal({
             type="button"
             onClick={onClose}
             aria-label="Close comparison modal"
-            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 text-slate-600 transition hover:bg-slate-100"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-white/5 text-slate-300 transition hover:bg-white/15 hover:text-white"
           >
             <X className="h-4 w-4" />
           </button>
         </div>
 
         <div className="flex-1 overflow-auto p-4 sm:p-6">
-          <div className="overflow-x-auto rounded-xl border border-slate-200">
+          <div className="overflow-x-auto rounded-2xl border border-white/10 bg-slate-950/45">
             <table className="w-full border-collapse text-left text-sm">
               <thead>
-                <tr className="bg-md-orange text-xs font-bold text-white">
+                <tr className="bg-blue-600/85 text-xs font-bold text-white">
                   <th className="px-4 py-3">Specification</th>
                   {machines.map((m) => (
                     <th key={m.id} className="px-4 py-3">
@@ -92,19 +92,19 @@ export default function CompareModal({
               </thead>
               <tbody>
                 {rows.map(([label, fn], i) => (
-                  <tr key={label} className={i % 2 === 1 ? "bg-slate-50" : "bg-white"}>
-                    <th className="whitespace-nowrap border-b border-slate-200 px-4 py-2.5 font-semibold text-slate-600">
+                  <tr key={label} className={i % 2 === 1 ? "bg-white/[0.03]" : "bg-transparent"}>
+                    <th className="whitespace-nowrap border-b border-white/[0.07] px-4 py-2.5 font-semibold text-slate-300">
                       {label}
                     </th>
                     {machines.map((m) => (
-                      <td key={m.id} className="border-b border-slate-200 px-4 py-2.5 text-slate-800">
+                      <td key={m.id} className="border-b border-white/[0.07] px-4 py-2.5 text-slate-100">
                         {fn(m)}
                       </td>
                     ))}
                   </tr>
                 ))}
                 <tr>
-                  <th className="px-4 py-3 font-semibold text-slate-600">Action</th>
+                  <th className="px-4 py-3 font-semibold text-slate-300">Action</th>
                   {machines.map((m) => (
                     <td key={m.id} className="px-4 py-3">
                       <button
@@ -113,7 +113,7 @@ export default function CompareModal({
                           onClose();
                           onRequestQuote(m);
                         }}
-                        className="h-8 rounded-md bg-md-orange px-3 text-xs font-semibold text-white transition hover:bg-md-orange-hover"
+                        className="h-8 rounded-full bg-white px-3.5 text-xs font-bold text-slate-950 transition hover:bg-blue-50"
                       >
                         Quote {m.model}
                       </button>
@@ -125,12 +125,12 @@ export default function CompareModal({
           </div>
         </div>
 
-        <div className="flex items-center justify-between border-t border-slate-200 bg-slate-50 px-6 py-3.5 text-xs text-slate-500">
+        <div className="flex items-center justify-between border-t border-white/10 bg-slate-950/55 px-6 py-3.5 text-xs text-slate-400">
           <span>Select up to 4 machines from the catalog to compare key specifications.</span>
           <button
             type="button"
             onClick={onClose}
-            className="h-8 rounded-md border border-slate-300 bg-white px-4 font-semibold text-slate-700 hover:bg-slate-100"
+            className="h-8 rounded-full border border-white/20 bg-white/5 px-4 font-semibold text-slate-200 hover:bg-white/15"
           >
             Close
           </button>
