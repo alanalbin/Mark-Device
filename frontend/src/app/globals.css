@@ -406,17 +406,52 @@ body {
 .headline-shimmer {
   background: linear-gradient(
     110deg,
-    #cbd5e1 0%,
-    #ffffff 32%,
-    #93c5fd 50%,
-    #ffffff 68%,
-    #cbd5e1 100%
+    #38bdf8 0%,
+    #60a5fa 28%,
+    #e0f2fe 50%,
+    #60a5fa 72%,
+    #38bdf8 100%
   );
   background-size: 240% 100%;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  animation: headlineShimmer 7s ease-in-out infinite alternate;
+  animation: headlineShimmer 6.5s ease-in-out infinite alternate;
+}
+
+/* Subtle Glacier-Blue Heading Accent for Section Titles */
+.heading-accent {
+  background: linear-gradient(95deg, #f8fafc 0%, #bae6fd 55%, #60a5fa 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Animated Hairline Rule Draw */
+@keyframes ruleDraw {
+  0% { transform: scaleX(0); opacity: 0; }
+  100% { transform: scaleX(1); opacity: 1; }
+}
+
+.rule-draw {
+  transform-origin: 0 50%;
+  animation: ruleDraw 900ms 160ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Staggered Row & KPI Entrance */
+@keyframes itemSlideUp {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.stagger-item {
+  animation: itemSlideUp 680ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 /* Mobile-first utilities & lag elimination */

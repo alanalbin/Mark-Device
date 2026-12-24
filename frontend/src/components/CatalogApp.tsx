@@ -384,7 +384,7 @@ export default function CatalogApp({ initialData, dataSource }: CatalogAppProps)
                 <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-blue-400">
                   <span className="h-0.5 w-4 rounded bg-blue-400" /> Product Families
                 </span>
-                <h2 className="mt-2 font-display text-3xl font-extrabold tracking-tight text-white">
+                <h2 className="heading-accent mt-2 font-display text-3xl font-bold tracking-tight">
                   Browse by Machine Category
                 </h2>
               </div>
@@ -449,7 +449,7 @@ export default function CatalogApp({ initialData, dataSource }: CatalogAppProps)
                 <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-blue-400">
                   <span className="h-0.5 w-4 rounded bg-blue-400" /> Technical Catalog · {catalogData.catalogRef}
                 </span>
-                <h2 className="mt-2 font-display text-3xl font-extrabold tracking-tight text-white">
+                <h2 className="heading-accent mt-2 font-display text-3xl font-bold tracking-tight">
                   All Mark Device Machines
                 </h2>
               </div>
@@ -791,7 +791,7 @@ export default function CatalogApp({ initialData, dataSource }: CatalogAppProps)
                 <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-blue-400">
                   <span className="h-0.5 w-4 bg-blue-400" /> Turnkey Integration
                 </span>
-                <h2 className="mt-2 font-display text-3xl font-extrabold tracking-tight text-white">
+                <h2 className="heading-accent mt-2 font-display text-3xl font-bold tracking-tight">
                   One-Stop 7-Step Automatic Packing Line
                 </h2>
               </div>
@@ -877,7 +877,7 @@ export default function CatalogApp({ initialData, dataSource }: CatalogAppProps)
               <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-blue-400">
                 <span className="h-0.5 w-4 rounded bg-blue-400" /> Engineered Systems
               </span>
-              <h2 className="mt-2 font-display text-3xl font-extrabold tracking-tight text-white">
+              <h2 className="heading-accent mt-2 font-display text-3xl font-bold tracking-tight">
                 Automated Industry Solutions
               </h2>
             </div>
@@ -993,7 +993,7 @@ export default function CatalogApp({ initialData, dataSource }: CatalogAppProps)
                 <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-blue-400">
                   <span className="h-0.5 w-4 rounded bg-blue-400" /> Industries We Serve
                 </span>
-                <h2 className="mt-2 font-display text-3xl font-extrabold tracking-tight text-white">
+                <h2 className="heading-accent mt-2 font-display text-3xl font-bold tracking-tight">
                   Packaging Solutions Across Every Sector
                 </h2>
               </div>
@@ -1148,7 +1148,7 @@ export default function CatalogApp({ initialData, dataSource }: CatalogAppProps)
               <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-blue-400">
                 <span className="h-0.5 w-4 rounded bg-blue-400" /> Mark Device · www.markdevice.com
               </span>
-              <h2 className="mt-2 font-display text-3xl font-extrabold tracking-tight text-white">
+              <h2 className="heading-accent mt-2 font-display text-3xl font-bold tracking-tight">
                 Import &amp; Export Packaging &amp; Food Processing Machinery
               </h2>
               <p className="mt-4 text-sm leading-relaxed text-slate-300">
