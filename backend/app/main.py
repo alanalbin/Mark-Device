@@ -232,7 +232,7 @@ def get_full_catalog(
 
     return CatalogPayload(
         catalogRef=settings.CATALOG_REF,
-        categories=[CategoryOut.model_validate(c) for c in categories],
+        categories=[CategoryOut.from_orm_obj(c) for c in categories],
         machines=[MachineOut.from_orm_obj(m) for m in machines],
         workflow=[
             WorkflowStepOut(
@@ -257,7 +257,7 @@ def get_full_catalog(
 @app.get("/api/categories", response_model=List[CategoryOut], tags=["Catalog"])
 def list_categories(db: Session = Depends(get_db)):
     cats = db.query(Category).order_by(asc(Category.sort_order)).all()
-    return [CategoryOut.model_validate(c) for c in cats]
+    return [CategoryOut.from_orm_obj(c) for c in cats]
 
 
 @app.get("/api/machines", response_model=List[MachineOut], tags=["Machines"])

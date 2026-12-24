@@ -4,13 +4,23 @@ from pydantic import BaseModel, ConfigDict, Field
 
 
 class CategoryOut(BaseModel):
-    model_config = ConfigDict(from_attributes=True, populate_by_name=True)
+    model_config = ConfigDict(from_attributes=True)
 
     id: str
     name: str
-    shortName: str = Field(alias="short_name")
+    shortName: str
     tagline: str
-    image: str = Field(alias="image_url")
+    image: str
+
+    @classmethod
+    def from_orm_obj(cls, c: Any) -> "CategoryOut":
+        return cls(
+            id=c.id,
+            name=c.name,
+            shortName=c.short_name,
+            tagline=c.tagline,
+            image=c.image_url,
+        )
 
 
 class MachineBase(BaseModel):

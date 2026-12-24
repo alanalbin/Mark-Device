@@ -50,6 +50,22 @@ export function resolveImageUrl(path: string): string {
   return clean.startsWith("/") ? clean : `/${clean}`;
 }
 
+function normalizeCatalogPayload(payload: CatalogPayload): CatalogPayload {
+  return {
+    ...payload,
+    categories: (payload.categories || []).map((c) => {
+      const raw = c as unknown as Record<string, string>;
+      return {
+        id: raw.id || "",
+        name: raw.name || "",
+        shortName: raw.shortName || raw.short_name || raw.name || "",
+        tagline: raw.tagline || "",
+        image: raw.image || raw.image_url || ""
+      };
+    })
+  };
+}
+
 /**
  * Server-side catalog fetch:
  * - Prefers `NEXT_PUBLIC_API_URL` (e.g., external Render FastAPI + PostgreSQL backend)
@@ -59,10 +75,10 @@ export async function fetchCatalog(): Promise<{ data: CatalogPayload; source: "a
   const internalBase = PUBLIC_API_OVERRIDE || process.env.MARKDEVICE_API_URL;
   if (!internalBase) {
     return {
-      data: {
+      data: normalizeCatalogPayload({
         catalogRef: "E202405",
         ...(fallbackData as Omit<CatalogPayload, "catalogRef">)
-      },
+      }),
       source: "fallback"
     };
   }
@@ -76,13 +92,13 @@ export async function fetchCatalog(): Promise<{ data: CatalogPayload; source: "a
     });
     if (!res.ok) throw new Error(`API returned ${res.status}`);
     const payload = (await res.json()) as CatalogPayload;
-    return { data: payload, source: "api" };
+    return { data: normalizeCatalogPayload(payload), source: "api" };
   } catch {
     return {
-      data: {
+      data: normalizeCatalogPayload({
         catalogRef: "E202405",
         ...(fallbackData as Omit<CatalogPayload, "catalogRef">)
-      },
+      }),
       source: "fallback"
     };
   }
@@ -181,7 +197,7 @@ export async function fetchClientCatalog(adminToken?: string): Promise<ClientCat
     signal: AbortSignal.timeout(15000)
   });
   if (!res.ok) throw await parseApiError(res, "Failed to fetch catalog");
-  const data = (await res.json()) as CatalogPayload;
+  const data = normalizeCatalogPayload((await res.json()) as CatalogPayload);
   const sample = data.machines[0] as unknown as Record<string, unknown> | undefined;
   const supportsVisibilityAndLatest =
     !sample || ("isHidden" in sample && "isLatest" in sample);
