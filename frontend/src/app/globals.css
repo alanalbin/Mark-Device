@@ -8,12 +8,12 @@ html {
 }
 
 body {
-  background: #ffffff;
-  color: #0f172a;
+  background: #f8fafd;
+  color: #0b1220;
   overflow-x: hidden;
 }
 
-/* Interactive 3D Background Canvas */
+/* Calm, Architectural Interactive 3D Background Canvas */
 #bg3dCanvas {
   position: fixed;
   inset: 0;
@@ -23,7 +23,7 @@ body {
   pointer-events: none;
 }
 
-/* 3D Top Scroll Progress Rail */
+/* Precision Sapphire → Cyan Top Scroll Progress Rail */
 #scrollProgress3d {
   position: fixed;
   top: 0;
@@ -33,47 +33,55 @@ body {
   z-index: 250;
   transform-origin: 0 50%;
   transform: scaleX(0);
-  background: linear-gradient(90deg, #183e94 0%, #d96a1b 60%, #e9a65c 100%);
-  box-shadow: 0 0 14px rgba(233, 166, 92, 0.55);
+  background: linear-gradient(90deg, #0f3a8a 0%, #2563eb 52%, #38bdf8 100%);
+  box-shadow: 0 0 14px rgba(56, 189, 248, 0.55);
   pointer-events: none;
 }
 
-/* 3D Scroll Reveal (gentle visible tilt-in fail-safe) */
+/* Smooth Executive 3D Scroll Reveal */
 .reveal-3d {
   opacity: 0.94;
-  transform: perspective(1100px) translate3d(0, 26px, -32px) rotateX(8deg);
+  transform: perspective(1300px) translate3d(0, 24px, -28px) rotateX(6deg);
   transform-origin: 50% 0%;
-  transition: opacity 540ms cubic-bezier(0.22, 1, 0.36, 1),
-              transform 640ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition:
+    opacity 680ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 760ms cubic-bezier(0.22, 1, 0.36, 1);
   will-change: transform, opacity;
 }
 
 .reveal-3d.in-view-3d {
   opacity: 1;
-  transform: perspective(1100px) translate3d(0, 0, 0) rotateX(0deg);
+  transform: perspective(1300px) translate3d(0, 0, 0) rotateX(0deg);
 }
 
-/* 3D Floating Hero Stage */
+/* Hero Floating Aperture Glow */
 @keyframes heroFloat3d {
   0%, 100% {
-    box-shadow: 0 18px 46px rgba(15, 23, 42, 0.11), 0 0 0 1px rgba(234, 98, 11, 0.08);
+    box-shadow:
+      0 24px 64px rgba(7, 17, 32, 0.45),
+      0 0 0 1px rgba(56, 189, 248, 0.16);
   }
   50% {
-    box-shadow: 0 30px 64px rgba(19, 57, 139, 0.16), 0 0 0 1px rgba(234, 98, 11, 0.24);
+    box-shadow:
+      0 34px 86px rgba(29, 78, 216, 0.28),
+      0 0 0 1px rgba(56, 189, 248, 0.36);
   }
 }
 
 .hero-float {
-  animation: heroFloat3d 7s ease-in-out infinite;
+  animation: heroFloat3d 8s ease-in-out infinite;
   transform-style: preserve-3d;
   will-change: transform;
 }
 
-/* 3D Pointer Tilt + Specular Glass Sheen */
+/* Refined Magnetic Glass Tilt Card */
 .tilt-card {
   position: relative;
   transform-style: preserve-3d;
-  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 260ms ease, border-color 200ms ease;
+  transition:
+    transform 520ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 260ms ease;
   will-change: transform;
 }
 
@@ -85,17 +93,22 @@ body {
   pointer-events: none;
   opacity: 0;
   background: radial-gradient(
-    360px circle at var(--mx, 50%) var(--my, 50%),
-    rgba(255, 255, 255, 0.56) 0%,
-    rgba(234, 98, 11, 0.09) 34%,
+    420px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(255, 255, 255, 0.42) 0%,
+    rgba(56, 189, 248, 0.10) 32%,
     transparent 65%
   );
-  transition: opacity 220ms ease;
+  transition: opacity 280ms ease;
 }
 
 .tilt-card.tilt-active {
-  transition: transform 90ms linear, box-shadow 260ms ease, border-color 200ms ease;
-  box-shadow: 0 22px 48px rgba(15, 23, 42, 0.14), 0 4px 12px rgba(234, 98, 11, 0.08);
+  transition:
+    transform 120ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 300ms ease,
+    border-color 220ms ease;
+  box-shadow:
+    0 24px 54px rgba(7, 17, 32, 0.13),
+    0 0 0 1px rgba(37, 99, 235, 0.22);
   z-index: 3;
 }
 
@@ -103,7 +116,7 @@ body {
   opacity: 1;
 }
 
-/* 3D Perspective Modal Popups */
+/* Crisp Perspective Modal Choreography */
 @keyframes backdropFadeIn {
   from { opacity: 0; }
   to { opacity: 1; }
@@ -112,71 +125,52 @@ body {
 @keyframes modalPop3d {
   0% {
     opacity: 0;
-    transform: perspective(1400px) rotateX(-18deg) rotateY(4deg) translate3d(0, 42px, -110px) scale(0.91);
-  }
-  65% {
-    opacity: 1;
-    transform: perspective(1400px) rotateX(2.5deg) rotateY(-0.5deg) translate3d(0, -4px, 12px) scale(1.01);
+    transform: perspective(1600px) rotateX(-12deg) translate3d(0, 32px, -80px) scale(0.94);
   }
   100% {
     opacity: 1;
-    transform: perspective(1400px) rotateX(0deg) rotateY(0deg) translate3d(0, 0, 0) scale(1);
+    transform: perspective(1600px) rotateX(0deg) translate3d(0, 0, 0) scale(1);
   }
 }
 
 @keyframes detailCard3d {
   from {
     opacity: 0;
-    transform: perspective(900px) translate3d(0, 18px, -24px) rotateX(8deg);
+    transform: perspective(1100px) translate3d(0, 16px, -20px) rotateX(5deg);
   }
   to {
     opacity: 1;
-    transform: perspective(900px) translate3d(0, 0, 0) rotateX(0deg);
+    transform: perspective(1100px) translate3d(0, 0, 0) rotateX(0deg);
   }
 }
 
 .modal-backdrop-3d {
-  perspective: 1400px;
-  animation: backdropFadeIn 220ms ease forwards;
+  perspective: 1600px;
+  animation: backdropFadeIn 240ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 .modal-dialog-3d {
   transform-style: preserve-3d;
-  animation: modalPop3d 420ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
-  box-shadow: 0 38px 90px rgba(11, 20, 38, 0.42), 0 0 0 1px rgba(255, 255, 255, 0.14);
+  animation: modalPop3d 460ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  box-shadow:
+    0 44px 100px rgba(7, 17, 32, 0.48),
+    0 0 0 1px rgba(56, 189, 248, 0.18);
 }
 
-.modal-stagger-1 { animation: detailCard3d 520ms cubic-bezier(0.16, 1, 0.3, 1) 70ms both; }
-.modal-stagger-2 { animation: detailCard3d 520ms cubic-bezier(0.16, 1, 0.3, 1) 120ms both; }
-.modal-stagger-3 { animation: detailCard3d 540ms cubic-bezier(0.16, 1, 0.3, 1) 170ms both; }
+.modal-stagger-1 { animation: detailCard3d 520ms cubic-bezier(0.16, 1, 0.3, 1) 60ms both; }
+.modal-stagger-2 { animation: detailCard3d 520ms cubic-bezier(0.16, 1, 0.3, 1) 110ms both; }
+.modal-stagger-3 { animation: detailCard3d 540ms cubic-bezier(0.16, 1, 0.3, 1) 160ms both; }
 
-/* Respect Reduced Motion */
-@media (prefers-reduced-motion: reduce) {
-  #bg3dCanvas,
-  #scrollProgress3d {
-    display: none;
-  }
-  .reveal-3d,
-  .hero-float,
-  .modal-dialog-3d {
-    opacity: 1 !important;
-    transform: none !important;
-    animation: none !important;
-  }
-}
-
-/* ============================================================================
-   APPLE-STYLE SCROLL-LINKED GLIDING, POPUP ZOOM & TEXT REVEAL
-   ============================================================================ */
+/* Apple-Style Cinema Glide */
 @keyframes appleTextGlide {
   from {
     opacity: 0;
-    transform: perspective(1000px) translate3d(0, 26px, -30px) rotateX(10deg);
-    filter: blur(4px);
+    transform: perspective(1200px) translate3d(0, 22px, -24px) rotateX(7deg);
+    filter: blur(5px);
   }
   to {
     opacity: 1;
-    transform: perspective(1000px) translate3d(0, 0, 0) rotateX(0deg);
+    transform: perspective(1200px) translate3d(0, 0, 0) rotateX(0deg);
     filter: blur(0);
   }
 }
@@ -184,7 +178,7 @@ body {
 @keyframes appleImgGlide {
   from {
     opacity: 0;
-    transform: translateZ(10px) scale(0.92);
+    transform: translateZ(10px) scale(0.94);
   }
   to {
     opacity: 1;
@@ -192,19 +186,10 @@ body {
   }
 }
 
-.apple-text-glide {
-  animation: appleTextGlide 580ms cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-
-.apple-img-glide {
-  animation: appleImgGlide 620ms cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-
-/* Smooth popup gliding entrance for Catalog cards & Workflow stage */
 @keyframes popupGlide3d {
   from {
     opacity: 0;
-    transform: perspective(1200px) translate3d(0, 38px, -60px) scale(0.94) rotateX(12deg);
+    transform: perspective(1200px) translate3d(0, 28px, -44px) scale(0.96) rotateX(8deg);
   }
   to {
     opacity: 1;
@@ -212,19 +197,40 @@ body {
   }
 }
 
+.apple-text-glide {
+  animation: appleTextGlide 640ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.apple-img-glide {
+  animation: appleImgGlide 680ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
 .workflow-glide {
-  animation: popupGlide3d 480ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: popupGlide3d 520ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
-/* Crisp continuous scroll-depth sheen on dark & light glass cards */
-.hero-glide-left {
-  will-change: transform, opacity;
-}
-
-/* Subtle pulsing ring for Admin button visibility */
+/* Soft sapphire glow on Admin pill */
 .admin-footer-btn {
-  box-shadow: 0 0 0 1px rgba(234, 98, 11, 0.45);
+  box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.45);
 }
 .admin-footer-btn:hover {
-  box-shadow: 0 0 18px rgba(234, 98, 11, 0.45);
+  box-shadow: 0 0 22px rgba(56, 189, 248, 0.55);
+}
+
+/* Accessibility guard */
+@media (prefers-reduced-motion: reduce) {
+  #bg3dCanvas,
+  #scrollProgress3d {
+    display: none;
+  }
+  .reveal-3d,
+  .hero-float,
+  .modal-dialog-3d,
+  .apple-text-glide,
+  .apple-img-glide,
+  .workflow-glide {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+  }
 }

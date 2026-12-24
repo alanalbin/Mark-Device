@@ -9,7 +9,7 @@ interface TiltCardProps {
   onClick?: () => void;
 }
 
-export default function TiltCard({ children, className = "", maxDeg = 6.5, onClick }: TiltCardProps) {
+export default function TiltCard({ children, className = "", maxDeg = 4.2, onClick }: TiltCardProps) {
   const handleMove = (e: React.PointerEvent<HTMLDivElement>) => {
     if (e.pointerType !== "mouse") return;
     const el = e.currentTarget;
@@ -21,7 +21,7 @@ export default function TiltCard({ children, className = "", maxDeg = 6.5, onCli
     el.classList.add("tilt-active");
     el.style.setProperty("--mx", `${(px * 100).toFixed(1)}%`);
     el.style.setProperty("--my", `${(py * 100).toFixed(1)}%`);
-    el.style.transform = `perspective(1050px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateZ(10px)`;
+    el.style.transform = `perspective(1200px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateZ(8px)`;
   };
 
   const handleLeave = (e: React.PointerEvent<HTMLDivElement>) => {

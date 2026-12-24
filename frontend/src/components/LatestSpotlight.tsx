@@ -69,10 +69,10 @@ export default function LatestSpotlight({
       }}
       onPointerLeave={() => setTilt({ x: 0, y: 0 })}
     >
-      {/* Subtle Apple-style Obsidian Ambient Lighting */}
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_75%_55%_at_50%_18%,rgba(233,166,92,0.16),transparent_68%)]" />
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_50%_at_50%_88%,rgba(24,62,148,0.28),transparent_70%)]" />
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-md-gold/40 to-transparent" />
+      {/* Subtle Sapphire & Cyan Studio Ambient Lighting */}
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_75%_55%_at_50%_18%,rgba(56,189,248,0.18),transparent_68%)]" />
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_50%_at_50%_88%,rgba(29,78,216,0.34),transparent_70%)]" />
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-md-gold/45 to-transparent" />
 
       <div className="relative mx-auto flex min-h-[88vh] max-w-[1320px] flex-col items-center justify-center px-5 pb-16 pt-12 text-center">
         {/* Top Gliding Copy */}
@@ -102,7 +102,7 @@ export default function LatestSpotlight({
             <button
               type="button"
               onClick={() => onInspect(machine)}
-              className="inline-flex h-12 items-center gap-2 rounded-full bg-gradient-to-r from-md-orange to-amber-500 px-7 text-sm font-bold text-white shadow-[0_14px_40px_rgba(217,106,27,0.38)] transition hover:-translate-y-0.5 hover:brightness-110"
+              className="inline-flex h-12 items-center gap-2 rounded-full bg-gradient-to-r from-blue-600 to-sky-500 px-7 text-sm font-bold text-white shadow-[0_14px_40px_rgba(37,99,235,0.42)] transition hover:-translate-y-0.5 hover:brightness-110"
             >
               Explore Specifications
               <ArrowRight className="h-4 w-4" />

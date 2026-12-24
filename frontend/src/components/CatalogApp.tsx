@@ -194,11 +194,11 @@ export default function CatalogApp({ initialData, dataSource }: CatalogAppProps)
       {/* ============================ HEADER (OBSIDIAN LUXURY GLASS) ============================ */}
       <header className="sticky top-0 z-40 h-[72px] border-b border-white/10 bg-md-dark/90 backdrop-blur-xl">
         <div className="mx-auto flex h-full max-w-[1320px] items-center justify-between gap-4 px-5">
-          <a href="#top" className="inline-flex shrink-0 items-center rounded-full bg-white px-4 py-1.5 shadow-sm" aria-label="Mark Device Home">
+          <a href="#top" className="inline-flex shrink-0 items-center transition hover:opacity-90" aria-label="Mark Device Home">
             <img
               src={resolveImageUrl("/images/pdf/mark-device-logo.png")}
               alt="MARK DEVICE Complete Packaging Solution"
-              className="h-8 w-auto max-w-[165px] object-contain"
+              className="h-10 w-auto object-contain"
             />
           </a>
 
@@ -240,7 +240,7 @@ export default function CatalogApp({ initialData, dataSource }: CatalogAppProps)
             </button>
             <a
               href="#contact"
-              className="hidden h-9 items-center rounded-full bg-gradient-to-r from-md-orange to-amber-500 px-4 text-xs font-bold text-white transition hover:brightness-110 sm:inline-flex"
+              className="hidden h-9 items-center rounded-full bg-gradient-to-r from-blue-600 to-sky-500 px-4 text-xs font-bold text-white shadow-[0_4px_16px_rgba(37,99,235,0.32)] transition hover:brightness-110 sm:inline-flex"
             >
               Request Quote
             </a>
@@ -658,7 +658,7 @@ export default function CatalogApp({ initialData, dataSource }: CatalogAppProps)
                               key={t}
                               className={`rounded px-2 py-0.5 text-[11px] font-medium ${
                                 i === 0 && m.featured
-                                  ? "bg-md-orange-soft text-amber-800"
+                                  ? "bg-md-orange-soft text-blue-800"
                                   : "bg-slate-100 text-slate-600"
                               }`}
                             >
@@ -743,7 +743,7 @@ export default function CatalogApp({ initialData, dataSource }: CatalogAppProps)
                     >
                       {w.step}
                     </span>
-                    <span className="block font-mono text-[11px] text-orange-300">{w.code}</span>
+                    <span className="block font-mono text-[11px] text-sky-300">{w.code}</span>
                     <span className="mt-0.5 block text-xs font-bold leading-snug text-white">{w.title}</span>
                   </button>
                 );
@@ -837,7 +837,7 @@ export default function CatalogApp({ initialData, dataSource }: CatalogAppProps)
                     <span
                       key={chip}
                       className={`rounded px-2.5 py-1 text-xs font-medium ${
-                        i < 2 ? "bg-md-orange-soft text-amber-800" : "bg-white text-slate-700 border border-slate-200"
+                        i < 2 ? "bg-md-orange-soft text-blue-800" : "bg-white text-slate-700 border border-slate-200"
                       }`}
                     >
                       {chip}
@@ -1121,11 +1121,11 @@ export default function CatalogApp({ initialData, dataSource }: CatalogAppProps)
       <footer className="relative z-10 bg-md-dark pb-7 pt-14 text-slate-300">
         <div className="mx-auto grid max-w-[1320px] gap-10 border-b border-white/10 px-5 pb-10 sm:grid-cols-2 lg:grid-cols-4">
           <div>
-            <div className="inline-flex rounded-full bg-white px-4 py-2 shadow-sm">
+            <div className="inline-flex">
               <img
                 src={resolveImageUrl("/images/pdf/mark-device-logo.png")}
                 alt="MARK DEVICE"
-                className="h-8 w-auto max-w-[165px] object-contain"
+                className="h-10 w-auto object-contain"
               />
             </div>
             <p className="mt-4 max-w-xs text-xs leading-relaxed text-slate-400">
@@ -1141,7 +1141,7 @@ export default function CatalogApp({ initialData, dataSource }: CatalogAppProps)
                   <button
                     type="button"
                     onClick={() => jumpToCategory(cat.id)}
-                    className="hover:text-orange-400"
+                    className="hover:text-sky-300"
                   >
                     {cat.name}
                   </button>
@@ -1152,11 +1152,11 @@ export default function CatalogApp({ initialData, dataSource }: CatalogAppProps)
           <div>
             <h4 className="mb-3 text-xs font-bold uppercase tracking-widest text-white">Quick Links</h4>
             <ul className="space-y-2 text-xs">
-              <li><a href="#top" className="hover:text-orange-400">Home</a></li>
-              <li><a href="#catalog" className="hover:text-orange-400">Full Catalog</a></li>
-              <li><a href="#workflow" className="hover:text-orange-400">7-Step Packing Line</a></li>
-              <li><a href="#solutions" className="hover:text-orange-400">Automated Solutions</a></li>
-              <li><a href="#contact" className="hover:text-orange-400">Request a Quote</a></li>
+              <li><a href="#top" className="hover:text-sky-300">Home</a></li>
+              <li><a href="#catalog" className="hover:text-sky-300">Full Catalog</a></li>
+              <li><a href="#workflow" className="hover:text-sky-300">7-Step Packing Line</a></li>
+              <li><a href="#solutions" className="hover:text-sky-300">Automated Solutions</a></li>
+              <li><a href="#contact" className="hover:text-sky-300">Request a Quote</a></li>
             </ul>
           </div>
           <div className="text-xs leading-relaxed">
@@ -1169,7 +1169,7 @@ export default function CatalogApp({ initialData, dataSource }: CatalogAppProps)
               <strong className="text-white">Br:</strong> Room No. 202, Arfa Mirage Towers, Morgans Gate, Jeepu, Mangalore - 575 002
             </p>
             <p className="mt-1 font-mono text-[11px] text-slate-400">+91 86064 09992 · markmnglr@gmail.com</p>
-            <p className="mt-3 font-mono text-orange-400">www.markdevice.com</p>
+            <p className="mt-3 font-mono text-sky-300">www.markdevice.com</p>
           </div>
         </div>
         <div className="mx-auto flex max-w-[1320px] flex-wrap items-center justify-between gap-4 px-5 pt-6 text-xs text-slate-400">
@@ -1193,7 +1193,7 @@ export default function CatalogApp({ initialData, dataSource }: CatalogAppProps)
       {compareIds.length > 0 && (
         <div className="fixed bottom-5 left-1/2 z-40 flex w-[min(860px,calc(100%-32px))] -translate-x-1/2 flex-wrap items-center justify-between gap-3 rounded-xl border border-white/15 bg-md-dark px-5 py-3 text-white shadow-2xl">
           <div>
-            <div className="mb-1 text-[10px] font-bold uppercase tracking-widest text-orange-400">
+            <div className="mb-1 text-[10px] font-bold uppercase tracking-widest text-sky-300">
               Side-by-Side Comparison (max 4)
             </div>
             <div className="flex flex-wrap gap-2">

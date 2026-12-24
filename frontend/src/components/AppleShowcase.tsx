@@ -29,7 +29,7 @@ const SLIDES: ShowcaseSlide[] = [
     calloutTop: { label: "Peak Speed", value: "500 bags/min" },
     calloutBottom: { label: "Control", value: "Servo Rotary" },
     specs: ["Double & Triple Cutter", "Stainless Steel Body", "220V / 1Ph / 50Hz"],
-    accent: "from-orange-500/25 via-transparent to-blue-600/20"
+    accent: "from-sky-500/22 via-transparent to-blue-700/24"
   },
   {
     id: "GDS210-10",
@@ -42,7 +42,7 @@ const SLIDES: ShowcaseSlide[] = [
     calloutTop: { label: "Output", value: "100 pouches/min" },
     calloutBottom: { label: "Architecture", value: "10 Working Stations" },
     specs: ["L 120–380 × W 80–210 mm", "8.0 kW General Power", "380V / 3Ph / 50Hz"],
-    accent: "from-blue-500/25 via-transparent to-orange-500/20"
+    accent: "from-blue-600/24 via-transparent to-cyan-500/20"
   },
   {
     id: "WP-20",
@@ -55,7 +55,7 @@ const SLIDES: ShowcaseSlide[] = [
     calloutTop: { label: "Max Payload", value: "30 kg Gripper" },
     calloutBottom: { label: "Stack Height", value: "2000 mm" },
     specs: ["Small Footprint", "No Safety Barriers", "3 kW · 380V / 3Ph"],
-    accent: "from-amber-500/25 via-transparent to-indigo-500/25"
+    accent: "from-indigo-500/24 via-transparent to-sky-400/20"
   }
 ];
 
@@ -150,8 +150,8 @@ export default function AppleShowcase({ onSelectModel }: AppleShowcaseProps) {
               transition: "transform 160ms linear"
             }}
           >
-            <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 py-1 font-mono text-[11px] font-semibold uppercase tracking-widest text-orange-300 backdrop-blur-md">
-              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-md-orange" />
+            <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 py-1 font-mono text-[11px] font-semibold uppercase tracking-widest text-sky-300 backdrop-blur-md">
+              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-md-gold" />
               {active.eyebrow}
             </div>
 
@@ -159,7 +159,7 @@ export default function AppleShowcase({ onSelectModel }: AppleShowcaseProps) {
               key={active.id}
               className="apple-text-glide font-display text-4xl font-extrabold leading-[1.06] tracking-tight sm:text-5xl lg:text-[54px]"
             >
-              <span className="bg-gradient-to-r from-white via-white to-orange-300 bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-white via-white to-sky-300 bg-clip-text text-transparent">
                 {active.title}
               </span>
             </h2>
@@ -184,7 +184,7 @@ export default function AppleShowcase({ onSelectModel }: AppleShowcaseProps) {
               <button
                 type="button"
                 onClick={() => onSelectModel(active.model)}
-                className="inline-flex h-11 items-center gap-2 rounded-full bg-md-orange px-6 text-sm font-semibold text-white shadow-[0_12px_32px_rgba(234,98,11,0.38)] transition hover:-translate-y-0.5 hover:bg-md-orange-hover"
+                className="inline-flex h-11 items-center gap-2 rounded-full bg-gradient-to-r from-blue-600 to-sky-500 px-6 text-sm font-semibold text-white shadow-[0_12px_32px_rgba(37,99,235,0.40)] transition hover:-translate-y-0.5 hover:brightness-110"
               >
                 Inspect {active.model} Specs
                 <ArrowRight className="h-4 w-4" />
@@ -217,7 +217,7 @@ export default function AppleShowcase({ onSelectModel }: AppleShowcaseProps) {
                 transition: "transform 160ms linear"
               }}
             >
-              <div className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest text-orange-300">
+              <div className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest text-sky-300">
                 <Gauge className="h-3.5 w-3.5" />
                 {active.calloutTop.label}
               </div>
@@ -276,7 +276,7 @@ export default function AppleShowcase({ onSelectModel }: AppleShowcaseProps) {
           <span>MARK DEVICE PRO SHOWCASE</span>
           <div className="h-1 w-36 overflow-hidden rounded-full bg-white/10 sm:w-56">
             <div
-              className="h-full rounded-full bg-gradient-to-r from-md-blue via-sky-400 to-md-orange"
+              className="h-full rounded-full bg-gradient-to-r from-blue-600 via-sky-400 to-cyan-300"
               style={{ width: `${Math.min(100, Math.max(4, progress * 100)).toFixed(1)}%` }}
             />
           </div>
