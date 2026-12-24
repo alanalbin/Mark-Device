@@ -7,6 +7,7 @@ import type { Category, Machine, QuoteResponse } from "@/lib/types";
 import Scene3D from "@/components/Scene3D";
 import TiltCard from "@/components/TiltCard";
 import {
+  ApiError,
   adminLogin,
   createAdminMachine,
   deleteAdminMachine,
@@ -64,6 +65,8 @@ export default function AdminPage() {
   const [machines, setMachines] = useState<Machine[]>([]);
   const [categories, setCategories] = useState<Category[]>([]);
   const [loadingData, setLoadingData] = useState(false);
+  const [backendOutdated, setBackendOutdated] = useState(false);
+  const [busyId, setBusyId] = useState<string | null>(null);
   const [toast, setToast] = useState<string | null>(null);
 
   // Machine editor modal
@@ -77,7 +80,19 @@ export default function AdminPage() {
 
   const showToast = (msg: string) => {
     setToast(msg);
-    setTimeout(() => setToast(null), 2800);
+    window.clearTimeout((window as unknown as { __mdAdminToast?: number }).__mdAdminToast);
+    (window as unknown as { __mdAdminToast?: number }).__mdAdminToast = window.setTimeout(() => setToast(null), 4200);
+  };
+
+  const handleActionError = (err: unknown, fallback: string) => {
+    if (err instanceof ApiError && err.status === 401) {
+      window.sessionStorage.removeItem(TOKEN_KEY);
+      setToken(null);
+      setAdminEmail("");
+      setLoginError("Your admin session expired. Please sign in again.");
+      return;
+    }
+    showToast(err instanceof Error ? err.message : fallback);
   };
 
   // Restore session on mount
@@ -108,8 +123,9 @@ export default function AdminPage() {
       setQuotes(q);
       setMachines(cat.machines);
       setCategories(cat.categories);
+      setBackendOutdated(!cat.supportsVisibilityAndLatest);
     } catch (err) {
-      showToast(err instanceof Error ? err.message : "Failed to load data");
+      handleActionError(err, "Failed to load data");
     } finally {
       setLoadingData(false);
     }
@@ -155,8 +171,8 @@ export default function AdminPage() {
       const updated = await updateAdminQuoteStatus(token, id, status);
       setQuotes((prev) => prev.map((q) => (q.id === id ? updated : q)));
       showToast(`Quote #${id} marked as ${status}`);
-    } catch {
-      showToast("Failed to update status");
+    } catch (err) {
+      handleActionError(err, "Failed to update quote status");
     }
   };
 
@@ -181,6 +197,7 @@ export default function AdminPage() {
 
   const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
+    e.target.value = "";
     if (!file || !token) return;
     setUploadingImg(true);
     try {
@@ -188,7 +205,7 @@ export default function AdminPage() {
       setDraft((d) => ({ ...d, image: res.url }));
       showToast("Image uploaded to Supabase Storage!");
     } catch (err) {
-      showToast(err instanceof Error ? err.message : "Image upload failed");
+      handleActionError(err, "Image upload failed");
     } finally {
       setUploadingImg(false);
     }
@@ -197,13 +214,16 @@ export default function AdminPage() {
   const handleSaveMachine = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!token) return;
-    if (!draft.id.trim() || !draft.model.trim() || !draft.name.trim()) {
+    const normalizedId = editingIsNew
+      ? draft.id.trim().replace(/\s+/g, "-")
+      : draft.id.trim();
+    if (!normalizedId || !draft.model.trim() || !draft.name.trim()) {
       showToast("ID, Model, and Name are required");
       return;
     }
     const payload: Machine = {
       ...draft,
-      id: draft.id.trim(),
+      id: normalizedId,
       model: draft.model.trim(),
       name: draft.name.trim(),
       tags: tagsText.split(",").map((t) => t.trim()).filter(Boolean),
@@ -215,48 +235,66 @@ export default function AdminPage() {
     try {
       if (editingIsNew) {
         const created = await createAdminMachine(token, payload);
-        setMachines((prev) => [created, ...prev]);
+        setMachines((prev) => [
+          created,
+          ...(created.isLatest ? prev.map((x) => ({ ...x, isLatest: false })) : prev)
+        ]);
         showToast(`Created ${created.model}`);
       } else {
         const updated = await updateAdminMachine(token, payload);
-        setMachines((prev) => prev.map((m) => (m.id === updated.id ? updated : m)));
+        setMachines((prev) =>
+          prev.map((m) =>
+            m.id === updated.id
+              ? updated
+              : updated.isLatest
+                ? { ...m, isLatest: false }
+                : m
+          )
+        );
         showToast(`Updated ${updated.model}`);
       }
       setEditorOpen(false);
     } catch (err) {
-      showToast(err instanceof Error ? err.message : "Save failed");
+      handleActionError(err, "Save failed");
     } finally {
       setSavingMachine(false);
     }
   };
 
   const handleDeleteMachine = async (m: Machine) => {
-    if (!token) return;
+    if (!token || busyId) return;
     if (!window.confirm(`Delete "${m.model} — ${m.name}" from the catalog?`)) return;
+    setBusyId(m.id);
     try {
       await deleteAdminMachine(token, m.id);
       setMachines((prev) => prev.filter((x) => x.id !== m.id));
       showToast(`Deleted ${m.model}`);
-    } catch {
-      showToast("Failed to delete machine");
+    } catch (err) {
+      handleActionError(err, "Failed to delete machine");
+    } finally {
+      setBusyId(null);
     }
   };
 
   const handleToggleHidden = async (m: Machine) => {
-    if (!token) return;
+    if (!token || busyId) return;
     const nextHidden = !m.isHidden;
+    setBusyId(m.id);
     try {
       const updated = await setAdminMachineVisibility(token, m.id, nextHidden);
       setMachines((prev) => prev.map((x) => (x.id === updated.id ? updated : x)));
       showToast(nextHidden ? `${m.model} hidden from website` : `${m.model} is now visible on website`);
-    } catch {
-      showToast("Failed to update visibility");
+    } catch (err) {
+      handleActionError(err, "Failed to update visibility");
+    } finally {
+      setBusyId(null);
     }
   };
 
   const handleToggleLatest = async (m: Machine) => {
-    if (!token) return;
+    if (!token || busyId) return;
     const nextLatest = !m.isLatest;
+    setBusyId(m.id);
     try {
       const updated = await setAdminMachineLatest(token, m.id, nextLatest);
       setMachines((prev) =>
@@ -265,8 +303,10 @@ export default function AdminPage() {
         )
       );
       showToast(nextLatest ? `${m.model} set as Latest Hero Showcase!` : `Removed Latest tag from ${m.model}`);
-    } catch {
-      showToast("Failed to update latest spotlight");
+    } catch (err) {
+      handleActionError(err, "Failed to update latest spotlight");
+    } finally {
+      setBusyId(null);
     }
   };
 
@@ -463,6 +503,15 @@ export default function AdminPage() {
           </div>
         </div>
 
+        {backendOutdated && tab === "machines" && (
+          <div className="mb-4 rounded-2xl border border-amber-400/35 bg-amber-500/15 px-4 py-3 text-xs leading-relaxed text-amber-100 backdrop-blur-xl">
+            <strong className="font-bold text-amber-200">Backend Update Needed:</strong>{" "}
+            Your live Render backend (<code>markdevice-api</code>) is still running an older build that does not have{" "}
+            <strong>Hide/Show</strong>, <strong>Latest Hero</strong>, or the 28 new 2026 machines yet. Open Render &rarr;{" "}
+            <strong>markdevice-api</strong> &rarr; <strong>Manual Deploy &rarr; Deploy latest commit</strong> to enable all actions.
+          </div>
+        )}
+
         {/* Tab Content: Quotes */}
         {tab === "quotes" ? (
           <div className="overflow-x-auto rounded-3xl border border-white/10 bg-slate-900/55 shadow-card backdrop-blur-2xl">
@@ -587,8 +636,9 @@ export default function AdminPage() {
                     <td className="whitespace-nowrap px-4 py-3 text-right">
                       <button
                         type="button"
+                        disabled={busyId === m.id}
                         onClick={() => handleToggleLatest(m)}
-                        className={`inline-flex h-8 w-8 items-center justify-center rounded-full border transition ${
+                        className={`inline-flex h-8 w-8 items-center justify-center rounded-full border transition disabled:opacity-45 ${
                           m.isLatest
                             ? "border-blue-400 bg-blue-600 text-white"
                             : "border-white/15 bg-white/5 text-slate-300 hover:border-blue-400 hover:text-blue-200"
@@ -599,8 +649,9 @@ export default function AdminPage() {
                       </button>
                       <button
                         type="button"
+                        disabled={busyId === m.id}
                         onClick={() => handleToggleHidden(m)}
-                        className={`ml-1.5 inline-flex h-8 w-8 items-center justify-center rounded-full border transition ${
+                        className={`ml-1.5 inline-flex h-8 w-8 items-center justify-center rounded-full border transition disabled:opacity-45 ${
                           m.isHidden
                             ? "border-amber-400/50 bg-amber-500/20 text-amber-200 hover:bg-amber-500/30"
                             : "border-white/15 bg-white/5 text-slate-300 hover:border-amber-400 hover:text-amber-200"
@@ -611,16 +662,18 @@ export default function AdminPage() {
                       </button>
                       <button
                         type="button"
+                        disabled={busyId === m.id}
                         onClick={() => openEditMachine(m)}
-                        className="ml-1.5 inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/15 bg-white/5 text-slate-300 hover:border-blue-400 hover:text-white"
+                        className="ml-1.5 inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/15 bg-white/5 text-slate-300 hover:border-blue-400 hover:text-white disabled:opacity-45"
                         title="Edit"
                       >
                         <Pencil className="h-3.5 w-3.5" />
                       </button>
                       <button
                         type="button"
+                        disabled={busyId === m.id}
                         onClick={() => handleDeleteMachine(m)}
-                        className="ml-1.5 inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/15 bg-white/5 text-slate-300 hover:border-red-400 hover:bg-red-500/20 hover:text-red-300"
+                        className="ml-1.5 inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/15 bg-white/5 text-slate-300 hover:border-red-400 hover:bg-red-500/20 hover:text-red-300 disabled:opacity-45"
                         title="Delete"
                       >
                         <Trash2 className="h-3.5 w-3.5" />
@@ -826,7 +879,7 @@ export default function AdminPage() {
       )}
 
       {toast && (
-        <div className="fixed right-5 top-20 z-50 rounded-md bg-slate-900 px-4 py-2.5 text-xs font-semibold text-white shadow-xl">
+        <div className="fixed right-5 top-20 z-[60] max-w-sm rounded-xl border border-white/15 bg-slate-900/95 px-4 py-2.5 text-xs font-semibold text-white shadow-2xl backdrop-blur-xl">
           {toast}
         </div>
       )}

@@ -123,12 +123,12 @@ async def lifespan(_: FastAPI):
             seed_database(db, force=False)
     try:
         _ensure_machine_columns()
-    except Exception:
-        pass
+    except Exception as exc:
+        print(f"[startup] _ensure_machine_columns warning: {exc}")
     try:
         _sync_2026_catalog_once()
-    except Exception:
-        pass
+    except Exception as exc:
+        print(f"[startup] _sync_2026_catalog_once warning: {exc}")
     yield
 
 
@@ -336,6 +336,9 @@ def create_machine(payload: MachineBase, db: Session = Depends(get_db)):
     if not db.get(Category, payload.category):
         raise HTTPException(status_code=400, detail=f"Unknown category '{payload.category}'.")
 
+    if payload.isLatest:
+        db.query(Machine).update({Machine.is_latest: False})
+
     m = Machine(
         id=payload.id,
         model=payload.model,
@@ -370,6 +373,10 @@ def update_machine(machine_id: str, payload: MachineBase, db: Session = Depends(
     m = db.get(Machine, machine_id)
     if not m:
         raise HTTPException(status_code=404, detail=f"Machine '{machine_id}' not found.")
+    if not db.get(Category, payload.category):
+        raise HTTPException(status_code=400, detail=f"Unknown category '{payload.category}'.")
+    if payload.isLatest:
+        db.query(Machine).filter(Machine.id != machine_id).update({Machine.is_latest: False})
     m.model = payload.model
     m.name = payload.name
     m.category_id = payload.category

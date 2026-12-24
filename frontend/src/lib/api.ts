@@ -5,6 +5,33 @@ const PUBLIC_API_OVERRIDE = (process.env.NEXT_PUBLIC_API_URL || "").replace(/\/$
 const SUPABASE_URL = (process.env.NEXT_PUBLIC_SUPABASE_URL || "").replace(/\/$/, "");
 const SUPABASE_BUCKET = process.env.NEXT_PUBLIC_SUPABASE_BUCKET || "markdevice-images";
 
+export class ApiError extends Error {
+  status: number;
+  constructor(status: number, message: string) {
+    super(message);
+    this.name = "ApiError";
+    this.status = status;
+  }
+}
+
+async function parseApiError(res: Response, fallback: string): Promise<ApiError> {
+  let message = `${fallback} (HTTP ${res.status})`;
+  try {
+    const data = await res.json();
+    if (data?.detail) {
+      message = typeof data.detail === "string" ? data.detail : JSON.stringify(data.detail);
+    }
+  } catch {
+    try {
+      const text = await res.text();
+      if (text && text.length < 220) message = `${fallback}: ${text}`;
+    } catch {
+      // ignore
+    }
+  }
+  return new ApiError(res.status, message);
+}
+
 /**
  * Resolves any image path cleanly:
  * - Already absolute URL (e.g., Supabase public CDN URL stored in PostgreSQL) -> return as-is
@@ -25,11 +52,11 @@ export function resolveImageUrl(path: string): string {
 
 /**
  * Server-side catalog fetch:
- * - Uses Vercel Services binding `MARKDEVICE_API_URL` at runtime inside Next.js server functions
- * - Falls back to `NEXT_PUBLIC_API_URL` if configured for an external backend host (e.g. Render)
+ * - Prefers `NEXT_PUBLIC_API_URL` (e.g., external Render FastAPI + PostgreSQL backend)
+ * - Falls back to Vercel Services binding `MARKDEVICE_API_URL` if no external URL is configured
  */
 export async function fetchCatalog(): Promise<{ data: CatalogPayload; source: "api" | "fallback" }> {
-  const internalBase = process.env.MARKDEVICE_API_URL || PUBLIC_API_OVERRIDE;
+  const internalBase = PUBLIC_API_OVERRIDE || process.env.MARKDEVICE_API_URL;
   if (!internalBase) {
     return {
       data: {
@@ -45,7 +72,7 @@ export async function fetchCatalog(): Promise<{ data: CatalogPayload; source: "a
     const url = new URL("api/catalog", normalized);
     const res = await fetch(url, {
       cache: "no-store",
-      signal: AbortSignal.timeout(4000)
+      signal: AbortSignal.timeout(12000)
     });
     if (!res.ok) throw new Error(`API returned ${res.status}`);
     const payload = (await res.json()) as CatalogPayload;
@@ -61,28 +88,25 @@ export async function fetchCatalog(): Promise<{ data: CatalogPayload; source: "a
   }
 }
 
+function clientApiUrl(path: string): string {
+  const clean = path.startsWith("/") ? path : `/${path}`;
+  return PUBLIC_API_OVERRIDE ? `${PUBLIC_API_OVERRIDE}${clean}` : clean;
+}
+
 /**
  * Client-side quote submission:
- * - Uses same-origin `/api/quotes` (routed to `markdevice-api` by Vercel top-level rewrite)
- * - Or targets `NEXT_PUBLIC_API_URL` if explicitly set for an external backend host
+ * - Targets `NEXT_PUBLIC_API_URL` when set (Render), else same-origin `/api/quotes`
  */
 export async function submitQuote(payload: QuoteCreatePayload): Promise<QuoteResponse> {
-  const endpoint = PUBLIC_API_OVERRIDE ? `${PUBLIC_API_OVERRIDE}/api/quotes` : "/api/quotes";
-  const res = await fetch(endpoint, {
+  const res = await fetch(clientApiUrl("/api/quotes"), {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(payload)
   });
   if (!res.ok) {
-    const text = await res.text();
-    throw new Error(text || `Quote request failed (${res.status})`);
+    throw await parseApiError(res, "Quote request failed");
   }
   return (await res.json()) as QuoteResponse;
-}
-
-function clientApiUrl(path: string): string {
-  const clean = path.startsWith("/") ? path : `/${path}`;
-  return PUBLIC_API_OVERRIDE ? `${PUBLIC_API_OVERRIDE}${clean}` : clean;
 }
 
 export interface AdminLoginResult {
@@ -98,14 +122,7 @@ export async function adminLogin(email: string, password: string): Promise<Admin
     body: JSON.stringify({ email, password })
   });
   if (!res.ok) {
-    let msg = "Invalid email or password.";
-    try {
-      const data = await res.json();
-      if (data?.detail) msg = String(data.detail);
-    } catch {
-      // ignore parse error
-    }
-    throw new Error(msg);
+    throw await parseApiError(res, "Invalid email or password");
   }
   return (await res.json()) as AdminLoginResult;
 }
@@ -115,7 +132,7 @@ export async function fetchAdminMe(token: string): Promise<{ email: string; role
     headers: { Authorization: `Bearer ${token}` },
     cache: "no-store"
   });
-  if (!res.ok) throw new Error("Session expired");
+  if (!res.ok) throw await parseApiError(res, "Session expired");
   return res.json();
 }
 
@@ -124,7 +141,7 @@ export async function fetchAdminQuotes(token: string): Promise<QuoteResponse[]> 
     headers: { Authorization: `Bearer ${token}` },
     cache: "no-store"
   });
-  if (!res.ok) throw new Error(`Failed to fetch quotes (${res.status})`);
+  if (!res.ok) throw await parseApiError(res, "Failed to fetch quotes");
   return res.json();
 }
 
@@ -141,17 +158,37 @@ export async function updateAdminQuoteStatus(
     },
     body: JSON.stringify({ status })
   });
-  if (!res.ok) throw new Error(`Failed to update status (${res.status})`);
+  if (!res.ok) throw await parseApiError(res, "Failed to update quote status");
   return res.json();
 }
 
-export async function fetchClientCatalog(adminToken?: string): Promise<{ categories: Category[]; machines: Machine[] }> {
+export interface ClientCatalogResult {
+  catalogRef: string;
+  categories: Category[];
+  machines: Machine[];
+  workflow: CatalogPayload["workflow"];
+  solutions: CatalogPayload["solutions"];
+  optionalConfigs: CatalogPayload["optionalConfigs"];
+  supportsVisibilityAndLatest: boolean;
+}
+
+export async function fetchClientCatalog(adminToken?: string): Promise<ClientCatalogResult> {
   const path = adminToken ? "/api/catalog?include_hidden=true" : "/api/catalog";
   const headers: HeadersInit = adminToken ? { Authorization: `Bearer ${adminToken}` } : {};
-  const res = await fetch(clientApiUrl(path), { headers, cache: "no-store" });
-  if (!res.ok) throw new Error(`Failed to fetch catalog (${res.status})`);
+  const res = await fetch(clientApiUrl(path), {
+    headers,
+    cache: "no-store",
+    signal: AbortSignal.timeout(15000)
+  });
+  if (!res.ok) throw await parseApiError(res, "Failed to fetch catalog");
   const data = (await res.json()) as CatalogPayload;
-  return { categories: data.categories, machines: data.machines };
+  const sample = data.machines[0] as unknown as Record<string, unknown> | undefined;
+  const supportsVisibilityAndLatest =
+    !sample || ("isHidden" in sample && "isLatest" in sample);
+  return {
+    ...data,
+    supportsVisibilityAndLatest
+  };
 }
 
 export async function createAdminMachine(token: string, machine: Machine): Promise<Machine> {
@@ -164,8 +201,7 @@ export async function createAdminMachine(token: string, machine: Machine): Promi
     body: JSON.stringify(machine)
   });
   if (!res.ok) {
-    const data = await res.json().catch(() => ({}));
-    throw new Error(data?.detail || `Failed to create machine (${res.status})`);
+    throw await parseApiError(res, "Failed to create machine");
   }
   return res.json();
 }
@@ -180,8 +216,7 @@ export async function updateAdminMachine(token: string, machine: Machine): Promi
     body: JSON.stringify(machine)
   });
   if (!res.ok) {
-    const data = await res.json().catch(() => ({}));
-    throw new Error(data?.detail || `Failed to update machine (${res.status})`);
+    throw await parseApiError(res, "Failed to update machine");
   }
   return res.json();
 }
@@ -191,7 +226,7 @@ export async function deleteAdminMachine(token: string, machineId: string): Prom
     method: "DELETE",
     headers: { Authorization: `Bearer ${token}` }
   });
-  if (!res.ok) throw new Error(`Failed to delete machine (${res.status})`);
+  if (!res.ok) throw await parseApiError(res, "Failed to delete machine");
 }
 
 export async function uploadAdminImage(token: string, file: File): Promise<{ url: string }> {
@@ -203,8 +238,7 @@ export async function uploadAdminImage(token: string, file: File): Promise<{ url
     body: form
   });
   if (!res.ok) {
-    const data = await res.json().catch(() => ({}));
-    throw new Error(data?.detail || `Upload failed (${res.status})`);
+    throw await parseApiError(res, "Upload failed");
   }
   return res.json();
 }
@@ -222,7 +256,14 @@ export async function setAdminMachineVisibility(
     },
     body: JSON.stringify({ isHidden })
   });
-  if (!res.ok) throw new Error(`Failed to update visibility (${res.status})`);
+  if (!res.ok) {
+    throw await parseApiError(
+      res,
+      res.status === 404
+        ? "Hide/Show endpoint not found on backend — redeploy markdevice-api on Render"
+        : "Failed to update visibility"
+    );
+  }
   return res.json();
 }
 
@@ -239,6 +280,13 @@ export async function setAdminMachineLatest(
     },
     body: JSON.stringify({ isLatest })
   });
-  if (!res.ok) throw new Error(`Failed to update latest spotlight (${res.status})`);
+  if (!res.ok) {
+    throw await parseApiError(
+      res,
+      res.status === 404
+        ? "Latest Hero endpoint not found on backend — redeploy markdevice-api on Render"
+        : "Failed to update latest spotlight"
+    );
+  }
   return res.json();
 }

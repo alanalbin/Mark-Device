@@ -24,7 +24,7 @@ import {
   Zap
 } from "lucide-react";
 import type { CatalogPayload, Machine } from "@/lib/types";
-import { resolveImageUrl } from "@/lib/api";
+import { fetchClientCatalog, resolveImageUrl } from "@/lib/api";
 import Scene3D from "./Scene3D";
 import IntroLoader from "./IntroLoader";
 import TiltCard from "./TiltCard";
@@ -40,6 +40,8 @@ interface CatalogAppProps {
 }
 
 export default function CatalogApp({ initialData, dataSource }: CatalogAppProps) {
+  const [catalogData, setCatalogData] = useState<CatalogPayload>(initialData);
+  const [liveSource, setLiveSource] = useState<"api" | "fallback">(dataSource);
   const [category, setCategory] = useState("all");
   const [search, setSearch] = useState("");
   const [power, setPower] = useState("all");
@@ -54,11 +56,44 @@ export default function CatalogApp({ initialData, dataSource }: CatalogAppProps)
   const [quoteMachine, setQuoteMachine] = useState("General Inquiry / Complete Packaging Line");
   const [toast, setToast] = useState<string | null>(null);
 
+  // Sync live with FastAPI + PostgreSQL on mount so admin edits/hidden/latest changes
+  // always reflect immediately on the front page even if SSR fell back during cold start.
+  useEffect(() => {
+    let active = true;
+    fetchClientCatalog()
+      .then((res) => {
+        if (!active || !res.machines?.length) return;
+        setCatalogData({
+          catalogRef: res.catalogRef,
+          categories: res.categories,
+          machines: res.machines,
+          workflow: res.workflow,
+          solutions: res.solutions,
+          optionalConfigs: res.optionalConfigs
+        });
+        setLiveSource("api");
+      })
+      .catch(() => {
+        // Keep SSR snapshot gracefully if backend is unreachable
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
   // Exclude any machine marked hidden (double-safety on client)
   const visibleMachines = useMemo(
-    () => initialData.machines.filter((m) => !m.isHidden),
-    [initialData.machines]
+    () => catalogData.machines.filter((m) => !m.isHidden),
+    [catalogData.machines]
   );
+
+  // Keep compare list & open modal clean if live refresh hides/deletes a machine
+  useEffect(() => {
+    setCompareIds((prev) => prev.filter((id) => visibleMachines.some((m) => m.id === id)));
+    setSelectedMachine((prev) =>
+      prev ? visibleMachines.find((m) => m.id === prev.id) || null : null
+    );
+  }, [visibleMachines]);
 
   // Spotlight machine at the very top (admin-selected Latest, falling back to SZ-580 or first featured)
   const latestMachine = useMemo(
@@ -92,14 +127,14 @@ export default function CatalogApp({ initialData, dataSource }: CatalogAppProps)
     );
     document.querySelectorAll(".reveal-3d").forEach((el) => io.observe(el));
     return () => io.disconnect();
-  }, [category, view, search, power, feature]);
+  }, [catalogData, category, view, search, power, feature]);
 
   const totalVariants = useMemo(
     () => visibleMachines.reduce((sum, m) => sum + (m.variants || 1), 0),
     [visibleMachines]
   );
 
-  const getCategory = (id: string) => initialData.categories.find((c) => c.id === id);
+  const getCategory = (id: string) => catalogData.categories.find((c) => c.id === id);
 
   const countInCategory = (id: string) =>
     id === "all"
@@ -144,7 +179,7 @@ export default function CatalogApp({ initialData, dataSource }: CatalogAppProps)
     else list.sort((a, b) => Number(b.featured) - Number(a.featured));
 
     return list;
-  }, [visibleMachines, category, search, power, feature, sort]);
+  }, [visibleMachines, catalogData.categories, category, search, power, feature, sort]);
 
   const toggleCompare = (id: string) => {
     setCompareIds((prev) => {
@@ -162,8 +197,8 @@ export default function CatalogApp({ initialData, dataSource }: CatalogAppProps)
   };
 
   const comparedMachines = useMemo(
-    () => compareIds.map((id) => initialData.machines.find((m) => m.id === id)).filter(Boolean) as Machine[],
-    [compareIds, initialData.machines]
+    () => compareIds.map((id) => visibleMachines.find((m) => m.id === id)).filter(Boolean) as Machine[],
+    [compareIds, visibleMachines]
   );
 
   const jumpToQuote = (m: Machine) => {
@@ -185,7 +220,7 @@ export default function CatalogApp({ initialData, dataSource }: CatalogAppProps)
   };
 
   const activeWorkflow =
-    initialData.workflow.find((w) => w.step === activeStep) || initialData.workflow[0];
+    catalogData.workflow.find((w) => w.step === activeStep) || catalogData.workflow[0];
   const isFiltered = category !== "all" || search !== "" || power !== "all" || feature !== "all";
 
   return (
@@ -299,8 +334,11 @@ export default function CatalogApp({ initialData, dataSource }: CatalogAppProps)
         {/* ============================ APPLE-STYLE 3D STICKY SHOWCASE ============================ */}
         <AppleShowcase
           onSelectModel={(modelId) => {
-            const found = visibleMachines.find((m) => m.id === modelId);
+            const found =
+              visibleMachines.find((m) => m.id === modelId) ||
+              visibleMachines.find((m) => m.model.toLowerCase() === modelId.toLowerCase());
             if (found) setSelectedMachine(found);
+            else showToast(`${modelId} is currently hidden or unavailable in the catalog`);
           }}
         />
 
@@ -323,7 +361,7 @@ export default function CatalogApp({ initialData, dataSource }: CatalogAppProps)
             </div>
 
             <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-              {initialData.categories.map((cat) => {
+              {catalogData.categories.map((cat) => {
                 const cnt = countInCategory(cat.id);
                 const active = category === cat.id;
                 return (
@@ -375,7 +413,7 @@ export default function CatalogApp({ initialData, dataSource }: CatalogAppProps)
             <div className="mb-8 flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
               <div>
                 <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-blue-400">
-                  <span className="h-0.5 w-4 rounded bg-blue-400" /> Technical Catalog · {initialData.catalogRef}
+                  <span className="h-0.5 w-4 rounded bg-blue-400" /> Technical Catalog · {catalogData.catalogRef}
                 </span>
                 <h2 className="mt-2 font-display text-3xl font-extrabold tracking-tight text-white">
                   All Mark Device Machines
@@ -383,12 +421,12 @@ export default function CatalogApp({ initialData, dataSource }: CatalogAppProps)
               </div>
               <span
                 className={`rounded-full border px-3 py-1 font-mono text-[11px] font-semibold backdrop-blur-xl ${
-                  dataSource === "api"
+                  liveSource === "api"
                     ? "border-emerald-400/30 bg-emerald-500/15 text-emerald-300"
                     : "border-white/15 bg-white/5 text-slate-300"
                 }`}
               >
-                {dataSource === "api" ? "Live: FastAPI + PostgreSQL" : "Catalog Snapshot Mode"}
+                {liveSource === "api" ? "Live: FastAPI + PostgreSQL" : "Catalog Snapshot Mode"}
               </span>
             </div>
 
@@ -486,7 +524,7 @@ export default function CatalogApp({ initialData, dataSource }: CatalogAppProps)
                 >
                   All Machines <span className="opacity-70">{countInCategory("all")}</span>
                 </button>
-                {initialData.categories.map((cat) => (
+                {catalogData.categories.map((cat) => (
                   <button
                     key={cat.id}
                     type="button"
@@ -730,7 +768,7 @@ export default function CatalogApp({ initialData, dataSource }: CatalogAppProps)
             </div>
 
             <div className="mb-6 grid grid-cols-2 gap-2.5 sm:grid-cols-4 lg:grid-cols-7">
-              {initialData.workflow.map((w) => {
+              {catalogData.workflow.map((w) => {
                 const active = w.step === activeStep;
                 return (
                   <button
@@ -863,7 +901,7 @@ export default function CatalogApp({ initialData, dataSource }: CatalogAppProps)
             </TiltCard>
 
             <div className="mb-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {initialData.solutions.map((sol) => (
+              {catalogData.solutions.map((sol) => (
                 <TiltCard
                   key={sol.title}
                   className="reveal-3d overflow-hidden rounded-3xl border border-white/10 bg-slate-900/50 p-2.5 backdrop-blur-xl hover:border-blue-400/40"
@@ -892,7 +930,7 @@ export default function CatalogApp({ initialData, dataSource }: CatalogAppProps)
               Optional Configurations &amp; Auxiliary Equipment
             </h3>
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-5">
-              {initialData.optionalConfigs.map((opt) => (
+              {catalogData.optionalConfigs.map((opt) => (
                 <TiltCard
                   key={opt.name}
                   maxDeg={7}
@@ -1145,7 +1183,7 @@ export default function CatalogApp({ initialData, dataSource }: CatalogAppProps)
           <div>
             <h4 className="mb-3 text-xs font-bold uppercase tracking-widest text-white">Categories</h4>
             <ul className="space-y-2 text-xs">
-              {initialData.categories.map((cat) => (
+              {catalogData.categories.map((cat) => (
                 <li key={cat.id}>
                   <button
                     type="button"
@@ -1185,7 +1223,7 @@ export default function CatalogApp({ initialData, dataSource }: CatalogAppProps)
           <span>&copy; {new Date().getFullYear()} MARK DEVICE. Complete Packaging Solution.</span>
           <div className="flex flex-wrap items-center gap-4">
             <span>
-              Catalog Ref: <strong className="font-mono text-white">{initialData.catalogRef}</strong>
+              Catalog Ref: <strong className="font-mono text-white">{catalogData.catalogRef}</strong>
             </span>
             <a
               href="/admin"
@@ -1255,14 +1293,14 @@ export default function CatalogApp({ initialData, dataSource }: CatalogAppProps)
       <CompareModal
         open={compareOpen}
         machines={comparedMachines}
-        categories={initialData.categories}
+        categories={catalogData.categories}
         onClose={() => setCompareOpen(false)}
         onRequestQuote={jumpToQuote}
       />
 
       {/* Toast */}
       {toast && (
-        <div className="fixed right-5 top-20 z-50 rounded-md bg-slate-900 px-4 py-2.5 text-xs font-semibold text-white shadow-xl">
+        <div className="fixed right-5 top-20 z-[60] max-w-sm rounded-xl border border-white/15 bg-slate-900/95 px-4 py-2.5 text-xs font-semibold text-white shadow-2xl backdrop-blur-xl">
           {toast}
         </div>
       )}
