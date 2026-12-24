@@ -118,13 +118,14 @@ def _sync_2026_catalog_once():
 @asynccontextmanager
 async def lifespan(_: FastAPI):
     Base.metadata.create_all(bind=engine)
-    if settings.AUTO_SEED:
-        with SessionLocal() as db:
-            seed_database(db, force=False)
+    # Must run BEFORE seed_database() so existing PostgreSQL tables get is_hidden & is_latest columns first
     try:
         _ensure_machine_columns()
     except Exception as exc:
         print(f"[startup] _ensure_machine_columns warning: {exc}")
+    if settings.AUTO_SEED:
+        with SessionLocal() as db:
+            seed_database(db, force=False)
     try:
         _sync_2026_catalog_once()
     except Exception as exc:
