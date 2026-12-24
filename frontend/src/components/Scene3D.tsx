@@ -40,7 +40,7 @@ const FRAGMENT_SHADER = `
     float v = 0.0;
     float a = 0.5;
     mat2 rot = mat2(0.80, 0.60, -0.60, 0.80);
-    for (int i = 0; i < 5; i++) {
+    for (int i = 0; i < 4; i++) {
       v += a * noise(p);
       p = rot * p * 2.03 + vec2(1.7, 9.2);
       a *= 0.5;
@@ -126,6 +126,16 @@ export default function Scene3D() {
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
 
+    // On mobile / touch devices, use the lightweight GPU-accelerated CSS fluid-smoke fallback
+    // so scrolling stays buttery-smooth with zero battery or shader lag.
+    const isMobileLike =
+      window.innerWidth < 768 ||
+      window.matchMedia?.("(pointer: coarse)").matches;
+    if (isMobileLike) {
+      setFallback(true);
+      return () => window.removeEventListener("scroll", onScroll);
+    }
+
     const canvas = canvasRef.current;
     if (!canvas) {
       setFallback(true);
@@ -192,8 +202,8 @@ export default function Scene3D() {
     const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 
     const resize = () => {
-      // Cap DPR at 1.25 for silky 60fps shader smoothness even on 4K/mobile displays
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.25);
+      // Cap DPR at 1.0 so the fluid smoke stays ultra-smooth even on 4K displays
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.0);
       const w = Math.max(1, Math.floor(window.innerWidth * dpr));
       const h = Math.max(1, Math.floor(window.innerHeight * dpr));
       canvas.width = w;

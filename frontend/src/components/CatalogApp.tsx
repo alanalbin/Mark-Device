@@ -32,6 +32,7 @@ import LatestSpotlight from "./LatestSpotlight";
 import AppleShowcase from "./AppleShowcase";
 import MachineModal from "./MachineModal";
 import CompareModal from "./CompareModal";
+import SearchModal from "./SearchModal";
 import QuoteForm from "./QuoteForm";
 
 interface CatalogAppProps {
@@ -52,9 +53,22 @@ export default function CatalogApp({ initialData, dataSource }: CatalogAppProps)
   const [activeStep, setActiveStep] = useState(1);
   const [selectedMachine, setSelectedMachine] = useState<Machine | null>(null);
   const [compareOpen, setCompareOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
   const [mobileMenu, setMobileMenu] = useState(false);
   const [quoteMachine, setQuoteMachine] = useState("General Inquiry / Complete Packaging Line");
   const [toast, setToast] = useState<string | null>(null);
+
+  // Global Cmd/Ctrl + K shortcut to open quick search anywhere
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setSearchOpen(true);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
 
   // Sync live with FastAPI + PostgreSQL on mount so admin edits/hidden/latest changes
   // always reflect immediately on the front page even if SSR fell back during cold start.
@@ -229,7 +243,7 @@ export default function CatalogApp({ initialData, dataSource }: CatalogAppProps)
       <Scene3D />
 
       {/* ============================ HEADER (FLUID SMOKED GLASS) ============================ */}
-      <header className="sticky top-0 z-40 h-[68px] border-b border-white/10 bg-[#070b14]/65 backdrop-blur-2xl sm:h-[72px]">
+      <header className="sticky top-0 z-40 h-[68px] border-b border-white/10 bg-[#070b14]/92 backdrop-blur-2xl sm:h-[72px] sm:bg-[#070b14]/65">
         <div className="mx-auto flex h-full max-w-[1320px] items-center justify-between gap-2.5 px-3.5 sm:gap-4 sm:px-5">
           <a href="#top" className="inline-flex shrink-0 items-center transition hover:opacity-90" aria-label="Mark Device Home">
             <img
@@ -257,13 +271,22 @@ export default function CatalogApp({ initialData, dataSource }: CatalogAppProps)
             ))}
           </nav>
 
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setSearchOpen(true)}
+              aria-label="Search machines"
+              className="inline-flex h-10 items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 text-xs font-semibold text-slate-200 transition hover:border-blue-400/50 hover:bg-white/10 hover:text-white"
+            >
+              <Search className="h-3.5 w-3.5 text-blue-300" />
+              <span className="hidden lg:inline">Search</span>
+            </button>
             <button
               type="button"
               onClick={() =>
                 compareIds.length > 0 ? setCompareOpen(true) : showToast("Select at least 1 machine to compare")
               }
-              className={`inline-flex h-10 items-center gap-2 rounded-full border px-3.5 text-xs font-semibold backdrop-blur-xl transition ${
+              className={`inline-flex h-10 items-center gap-2 rounded-full border px-3 text-xs font-semibold backdrop-blur-xl transition sm:px-3.5 ${
                 compareIds.length > 0
                   ? "border-blue-400/50 bg-blue-500/20 text-blue-200"
                   : "border-white/15 bg-white/5 text-slate-200 hover:border-white/30 hover:bg-white/10 hover:text-white"
@@ -1297,6 +1320,19 @@ export default function CatalogApp({ initialData, dataSource }: CatalogAppProps)
         categories={catalogData.categories}
         onClose={() => setCompareOpen(false)}
         onRequestQuote={jumpToQuote}
+      />
+
+      <SearchModal
+        open={searchOpen}
+        machines={visibleMachines}
+        categories={catalogData.categories}
+        onClose={() => setSearchOpen(false)}
+        onSelectMachine={setSelectedMachine}
+        onFilterCatalog={(q) => {
+          setCategory("all");
+          setSearch(q);
+          document.getElementById("catalog")?.scrollIntoView({ behavior: "smooth" });
+        }}
       />
 
       {/* Toast */}

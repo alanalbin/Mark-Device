@@ -48,7 +48,10 @@ export default function LatestSpotlight({
 
   useEffect(() => {
     const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-    if (reduced) return;
+    const isMobile =
+      window.innerWidth < 768 || window.matchMedia?.("(pointer: coarse)").matches;
+    // Skip continuous scroll-driven React re-renders on phones for silky-smooth scrolling
+    if (reduced || isMobile) return;
 
     let raf = 0;
     const tick = () => {

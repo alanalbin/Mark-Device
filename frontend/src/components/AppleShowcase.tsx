@@ -99,28 +99,45 @@ export default function AppleShowcase({ machines, onSelectModel }: AppleShowcase
     const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
     if (reduced) return;
 
+    const isMobile =
+      window.innerWidth < 768 || window.matchMedia?.("(pointer: coarse)").matches;
+
     let raf = 0;
-    const update = () => {
+    let target = 0;
+    let current = 0;
+
+    const measure = () => {
       const el = trackRef.current;
       if (!el) return;
       const rect = el.getBoundingClientRect();
       const total = Math.max(1, el.offsetHeight - window.innerHeight);
       const scrolled = Math.min(total, Math.max(0, -rect.top));
-      setProgress(scrolled / total);
-      raf = 0;
+      target = scrolled / total;
+      if (!raf) raf = requestAnimationFrame(step);
     };
 
-    const onScroll = () => {
-      if (!raf) raf = requestAnimationFrame(update);
+    const step = () => {
+      // Damped glide interpolation — feels calm, silky, and controlled on touch scrolling
+      const ease = isMobile ? 0.08 : 0.14;
+      const diff = target - current;
+      if (Math.abs(diff) < 0.0012) {
+        current = target;
+        setProgress(current);
+        raf = 0;
+        return;
+      }
+      current += diff * ease;
+      setProgress(current);
+      raf = requestAnimationFrame(step);
     };
 
-    update();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll, { passive: true });
+    measure();
+    window.addEventListener("scroll", measure, { passive: true });
+    window.addEventListener("resize", measure, { passive: true });
     return () => {
       if (raf) cancelAnimationFrame(raf);
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
+      window.removeEventListener("scroll", measure);
+      window.removeEventListener("resize", measure);
     };
   }, []);
 
@@ -150,7 +167,7 @@ export default function AppleShowcase({ machines, onSelectModel }: AppleShowcase
     <section
       ref={trackRef}
       aria-label="Flagship 3D Scroll Showcase"
-      className="relative z-10 h-[220vh] bg-[#070b14]/35 text-white sm:h-[270vh]"
+      className="relative z-10 h-[310vh] bg-[#070b14]/35 text-white sm:h-[270vh]"
     >
       <div
         className="sticky top-0 flex h-[100svh] flex-col justify-center overflow-hidden"
