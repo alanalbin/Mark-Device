@@ -28,6 +28,7 @@ import { fetchClientCatalog, resolveImageUrl } from "@/lib/api";
 import Scene3D from "./Scene3D";
 import IntroLoader from "./IntroLoader";
 import TiltCard from "./TiltCard";
+import CompanyIntro from "./CompanyIntro";
 import LatestSpotlight from "./LatestSpotlight";
 import AppleShowcase from "./AppleShowcase";
 import MachineModal from "./MachineModal";
@@ -125,9 +126,10 @@ export default function CatalogApp({ initialData, dataSource }: CatalogAppProps)
     (window as unknown as { __mdToast?: number }).__mdToast = window.setTimeout(() => setToast(null), 2600);
   };
 
-  // Scroll-reveal observer for smooth 3D entry
+  // Scroll-reveal observer for smooth 3D entry (desktop only for zero mobile lag)
   useEffect(() => {
     if (typeof window === "undefined" || !("IntersectionObserver" in window)) return;
+    if (window.innerWidth <= 768) return;
     const io = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
@@ -341,6 +343,13 @@ export default function CatalogApp({ initialData, dataSource }: CatalogAppProps)
       </header>
 
       <main id="top" className="relative z-10">
+        {/* ============================ COMPANY INTRODUCTION ============================ */}
+        <CompanyIntro
+          totalMachines={visibleMachines.length}
+          totalCategories={catalogData.categories.length}
+          totalVariants={totalVariants}
+        />
+
         {/* ============================ 3D CINEMA SHOWFLOOR HERO ============================ */}
         {latestMachine && (
           <LatestSpotlight

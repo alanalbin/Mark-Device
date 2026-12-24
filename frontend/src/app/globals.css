@@ -25,17 +25,17 @@ body {
   background: #0b1020;
 }
 
-/* Graceful Animated CSS Fluid Fallback (when WebGL is unavailable) */
+/* Ultra-lightweight Zero-Blur Animated CSS Fluid Smoke (60fps on ALL mobile & desktop!) */
 @keyframes fluidDriftA {
-  0% { transform: translate3d(-8%, -6%, 0) scale(1); }
-  50% { transform: translate3d(8%, 6%, 0) scale(1.16); }
-  100% { transform: translate3d(-8%, -6%, 0) scale(1); }
+  0% { transform: translate3d(-4%, -3%, 0); }
+  50% { transform: translate3d(4%, 3%, 0); }
+  100% { transform: translate3d(-4%, -3%, 0); }
 }
 
 @keyframes fluidDriftB {
-  0% { transform: translate3d(6%, 8%, 0) scale(1.12); }
-  50% { transform: translate3d(-7%, -5%, 0) scale(0.96); }
-  100% { transform: translate3d(6%, 8%, 0) scale(1.12); }
+  0% { transform: translate3d(3%, 4%, 0); }
+  50% { transform: translate3d(-4%, -3%, 0); }
+  100% { transform: translate3d(3%, 4%, 0); }
 }
 
 .fluid-smoke-fallback {
@@ -44,30 +44,33 @@ body {
   z-index: 0;
   pointer-events: none;
   overflow: hidden;
-  background: #0b1020;
+  background:
+    radial-gradient(ellipse 90% 65% at 20% 25%, rgba(71, 85, 105, 0.42) 0%, transparent 65%),
+    radial-gradient(ellipse 80% 60% at 80% 70%, rgba(59, 130, 246, 0.22) 0%, transparent 65%),
+    #0b1020;
 }
 
 .fluid-smoke-fallback::before,
 .fluid-smoke-fallback::after {
   content: "";
   position: absolute;
-  inset: -25%;
-  filter: blur(70px);
-  opacity: 0.72;
+  inset: -12%;
+  opacity: 0.78;
+  will-change: transform;
 }
 
 .fluid-smoke-fallback::before {
   background:
-    radial-gradient(ellipse 46% 38% at 32% 40%, rgba(148, 163, 184, 0.38), transparent 70%),
-    radial-gradient(ellipse 42% 46% at 72% 62%, rgba(71, 85, 105, 0.55), transparent 68%);
-  animation: fluidDriftA 18s ease-in-out infinite;
+    radial-gradient(ellipse 52% 44% at 30% 38%, rgba(148, 163, 184, 0.30) 0%, transparent 68%),
+    radial-gradient(ellipse 46% 50% at 72% 62%, rgba(71, 85, 105, 0.42) 0%, transparent 66%);
+  animation: fluidDriftA 22s ease-in-out infinite;
 }
 
 .fluid-smoke-fallback::after {
   background:
-    radial-gradient(ellipse 48% 36% at 68% 32%, rgba(59, 130, 246, 0.22), transparent 68%),
-    radial-gradient(ellipse 44% 44% at 28% 74%, rgba(100, 116, 139, 0.45), transparent 70%);
-  animation: fluidDriftB 24s ease-in-out infinite;
+    radial-gradient(ellipse 54% 40% at 68% 30%, rgba(59, 130, 246, 0.18) 0%, transparent 68%),
+    radial-gradient(ellipse 48% 48% at 28% 76%, rgba(100, 116, 139, 0.34) 0%, transparent 68%);
+  animation: fluidDriftB 28s ease-in-out infinite;
 }
 
 /* Liquid Sapphire -> Silver Top Scroll Progress Rail */
@@ -385,10 +388,16 @@ body {
     backdrop-filter: none !important;
   }
 
-  /* Replace blurred cards with rich, crisp smoked-slate surfaces on phones */
+  /* Disable 3D perspective & continuous ring rotations on phones for locked 60fps scrolling */
   .fluid-glass,
   .tilt-card {
     will-change: auto !important;
+    transform-style: flat !important;
+    transition: none !important;
+  }
+
+  .tilt-card::after {
+    display: none !important;
   }
 
   .reveal-3d {
@@ -402,7 +411,8 @@ body {
 
   .stage-floor-ring,
   .stage-floor-ring-inner {
-    animation-duration: 42s;
+    animation: none !important;
+    transform: rotateX(76deg);
   }
 }
 

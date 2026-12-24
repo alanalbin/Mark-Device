@@ -125,11 +125,11 @@ export default function LatestSpotlight({
             <span className="h-1.5 w-1.5 rounded-full bg-blue-400 shadow-[0_0_10px_#60a5fa]" />
             Mark Device · Automated Packaging · Since 2010
           </span>
-          <h1 className="mt-4 font-display text-[clamp(32px,8vw,78px)] font-extrabold uppercase leading-[0.98] tracking-[0.03em] sm:mt-5 sm:leading-[0.95] sm:tracking-[0.05em]">
-            <span className="bg-gradient-to-b from-white via-slate-100 to-slate-400 bg-clip-text text-transparent drop-shadow-[0_10px_30px_rgba(2,6,23,0.45)]">
+          <h2 className="mt-4 font-display text-[clamp(28px,7vw,70px)] font-extrabold uppercase leading-[0.98] tracking-[0.03em] sm:mt-5 sm:leading-[0.95] sm:tracking-[0.05em]">
+            <span className="bg-gradient-to-b from-white via-slate-100 to-slate-400 bg-clip-text text-transparent sm:drop-shadow-[0_10px_30px_rgba(2,6,23,0.45)]">
               Precision in Motion
             </span>
-          </h1>
+          </h2>
           <p className="mx-auto mt-3 max-w-xl text-xs leading-relaxed text-slate-300 sm:mt-4 sm:text-base">
             {totalMachines} industrial machine series · {totalVariants} model variants across coding,
             packaging, robotics &amp; conveying.

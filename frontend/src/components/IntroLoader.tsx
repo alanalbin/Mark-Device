@@ -40,8 +40,14 @@ export default function IntroLoader() {
         phase === "leaving" ? "intro-simple-exit" : ""
       }`}
     >
-      {/* Subtle pulsing ambient sapphire halo */}
-      <div className="intro-halo pointer-events-none absolute h-56 w-56 rounded-full bg-blue-600/25 blur-3xl sm:h-72 sm:w-72" />
+      {/* Pure CSS soft radial halo (zero Gaussian blur GPU cost on mobile!) */}
+      <div
+        className="intro-halo pointer-events-none absolute h-64 w-64 rounded-full sm:h-80 sm:w-80"
+        style={{
+          background:
+            "radial-gradient(circle, rgba(59, 130, 246, 0.28) 0%, rgba(37, 99, 235, 0.08) 42%, transparent 72%)"
+        }}
+      />
 
       {/* Centered Logo with smooth 3D settle + subtle metallic sheen sweep */}
       <div className="intro-logo-wrap relative overflow-hidden rounded-full p-2">

@@ -11,7 +11,7 @@ interface TiltCardProps {
 
 export default function TiltCard({ children, className = "", maxDeg = 4.2, onClick }: TiltCardProps) {
   const handleMove = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (e.pointerType !== "mouse") return;
+    if (e.pointerType !== "mouse" || window.innerWidth < 768) return;
     const el = e.currentTarget;
     const r = el.getBoundingClientRect();
     const px = (e.clientX - r.left) / r.width;
