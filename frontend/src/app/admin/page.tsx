@@ -346,7 +346,7 @@ export default function AdminPage() {
                 autoComplete="username"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="markknr@gmail.com"
+                placeholder="Enter email address"
                 className="h-11 w-full rounded-xl border border-white/15 bg-slate-950/60 px-3.5 text-sm text-white placeholder:text-slate-500 outline-none transition focus:border-blue-400 focus:ring-2 focus:ring-blue-500/20"
                 required
               />
