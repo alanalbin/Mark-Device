@@ -276,11 +276,13 @@ export default function QuoteForm({ machines, selectedMachine, onChangeMachine, 
                             : "text-slate-200 hover:bg-white/10"
                         }`}
                       >
-                        <img
-                          src={resolveImageUrl(m.image)}
-                          alt={m.model}
-                          className="h-8 w-11 shrink-0 rounded-md bg-[#f8fafc] object-contain p-0.5"
-                        />
+                        <div className="machine-studio-bg h-8 w-11 shrink-0 overflow-hidden rounded-md p-0.5">
+                          <img
+                            src={resolveImageUrl(m.image)}
+                            alt={m.model}
+                            className="machine-studio-img h-full w-full object-contain"
+                          />
+                        </div>
                         <div className="min-w-0 flex-1">
                           <div className="flex items-center gap-1.5">
                             <span className="font-mono text-[11px] font-bold text-blue-300">

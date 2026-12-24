@@ -410,12 +410,12 @@ export default function CatalogApp({ initialData, dataSource }: CatalogAppProps)
                         : "hover:bg-slate-900/75"
                     }`}
                   >
-                    <div className="relative aspect-[16/10] overflow-hidden rounded-2xl bg-[#f8fafc] p-3">
+                    <div className="machine-studio-bg relative aspect-[16/10] overflow-hidden rounded-2xl p-3">
                       <img
                         src={resolveImageUrl(cat.image)}
                         alt={cat.name}
                         loading="lazy"
-                        className="h-full w-full object-contain transition duration-300 group-hover:scale-105"
+                        className="machine-studio-img h-full w-full object-contain transition duration-300 group-hover:scale-105"
                       />
                       <span className="absolute right-2.5 top-2.5 rounded-full bg-slate-900/85 px-2.5 py-0.5 text-[11px] font-semibold text-white backdrop-blur-md">
                         {cnt} {cnt === 1 ? "series" : "entries"}
@@ -684,13 +684,13 @@ export default function CatalogApp({ initialData, dataSource }: CatalogAppProps)
                     >
                       <div
                         onClick={() => setSelectedMachine(m)}
-                        className="relative aspect-[16/10] cursor-pointer overflow-hidden rounded-2xl bg-[#f8fafc] p-3"
+                        className="machine-studio-bg relative aspect-[16/10] cursor-pointer overflow-hidden rounded-2xl p-3"
                       >
                         <img
                           src={resolveImageUrl(m.image)}
                           alt={`${m.model} ${m.name}`}
                           loading="lazy"
-                          className="h-full w-full object-contain transition duration-300"
+                          className="machine-studio-img h-full w-full object-contain transition duration-300"
                         />
                         <span className="absolute left-3 top-3 rounded-full bg-slate-900/90 px-2.5 py-1 font-mono text-[11px] font-bold text-white shadow">
                           {m.model}
@@ -835,11 +835,11 @@ export default function CatalogApp({ initialData, dataSource }: CatalogAppProps)
               key={activeWorkflow.step}
               className="workflow-glide grid items-center gap-8 rounded-3xl border border-white/15 bg-slate-900/55 p-5 backdrop-blur-2xl sm:p-7 lg:grid-cols-[1.1fr_0.9fr]"
             >
-              <div className="aspect-[16/10] overflow-hidden rounded-2xl bg-[#f8fafc] p-4 ring-1 ring-white/20">
+              <div className="machine-studio-bg aspect-[16/10] overflow-hidden rounded-2xl p-4">
                 <img
                   src={resolveImageUrl(activeWorkflow.image)}
                   alt={activeWorkflow.title}
-                  className="h-full w-full object-contain"
+                  className="machine-studio-img h-full w-full object-contain"
                 />
               </div>
               <div>
@@ -888,11 +888,11 @@ export default function CatalogApp({ initialData, dataSource }: CatalogAppProps)
               maxDeg={3.5}
               className="mb-10 grid items-center gap-8 rounded-3xl bg-slate-900/60 p-5 shadow-card backdrop-blur-2xl sm:p-7 lg:grid-cols-[1.15fr_0.85fr]"
             >
-              <div className="overflow-hidden rounded-2xl bg-[#f8fafc] p-3">
+              <div className="machine-studio-bg overflow-hidden rounded-2xl p-3">
                 <img
                   src={resolveImageUrl("/images/pdf/solution-bakery-line.jpg")}
                   alt="Automated bakery packaging line"
-                  className="aspect-[16/9] w-full object-contain"
+                  className="machine-studio-img aspect-[16/9] w-full object-contain"
                 />
               </div>
               <div>
@@ -942,12 +942,12 @@ export default function CatalogApp({ initialData, dataSource }: CatalogAppProps)
                   key={sol.title}
                   className="reveal-3d overflow-hidden rounded-3xl bg-slate-900/60 p-2.5 shadow-card backdrop-blur-xl hover:bg-slate-900/75"
                 >
-                  <div className="aspect-[16/10] overflow-hidden rounded-2xl bg-[#f8fafc] p-3">
+                  <div className="machine-studio-bg aspect-[16/10] overflow-hidden rounded-2xl p-3">
                     <img
                       src={resolveImageUrl(sol.image)}
                       alt={sol.title}
                       loading="lazy"
-                      className="h-full w-full object-contain"
+                      className="machine-studio-img h-full w-full object-contain"
                     />
                   </div>
                   <div className="p-3.5">
@@ -972,12 +972,12 @@ export default function CatalogApp({ initialData, dataSource }: CatalogAppProps)
                   maxDeg={7}
                   className="flex flex-col items-center gap-2.5 rounded-2xl border border-white/10 bg-slate-900/50 p-2.5 text-center backdrop-blur-xl hover:border-blue-400/40"
                 >
-                  <div className="aspect-[4/3] w-full overflow-hidden rounded-xl bg-[#f8fafc] p-2">
+                  <div className="machine-studio-bg aspect-[4/3] w-full overflow-hidden rounded-xl p-2">
                     <img
                       src={resolveImageUrl(opt.image)}
                       alt={opt.name}
                       loading="lazy"
-                      className="h-full w-full object-contain"
+                      className="machine-studio-img h-full w-full object-contain"
                     />
                   </div>
                   <span className="pb-1 text-xs font-semibold text-slate-200">{opt.name}</span>

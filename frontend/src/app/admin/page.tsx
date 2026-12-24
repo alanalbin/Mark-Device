@@ -596,11 +596,13 @@ export default function AdminPage() {
                 {machines.map((m) => (
                   <tr key={m.id} className={`border-b border-white/[0.06] hover:bg-white/[0.04] ${m.isHidden ? "bg-amber-500/5 opacity-80" : ""}`}>
                     <td className="px-4 py-2">
-                      <img
-                        src={resolveImageUrl(m.image)}
-                        alt={m.model}
-                        className="h-10 w-16 rounded-lg bg-[#f8fafc] object-contain p-0.5"
-                      />
+                      <div className="machine-studio-bg h-10 w-16 overflow-hidden rounded-lg p-0.5">
+                        <img
+                          src={resolveImageUrl(m.image)}
+                          alt={m.model}
+                          className="machine-studio-img h-full w-full object-contain"
+                        />
+                      </div>
                     </td>
                     <td className="whitespace-nowrap px-4 py-3 font-mono text-xs font-bold text-blue-300">
                       {m.model}
@@ -820,11 +822,13 @@ export default function AdminPage() {
                 <label className="mb-1 block text-xs font-semibold text-slate-300">Image URL (or upload a photo)</label>
                 <div className="flex items-center gap-2">
                   {draft.image && (
-                    <img
-                      src={resolveImageUrl(draft.image)}
-                      alt={draft.model || "Preview"}
-                      className="h-10 w-14 shrink-0 rounded-lg bg-[#f8fafc] object-contain p-0.5 ring-1 ring-white/20"
-                    />
+                    <div className="machine-studio-bg h-10 w-14 shrink-0 overflow-hidden rounded-lg p-0.5">
+                      <img
+                        src={resolveImageUrl(draft.image)}
+                        alt={draft.model || "Preview"}
+                        className="machine-studio-img h-full w-full object-contain"
+                      />
+                    </div>
                   )}
                   <input
                     value={draft.image}

@@ -195,11 +195,11 @@ export default function AppleShowcase({ machines, onSelectModel }: AppleShowcase
               </span>
             </div>
 
-            <div className="overflow-hidden rounded-2xl bg-[#f8fafc] p-3">
+            <div className="machine-studio-bg overflow-hidden rounded-2xl p-3">
               <img
                 src={resolveImageUrl(mActive.image)}
                 alt={mActive.model}
-                className="aspect-[16/10] w-full object-contain"
+                className="machine-studio-img aspect-[16/10] w-full object-contain"
               />
             </div>
 
@@ -360,12 +360,12 @@ export default function AppleShowcase({ machines, onSelectModel }: AppleShowcase
                     {active.calloutTop.value} · {Math.round(progress * 100)}%
                   </span>
                 </div>
-                <div className="overflow-hidden rounded-[20px] bg-[#f8fafc] p-5">
+                <div className="machine-studio-bg overflow-hidden rounded-[20px] p-5">
                   <img
                     key={active.image}
                     src={resolveImageUrl(active.image)}
                     alt={active.model}
-                    className="apple-img-glide aspect-[16/10] w-full object-contain"
+                    className="machine-studio-img apple-img-glide aspect-[16/10] w-full object-contain"
                     style={{ transform: "translateZ(35px)" }}
                   />
                 </div>

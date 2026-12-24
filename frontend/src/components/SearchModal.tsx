@@ -139,11 +139,11 @@ export default function SearchModal({
                     }}
                     className="group flex w-full items-center gap-3 rounded-2xl border border-transparent bg-white/[0.03] p-2.5 text-left transition hover:border-blue-400/35 hover:bg-white/[0.08]"
                   >
-                    <div className="h-12 w-16 shrink-0 overflow-hidden rounded-xl bg-[#f8fafc] p-1 ring-1 ring-white/15">
+                    <div className="machine-studio-bg h-12 w-16 shrink-0 overflow-hidden rounded-xl p-1">
                       <img
                         src={resolveImageUrl(m.image)}
                         alt={m.model}
-                        className="h-full w-full object-contain"
+                        className="machine-studio-img h-full w-full object-contain"
                       />
                     </div>
                     <div className="min-w-0 flex-1">

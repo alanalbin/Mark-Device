@@ -193,12 +193,12 @@ export default function LatestSpotlight({
                 </span>
               </div>
 
-              <div className="overflow-hidden rounded-[20px] bg-[#f8fafc] p-4 sm:p-6">
+              <div className="machine-studio-bg overflow-hidden rounded-[20px] p-4 sm:p-6">
                 <img
                   key={active.id}
                   src={resolveImageUrl(active.image)}
                   alt={`${active.model} ${active.name}`}
-                  className="stage-machine-swap aspect-[16/10] max-h-[210px] w-full object-contain transition duration-500 group-hover:scale-[1.03] sm:aspect-[16/8] sm:max-h-[290px]"
+                  className="machine-studio-img stage-machine-swap aspect-[16/10] max-h-[210px] w-full object-contain transition duration-500 group-hover:scale-[1.03] sm:aspect-[16/8] sm:max-h-[290px]"
                 />
               </div>
             </button>

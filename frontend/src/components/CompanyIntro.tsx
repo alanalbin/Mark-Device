@@ -155,14 +155,14 @@ export default function CompanyIntro({
                 }`}
               >
                 <div
-                  className={`relative w-full overflow-hidden rounded-2xl bg-[#f8fafc] ${
+                  className={`machine-studio-bg relative w-full overflow-hidden rounded-2xl ${
                     i === 0 ? "aspect-[16/8.2] p-3 sm:p-4" : "aspect-[4/3] p-2.5 sm:p-3"
                   }`}
                 >
                   <img
                     src={resolveImageUrl(tile.image)}
                     alt={`${tile.model} ${tile.label}`}
-                    className="h-full w-full object-contain transition duration-500 group-hover:scale-[1.05]"
+                    className="machine-studio-img h-full w-full object-contain transition duration-500 group-hover:scale-[1.05]"
                   />
                 </div>
                 <div className="flex items-center justify-between px-2 pb-0.5 pt-2">
