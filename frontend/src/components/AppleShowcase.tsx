@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { ArrowRight, Gauge, Layers, ShieldCheck } from "lucide-react";
+import type { Machine } from "@/lib/types";
 import { resolveImageUrl } from "@/lib/api";
 
 interface ShowcaseSlide {
@@ -60,13 +61,39 @@ const SLIDES: ShowcaseSlide[] = [
 ];
 
 interface AppleShowcaseProps {
+  machines: Machine[];
   onSelectModel: (modelId: string) => void;
 }
 
-export default function AppleShowcase({ onSelectModel }: AppleShowcaseProps) {
+export default function AppleShowcase({ machines, onSelectModel }: AppleShowcaseProps) {
   const trackRef = useRef<HTMLDivElement | null>(null);
   const [progress, setProgress] = useState(0);
   const [pointer, setPointer] = useState({ x: 0, y: 0 });
+
+  // Merge each showcase chapter with the live PostgreSQL machine record so any
+  // photo/spec/upload edited in /admin immediately reflects in this section.
+  const slides = useMemo(() => {
+    return SLIDES.map((s) => {
+      const live =
+        machines.find((m) => m.id === s.id) ||
+        machines.find((m) => m.model.toLowerCase() === s.model.toLowerCase());
+      if (!live) return s;
+      return {
+        ...s,
+        id: live.id,
+        model: live.model,
+        image: live.image || s.image,
+        calloutTop: {
+          ...s.calloutTop,
+          value: live.speedLabel || s.calloutTop.value
+        },
+        specs: [
+          ...(live.features?.slice(0, 2) || s.specs.slice(0, 2)),
+          live.powerSupply || s.specs[2]
+        ].filter(Boolean)
+      };
+    });
+  }, [machines]);
 
   useEffect(() => {
     const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
@@ -98,15 +125,15 @@ export default function AppleShowcase({ onSelectModel }: AppleShowcaseProps) {
   }, []);
 
   // Determine active chapter 0..2 from scroll progress
-  const activeIdx = Math.min(SLIDES.length - 1, Math.floor(progress * SLIDES.length));
-  const localRaw = progress * SLIDES.length - activeIdx; // 0..1 within current chapter
-  const active = SLIDES[activeIdx];
+  const activeIdx = Math.min(slides.length - 1, Math.floor(progress * slides.length));
+  const localRaw = progress * slides.length - activeIdx; // 0..1 within current chapter
+  const active = slides[activeIdx];
 
   const jumpToChapter = (idx: number) => {
     const el = trackRef.current;
     if (!el) return;
     const total = Math.max(1, el.offsetHeight - window.innerHeight);
-    const targetTop = el.offsetTop + (idx / SLIDES.length) * total + 24;
+    const targetTop = el.offsetTop + (idx / slides.length) * total + 24;
     window.scrollTo({ top: targetTop, behavior: "smooth" });
   };
 
@@ -183,7 +210,7 @@ export default function AppleShowcase({ onSelectModel }: AppleShowcaseProps) {
             <div className="mt-8 flex flex-wrap items-center gap-4">
               <button
                 type="button"
-                onClick={() => onSelectModel(active.model)}
+                onClick={() => onSelectModel(active.id)}
                 className="inline-flex h-11 items-center gap-2 rounded-full bg-white px-6 text-sm font-bold text-md-dark shadow-lg transition hover:-translate-y-0.5 hover:bg-blue-50"
               >
                 Inspect {active.model} Specs
@@ -192,7 +219,7 @@ export default function AppleShowcase({ onSelectModel }: AppleShowcaseProps) {
 
               {/* Chapter selector pills */}
               <div className="flex items-center gap-2">
-                {SLIDES.map((s, idx) => (
+                {slides.map((s, idx) => (
                   <button
                     key={s.id}
                     type="button"

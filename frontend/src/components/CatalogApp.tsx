@@ -333,6 +333,7 @@ export default function CatalogApp({ initialData, dataSource }: CatalogAppProps)
 
         {/* ============================ APPLE-STYLE 3D STICKY SHOWCASE ============================ */}
         <AppleShowcase
+          machines={visibleMachines}
           onSelectModel={(modelId) => {
             const found =
               visibleMachines.find((m) => m.id === modelId) ||

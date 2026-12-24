@@ -818,18 +818,30 @@ export default function AdminPage() {
               </div>
               <div className="sm:col-span-2">
                 <label className="mb-1 block text-xs font-semibold text-slate-300">Image URL (or upload to Supabase)</label>
-                <div className="flex gap-2">
+                <div className="flex items-center gap-2">
+                  {draft.image && (
+                    <img
+                      src={resolveImageUrl(draft.image)}
+                      alt={draft.model || "Preview"}
+                      className="h-10 w-14 shrink-0 rounded-lg bg-[#f8fafc] object-contain p-0.5 ring-1 ring-white/20"
+                    />
+                  )}
                   <input
                     value={draft.image}
                     onChange={(e) => setDraft({ ...draft, image: e.target.value })}
                     className="h-10 flex-1 rounded-xl border border-white/15 bg-slate-950/60 px-3 text-sm text-white"
                   />
-                  <label className="inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-xl border border-white/15 bg-white/5 px-3.5 text-xs font-semibold text-slate-200 hover:bg-white/15">
+                  <label className="inline-flex h-10 shrink-0 cursor-pointer items-center gap-1.5 rounded-xl border border-white/15 bg-white/5 px-3.5 text-xs font-semibold text-slate-200 hover:bg-white/15">
                     <Upload className="h-3.5 w-3.5" />
                     {uploadingImg ? "Uploading..." : "Upload"}
                     <input type="file" accept="image/*" onChange={handleImageUpload} className="hidden" />
                   </label>
                 </div>
+                {(draft.id === "SZ-580" || draft.id === "GDS210-10" || draft.id === "WP-20") && (
+                  <p className="mt-1.5 text-[11px] text-blue-300">
+                    Updating this photo also updates the 3D Flagship Scroll Showcase on the homepage.
+                  </p>
+                )}
               </div>
               <div className="sm:col-span-2">
                 <label className="mb-1 block text-xs font-semibold text-slate-300">Summary</label>
