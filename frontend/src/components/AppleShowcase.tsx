@@ -164,7 +164,7 @@ export default function AppleShowcase({ machines, onSelectModel }: AppleShowcase
       {/* ==================== MOBILE SHOWCASE (ZERO SCROLL LAG, CALM TABS) ==================== */}
       <section
         aria-label="Flagship Machine Showcase"
-        className="relative z-10 border-b border-white/10 bg-[#070b14]/55 px-4 py-14 text-white md:hidden"
+        className="relative z-10 bg-[#070b14]/50 px-4 py-14 text-white md:hidden"
       >
         <div className="mx-auto max-w-xl">
           {/* Chapter Selector Pills */}
@@ -174,10 +174,10 @@ export default function AppleShowcase({ machines, onSelectModel }: AppleShowcase
                 key={s.id}
                 type="button"
                 onClick={() => setMobileIdx(idx)}
-                className={`shrink-0 rounded-full border px-3.5 py-1.5 font-mono text-[11px] font-bold transition ${
+                className={`shrink-0 rounded-full px-4 py-1.5 font-mono text-[11px] font-semibold transition ${
                   idx === mobileIdx
-                    ? "border-blue-400 bg-blue-600 text-white"
-                    : "border-white/15 bg-slate-900/75 text-slate-300"
+                    ? "bg-white text-slate-950"
+                    : "bg-slate-900/75 text-slate-300"
                 }`}
               >
                 0{idx + 1} · {s.model}
@@ -185,12 +185,12 @@ export default function AppleShowcase({ machines, onSelectModel }: AppleShowcase
             ))}
           </div>
 
-          <div className="rounded-3xl border border-white/15 bg-slate-900/80 p-4 shadow-card">
+          <div className="rounded-3xl bg-slate-900/75 p-4 shadow-card">
             <div className="mb-3 flex items-center justify-between gap-2">
-              <span className="font-mono text-[10px] font-semibold uppercase tracking-widest text-blue-300">
+              <span className="font-mono text-[10px] font-medium uppercase tracking-widest text-blue-300">
                 {mActive.eyebrow}
               </span>
-              <span className="rounded-full bg-blue-500/20 px-2.5 py-0.5 font-mono text-[10px] font-bold text-blue-200">
+              <span className="font-mono text-[10px] font-bold text-slate-200">
                 {mActive.calloutTop.value}
               </span>
             </div>
@@ -203,17 +203,14 @@ export default function AppleShowcase({ machines, onSelectModel }: AppleShowcase
               />
             </div>
 
-            <h2 className="mt-4 font-display text-2xl font-extrabold leading-tight text-white">
+            <h2 className="mt-4 font-display text-2xl font-bold leading-tight tracking-tight text-white">
               {mActive.title}
             </h2>
             <p className="mt-2 text-xs leading-relaxed text-slate-300">{mActive.subtitle}</p>
 
-            <div className="mt-4 flex flex-wrap gap-1.5">
+            <div className="mt-4 flex flex-wrap gap-x-4 gap-y-1.5 text-[11px] text-slate-300">
               {mActive.specs.map((sp) => (
-                <span
-                  key={sp}
-                  className="inline-flex items-center gap-1 rounded-full border border-white/10 bg-white/5 px-2.5 py-1 text-[11px] text-slate-200"
-                >
+                <span key={sp} className="inline-flex items-center gap-1.5">
                   <ShieldCheck className="h-3 w-3 text-blue-400" />
                   {sp}
                 </span>
@@ -261,16 +258,16 @@ export default function AppleShowcase({ machines, onSelectModel }: AppleShowcase
                 transition: "transform 160ms linear"
               }}
             >
-              <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 py-1 font-mono text-[11px] font-semibold uppercase tracking-widest text-blue-300 backdrop-blur-md">
-                <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-blue-400" />
+              <div className="mb-4 inline-flex items-center gap-2.5 font-mono text-[11px] font-medium uppercase tracking-widest text-blue-300">
+                <span className="h-[1px] w-6 bg-blue-400" />
                 {active.eyebrow}
               </div>
 
               <h2
                 key={active.id}
-                className="apple-text-glide font-display text-5xl font-extrabold leading-[1.06] tracking-tight lg:text-[54px]"
+                className="apple-text-glide font-display text-5xl font-bold leading-[1.04] tracking-[-0.025em] lg:text-[56px]"
               >
-                <span className="bg-gradient-to-r from-white via-slate-100 to-blue-200 bg-clip-text text-transparent">
+                <span className="headline-shimmer">
                   {active.title}
                 </span>
               </h2>
@@ -279,12 +276,9 @@ export default function AppleShowcase({ machines, onSelectModel }: AppleShowcase
                 {active.subtitle}
               </p>
 
-              <div className="mt-6 flex flex-wrap gap-2">
+              <div className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-xs font-medium text-slate-200">
                 {active.specs.map((sp) => (
-                  <span
-                    key={sp}
-                    className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-slate-900/50 px-3.5 py-1.5 text-xs font-medium text-slate-200 backdrop-blur-xl"
-                  >
+                  <span key={sp} className="inline-flex items-center gap-1.5">
                     <ShieldCheck className="h-3.5 w-3.5 text-blue-400" />
                     {sp}
                   </span>
@@ -319,7 +313,7 @@ export default function AppleShowcase({ machines, onSelectModel }: AppleShowcase
 
             <div className="relative flex items-center justify-center [perspective:1400px]">
               <div
-                className="pointer-events-none absolute -top-4 right-2 z-20 rounded-2xl border border-white/20 bg-slate-900/75 px-4 py-3 shadow-2xl backdrop-blur-xl"
+                className="pointer-events-none absolute -top-4 right-2 z-20 rounded-2xl bg-slate-900/80 px-4 py-3 shadow-2xl backdrop-blur-xl"
                 style={{
                   transform: `translate3d(${(pointer.x * 16).toFixed(1)}px, ${calloutTopY.toFixed(1)}px, 60px)`,
                   transition: "transform 160ms linear"
@@ -329,13 +323,13 @@ export default function AppleShowcase({ machines, onSelectModel }: AppleShowcase
                   <Gauge className="h-3.5 w-3.5" />
                   {active.calloutTop.label}
                 </div>
-                <div className="mt-0.5 font-display text-lg font-extrabold text-white">
+                <div className="mt-0.5 font-display text-lg font-bold text-white">
                   {active.calloutTop.value}
                 </div>
               </div>
 
               <div
-                className="pointer-events-none absolute -bottom-4 left-2 z-20 rounded-2xl border border-white/20 bg-slate-900/75 px-4 py-3 shadow-2xl backdrop-blur-xl"
+                className="pointer-events-none absolute -bottom-4 left-2 z-20 rounded-2xl bg-slate-900/80 px-4 py-3 shadow-2xl backdrop-blur-xl"
                 style={{
                   transform: `translate3d(${(pointer.x * -14).toFixed(1)}px, ${calloutBottomY.toFixed(1)}px, 70px)`,
                   transition: "transform 160ms linear"
@@ -345,13 +339,13 @@ export default function AppleShowcase({ machines, onSelectModel }: AppleShowcase
                   <Layers className="h-3.5 w-3.5" />
                   {active.calloutBottom.label}
                 </div>
-                <div className="mt-0.5 font-display text-lg font-extrabold text-white">
+                <div className="mt-0.5 font-display text-lg font-bold text-white">
                   {active.calloutBottom.value}
                 </div>
               </div>
 
               <div
-                className="relative w-full overflow-hidden rounded-[28px] border border-white/15 bg-slate-900/55 p-4 shadow-[0_40px_110px_rgba(2,6,23,0.72)] backdrop-blur-2xl"
+                className="relative w-full overflow-hidden rounded-[28px] bg-slate-900/60 p-4 shadow-[0_40px_110px_rgba(2,6,23,0.72)] backdrop-blur-2xl"
                 style={{
                   transform: `perspective(1400px) translate3d(${glideX.toFixed(1)}px, 0, 20px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) scale(${scale.toFixed(3)})`,
                   transformStyle: "preserve-3d",
@@ -359,14 +353,14 @@ export default function AppleShowcase({ machines, onSelectModel }: AppleShowcase
                 }}
               >
                 <div className="mb-2.5 flex items-center justify-between gap-2 px-2 pt-1">
-                  <span className="rounded-full border border-blue-400/30 bg-blue-500/20 px-3 py-1 font-mono text-xs font-bold text-blue-200">
+                  <span className="font-mono text-xs font-bold text-blue-200">
                     {active.model}
                   </span>
                   <span className="font-mono text-[11px] font-semibold text-slate-300">
                     {active.calloutTop.value} · {Math.round(progress * 100)}%
                   </span>
                 </div>
-                <div className="overflow-hidden rounded-[20px] bg-[#f8fafc] p-5 ring-1 ring-white/25">
+                <div className="overflow-hidden rounded-[20px] bg-[#f8fafc] p-5">
                   <img
                     key={active.image}
                     src={resolveImageUrl(active.image)}

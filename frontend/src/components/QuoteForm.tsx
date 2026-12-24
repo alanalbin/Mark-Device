@@ -106,7 +106,7 @@ export default function QuoteForm({ machines, selectedMachine, onChangeMachine, 
     "h-11 rounded-xl border border-white/15 bg-slate-950/55 px-3.5 text-sm text-white placeholder:text-slate-500 outline-none transition focus:border-blue-400 focus:ring-2 focus:ring-blue-500/20";
 
   return (
-    <div className="reveal-3d in-view-3d rounded-3xl border border-white/15 bg-slate-900/55 p-6 shadow-card backdrop-blur-2xl sm:p-7">
+    <div className="reveal-3d in-view-3d rounded-3xl bg-slate-900/60 p-6 shadow-card backdrop-blur-2xl sm:p-7">
       <h3 className="font-display text-2xl font-extrabold text-white">Request a Machine Quote</h3>
       <p className="mb-6 mt-1.5 text-sm text-slate-300">
         Submit your inquiry directly to the Mark Device sales team, and copy a ready-to-share quote summary.

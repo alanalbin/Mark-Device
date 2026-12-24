@@ -401,13 +401,13 @@ export default function CatalogApp({ initialData, dataSource }: CatalogAppProps)
                   <TiltCard
                     key={cat.id}
                     onClick={() => jumpToCategory(cat.id)}
-                    className={`reveal-3d group cursor-pointer overflow-hidden rounded-3xl border bg-slate-900/50 p-2.5 backdrop-blur-xl ${
+                    className={`reveal-3d group cursor-pointer overflow-hidden rounded-3xl bg-slate-900/60 p-2.5 shadow-card backdrop-blur-xl ${
                       active
-                        ? "border-blue-400/70 ring-2 ring-blue-500/25"
-                        : "border-white/10 hover:border-blue-400/45 hover:bg-slate-900/65"
+                        ? "bg-slate-900/80 ring-2 ring-blue-500/50"
+                        : "hover:bg-slate-900/75"
                     }`}
                   >
-                    <div className="relative aspect-[16/10] overflow-hidden rounded-2xl bg-[#f8fafc] p-3 ring-1 ring-white/20">
+                    <div className="relative aspect-[16/10] overflow-hidden rounded-2xl bg-[#f8fafc] p-3">
                       <img
                         src={resolveImageUrl(cat.image)}
                         alt={cat.name}
@@ -463,8 +463,8 @@ export default function CatalogApp({ initialData, dataSource }: CatalogAppProps)
               </span>
             </div>
 
-            {/* Fluid Glass Filter Toolbar */}
-            <div className="mb-6 rounded-3xl border border-white/10 bg-slate-900/50 p-3.5 shadow-card backdrop-blur-2xl sm:p-4">
+            {/* Fluid Glass Filter Toolbar (borderless tonal surface) */}
+            <div className="mb-6 rounded-3xl bg-slate-900/60 p-3.5 shadow-card backdrop-blur-2xl sm:p-4">
               <div className="grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap sm:items-center sm:gap-3">
                 <div className="relative col-span-2 sm:min-w-[240px] sm:flex-1">
                   <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
@@ -677,11 +677,11 @@ export default function CatalogApp({ initialData, dataSource }: CatalogAppProps)
                   return (
                     <TiltCard
                       key={m.id}
-                      className="reveal-3d flex flex-col overflow-hidden rounded-3xl border border-white/10 bg-slate-900/50 p-3 shadow-card backdrop-blur-xl hover:border-blue-400/40 hover:bg-slate-900/65"
+                      className="reveal-3d flex flex-col overflow-hidden rounded-3xl bg-slate-900/60 p-3 shadow-card backdrop-blur-xl hover:bg-slate-900/75"
                     >
                       <div
                         onClick={() => setSelectedMachine(m)}
-                        className="relative aspect-[16/10] cursor-pointer overflow-hidden rounded-2xl bg-[#f8fafc] p-3 ring-1 ring-white/20"
+                        className="relative aspect-[16/10] cursor-pointer overflow-hidden rounded-2xl bg-[#f8fafc] p-3"
                       >
                         <img
                           src={resolveImageUrl(m.image)}
@@ -713,7 +713,7 @@ export default function CatalogApp({ initialData, dataSource }: CatalogAppProps)
                           {m.summary}
                         </p>
 
-                        <div className="mb-3.5 grid grid-cols-3 gap-2 rounded-2xl border border-white/10 bg-slate-950/45 p-2.5">
+                        <div className="mb-3.5 grid grid-cols-3 gap-2 rounded-2xl bg-slate-950/50 p-2.5">
                           {[
                             ["Speed", m.speedLabel],
                             ["Power", m.powerLabel],
@@ -883,9 +883,9 @@ export default function CatalogApp({ initialData, dataSource }: CatalogAppProps)
 
             <TiltCard
               maxDeg={3.5}
-              className="mb-10 grid items-center gap-8 rounded-3xl border border-white/15 bg-slate-900/50 p-5 backdrop-blur-2xl sm:p-7 lg:grid-cols-[1.15fr_0.85fr]"
+              className="mb-10 grid items-center gap-8 rounded-3xl bg-slate-900/60 p-5 shadow-card backdrop-blur-2xl sm:p-7 lg:grid-cols-[1.15fr_0.85fr]"
             >
-              <div className="overflow-hidden rounded-2xl bg-[#f8fafc] p-3 ring-1 ring-white/20">
+              <div className="overflow-hidden rounded-2xl bg-[#f8fafc] p-3">
                 <img
                   src={resolveImageUrl("/images/pdf/solution-bakery-line.jpg")}
                   alt="Automated bakery packaging line"
@@ -937,9 +937,9 @@ export default function CatalogApp({ initialData, dataSource }: CatalogAppProps)
               {catalogData.solutions.map((sol) => (
                 <TiltCard
                   key={sol.title}
-                  className="reveal-3d overflow-hidden rounded-3xl border border-white/10 bg-slate-900/50 p-2.5 backdrop-blur-xl hover:border-blue-400/40"
+                  className="reveal-3d overflow-hidden rounded-3xl bg-slate-900/60 p-2.5 shadow-card backdrop-blur-xl hover:bg-slate-900/75"
                 >
-                  <div className="aspect-[16/10] overflow-hidden rounded-2xl bg-[#f8fafc] p-3 ring-1 ring-white/20">
+                  <div className="aspect-[16/10] overflow-hidden rounded-2xl bg-[#f8fafc] p-3">
                     <img
                       src={resolveImageUrl(sol.image)}
                       alt={sol.title}
@@ -1055,9 +1055,9 @@ export default function CatalogApp({ initialData, dataSource }: CatalogAppProps)
                       setSearch(ind.q);
                       document.getElementById("catalog")?.scrollIntoView({ behavior: "smooth" });
                     }}
-                    className="reveal-3d group cursor-pointer rounded-3xl border border-white/10 bg-slate-900/50 p-6 backdrop-blur-xl transition hover:border-blue-400/50 hover:bg-slate-900/65"
+                    className="reveal-3d group cursor-pointer rounded-3xl bg-slate-900/60 p-6 shadow-card backdrop-blur-xl transition hover:bg-slate-900/80"
                   >
-                    <div className="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-2xl border border-blue-400/25 bg-blue-500/15 text-blue-300 transition group-hover:bg-blue-600 group-hover:text-white">
+                    <div className="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-blue-500/15 text-blue-300 transition group-hover:bg-blue-600 group-hover:text-white">
                       <Icon className="h-5 w-5" />
                     </div>
                     <h3 className="font-display text-base font-bold text-white">{ind.title}</h3>
@@ -1071,7 +1071,7 @@ export default function CatalogApp({ initialData, dataSource }: CatalogAppProps)
             </div>
 
             {/* Why Choose Mark Device */}
-            <div className="mt-16 rounded-3xl border border-white/15 bg-slate-900/55 p-8 text-white shadow-2xl backdrop-blur-2xl sm:p-10">
+            <div className="mt-16 rounded-3xl bg-slate-900/65 p-8 text-white shadow-2xl backdrop-blur-2xl sm:p-10">
               <div className="mb-8 max-w-2xl">
                 <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-blue-400">
                   <span className="h-0.5 w-4 rounded bg-blue-400" /> Why Choose Mark Device
@@ -1106,7 +1106,7 @@ export default function CatalogApp({ initialData, dataSource }: CatalogAppProps)
                 ].map((item) => {
                   const Icon = item.icon;
                   return (
-                    <div key={item.title} className="rounded-2xl border border-white/10 bg-slate-950/45 p-5">
+                    <div key={item.title} className="rounded-2xl bg-slate-950/50 p-5">
                       <Icon className="mb-3 h-5 w-5 text-blue-400" />
                       <h4 className="font-display text-sm font-bold text-white">{item.title}</h4>
                       <p className="mt-1.5 text-xs leading-relaxed text-slate-300">{item.desc}</p>
@@ -1129,7 +1129,7 @@ export default function CatalogApp({ initialData, dataSource }: CatalogAppProps)
                     ["04", "Sealing Mechanism", "Rotary, box-motion, or vacuum sealing for airtight, leak-proof packs."],
                     ["05", "Drive & Electrical", "Energy-efficient servo drives on 220V 1Ph or 380V 3Ph supplies."]
                   ].map(([num, title, desc]) => (
-                    <div key={num} className="rounded-2xl border border-white/10 bg-white/[0.04] p-4">
+                    <div key={num} className="rounded-2xl bg-white/[0.04] p-4">
                       <span className="font-mono text-xs font-bold text-blue-400">{num}</span>
                       <h5 className="mt-1 text-sm font-bold text-white">{title}</h5>
                       <p className="mt-1 text-[11px] leading-relaxed text-slate-300">{desc}</p>
@@ -1156,8 +1156,8 @@ export default function CatalogApp({ initialData, dataSource }: CatalogAppProps)
               </p>
 
               <div className="mt-7 space-y-3.5">
-                <div className="rounded-3xl border border-white/10 bg-slate-900/50 p-5 backdrop-blur-xl">
-                  <span className="mb-2 inline-block rounded-full border border-blue-400/25 bg-blue-500/15 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-blue-200">
+                <div className="rounded-3xl bg-slate-900/60 p-5 shadow-card backdrop-blur-xl">
+                  <span className="mb-2 inline-block font-mono text-[11px] font-bold uppercase tracking-wider text-blue-300">
                     Head Office (HO)
                   </span>
                   <h4 className="font-display text-base font-bold text-white">Mark Device — Kannur</h4>
@@ -1171,8 +1171,8 @@ export default function CatalogApp({ initialData, dataSource }: CatalogAppProps)
                     <a href="mailto:markknr@gmail.com" className="hover:text-white">markknr@gmail.com</a>
                   </div>
                 </div>
-                <div className="rounded-3xl border border-white/10 bg-slate-900/50 p-5 backdrop-blur-xl">
-                  <span className="mb-2 inline-block rounded-full border border-blue-400/25 bg-blue-500/15 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-blue-200">
+                <div className="rounded-3xl bg-slate-900/60 p-5 shadow-card backdrop-blur-xl">
+                  <span className="mb-2 inline-block font-mono text-[11px] font-bold uppercase tracking-wider text-blue-300">
                     Branch Office (Br.)
                   </span>
                   <h4 className="font-display text-base font-bold text-white">Mark Device — Mangalore</h4>

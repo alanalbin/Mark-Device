@@ -10,7 +10,7 @@ const config: Config = {
           orange: "#2563eb",
           "orange-hover": "#3b82f6",
           "orange-soft": "rgba(59, 130, 246, 0.14)",
-          "orange-border": "rgba(96, 165, 250, 0.35)",
+          "orange-border": "rgba(96, 165, 250, 0.25)",
           gold: "#60a5fa",
           blue: "#3b82f6",
           "blue-deep": "#1d4ed8",
@@ -22,13 +22,13 @@ const config: Config = {
         }
       },
       fontFamily: {
-        display: ["var(--font-plus-jakarta)", "Inter", "sans-serif"],
-        sans: ["var(--font-inter)", "system-ui", "sans-serif"],
+        display: ["var(--font-space-grotesk)", "DM Sans", "sans-serif"],
+        sans: ["var(--font-dm-sans)", "system-ui", "sans-serif"],
         mono: ["var(--font-jetbrains)", "ui-monospace", "monospace"]
       },
       boxShadow: {
-        card: "0 8px 32px rgba(2, 6, 23, 0.4)",
-        "card-hover": "0 24px 60px rgba(2, 6, 23, 0.65), 0 0 0 1px rgba(148, 163, 184, 0.22)"
+        card: "0 12px 36px rgba(2, 6, 23, 0.36)",
+        "card-hover": "0 28px 64px rgba(2, 6, 23, 0.58)"
       }
     }
   },

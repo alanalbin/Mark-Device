@@ -96,7 +96,7 @@ export default function LatestSpotlight({
         });
       }}
       onPointerLeave={() => setPointer({ x: 0, y: 0, px: 50, py: 45 })}
-      className="relative z-10 overflow-hidden border-b border-white/10 bg-transparent text-white"
+      className="relative z-10 overflow-hidden bg-transparent text-white"
     >
       {/* Subtle atmospheric cursor glow letting the live WebGL fluid smoke shine straight through */}
       <div
@@ -121,16 +121,16 @@ export default function LatestSpotlight({
             opacity: Math.max(0.28, 1 - scrollP * 1.1)
           }}
         >
-          <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-slate-900/45 px-4 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-slate-200 backdrop-blur-xl sm:text-[11px]">
-            <span className="h-1.5 w-1.5 rounded-full bg-blue-400 shadow-[0_0_10px_#60a5fa]" />
-            Mark Device · Automated Packaging · Since 2010
+          <span className="eyebrow-slide inline-flex items-center gap-2 font-mono text-[10px] font-medium uppercase tracking-[0.2em] text-blue-300 sm:text-[11px]">
+            <span className="h-[1px] w-6 bg-blue-400" />
+            Flagship Showfloor · Interactive 3D
           </span>
-          <h2 className="mt-4 font-display text-[clamp(28px,7vw,70px)] font-extrabold uppercase leading-[0.98] tracking-[0.03em] sm:mt-5 sm:leading-[0.95] sm:tracking-[0.05em]">
-            <span className="bg-gradient-to-b from-white via-slate-100 to-slate-400 bg-clip-text text-transparent sm:drop-shadow-[0_10px_30px_rgba(2,6,23,0.45)]">
+          <h2 className="headline-reveal mt-3 font-display text-[clamp(30px,7vw,70px)] font-bold uppercase leading-[0.98] tracking-[-0.02em] sm:mt-4 sm:leading-[0.95]">
+            <span className="headline-shimmer">
               Precision in Motion
             </span>
           </h2>
-          <p className="mx-auto mt-3 max-w-xl text-xs leading-relaxed text-slate-300 sm:mt-4 sm:text-base">
+          <p className="headline-reveal-d1 mx-auto mt-3 max-w-xl text-xs leading-relaxed text-slate-300 sm:mt-4 sm:text-base">
             {totalMachines} industrial machine series · {totalVariants} model variants across coding,
             packaging, robotics &amp; conveying.
           </p>
@@ -138,17 +138,17 @@ export default function LatestSpotlight({
 
         {/* Center 3D Orbital Showfloor Stage */}
         <div className="relative my-5 grid items-center gap-4 sm:my-8 sm:gap-6 lg:grid-cols-[200px_1fr_200px]">
-          {/* Left Edge Telemetry */}
+          {/* Left Edge Telemetry (borderless tonal blocks) */}
           <div className="hidden space-y-5 text-left lg:block">
-            <div className="rounded-2xl border border-white/10 bg-slate-900/40 p-4 backdrop-blur-xl">
+            <div className="rounded-2xl bg-slate-900/50 p-4 backdrop-blur-xl">
               <div className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.2em] text-blue-300">
                 <Gauge className="h-3.5 w-3.5" /> Output
               </div>
-              <div className="mt-1 font-display text-lg font-extrabold text-white">
+              <div className="mt-1 font-display text-lg font-bold text-white">
                 {active.speedLabel}
               </div>
             </div>
-            <div className="rounded-2xl border border-white/10 bg-slate-900/35 p-4 backdrop-blur-xl">
+            <div className="rounded-2xl bg-slate-900/40 p-4 backdrop-blur-xl">
               <div className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.2em] text-slate-400">
                 <Layers className="h-3.5 w-3.5" /> Model
               </div>
@@ -172,11 +172,11 @@ export default function LatestSpotlight({
               className="pointer-events-none absolute -bottom-1 h-16 w-[66%] rounded-full bg-blue-500/20 blur-2xl"
             />
 
-            {/* Floating Smoked-Glass Outer Shell + Crisp Studio Inner Plate */}
+            {/* Floating Smoked-Glass Outer Shell + Crisp Studio Inner Plate (no glowing rings) */}
             <button
               type="button"
               onClick={() => onInspect(active)}
-              className="group relative z-10 w-full cursor-pointer overflow-hidden rounded-[28px] border border-white/15 bg-slate-900/50 p-3 text-left shadow-[0_36px_90px_rgba(2,6,23,0.65)] backdrop-blur-2xl sm:p-4"
+              className="group relative z-10 w-full cursor-pointer overflow-hidden rounded-[28px] bg-slate-900/55 p-3 text-left shadow-[0_36px_90px_rgba(2,6,23,0.65)] backdrop-blur-2xl sm:p-4"
               style={{
                 transform: `perspective(1500px) translate3d(0, ${stageY.toFixed(1)}px, 28px) rotateX(${stageRotateX.toFixed(2)}deg) rotateY(${stageRotateY.toFixed(2)}deg) scale(${stageScale.toFixed(3)})`,
                 transformStyle: "preserve-3d",
@@ -184,7 +184,7 @@ export default function LatestSpotlight({
               }}
             >
               <div className="mb-2.5 flex items-center justify-between gap-2 px-2 pt-1">
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-blue-400/30 bg-blue-500/15 px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-blue-200">
+                <span className="inline-flex items-center gap-1.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-blue-200">
                   <span className="h-1.5 w-1.5 rounded-full bg-blue-400" />
                   {active.id === machine.id ? "Latest Release" : "Featured Flagship"} · {active.model}
                 </span>
@@ -193,7 +193,7 @@ export default function LatestSpotlight({
                 </span>
               </div>
 
-              <div className="overflow-hidden rounded-[20px] bg-[#f8fafc] p-4 ring-1 ring-white/25 sm:p-6">
+              <div className="overflow-hidden rounded-[20px] bg-[#f8fafc] p-4 sm:p-6">
                 <img
                   key={active.id}
                   src={resolveImageUrl(active.image)}
@@ -204,7 +204,7 @@ export default function LatestSpotlight({
             </button>
 
             {/* Compact Mobile Telemetry Strip (shown on phones/tablets) */}
-            <div className="relative z-10 mt-4 grid w-full grid-cols-3 gap-2 rounded-2xl border border-white/15 bg-slate-900/55 p-3 text-center backdrop-blur-xl lg:hidden">
+            <div className="relative z-10 mt-4 grid w-full grid-cols-3 gap-2 rounded-2xl bg-slate-900/75 p-3 text-center lg:hidden">
               <div className="min-w-0">
                 <span className="block font-mono text-[9px] uppercase tracking-wider text-blue-300">Output</span>
                 <strong className="mt-0.5 block truncate font-mono text-[11px] font-bold text-white">
@@ -226,17 +226,17 @@ export default function LatestSpotlight({
             </div>
           </div>
 
-          {/* Right Edge Telemetry */}
+          {/* Right Edge Telemetry (borderless tonal blocks) */}
           <div className="hidden space-y-5 text-right lg:block">
-            <div className="rounded-2xl border border-white/10 bg-slate-900/40 p-4 backdrop-blur-xl">
+            <div className="rounded-2xl bg-slate-900/50 p-4 backdrop-blur-xl">
               <div className="flex items-center justify-end gap-1.5 font-mono text-[10px] uppercase tracking-[0.2em] text-blue-300">
                 Power <Zap className="h-3.5 w-3.5" />
               </div>
-              <div className="mt-1 font-display text-lg font-extrabold text-white">
+              <div className="mt-1 font-display text-lg font-bold text-white">
                 {active.powerLabel}
               </div>
             </div>
-            <div className="rounded-2xl border border-white/10 bg-slate-900/35 p-4 backdrop-blur-xl">
+            <div className="rounded-2xl bg-slate-900/40 p-4 backdrop-blur-xl">
               <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-slate-400">
                 Supply
               </div>
@@ -247,8 +247,8 @@ export default function LatestSpotlight({
           </div>
         </div>
 
-        {/* Bottom Docked Liquid-Glass Control Bar (Switch Machines Live on 3D Stage!) */}
-        <div className="relative z-20 mx-auto flex w-full max-w-4xl flex-col gap-2.5 rounded-3xl border border-white/15 bg-slate-900/55 p-2.5 shadow-[0_18px_48px_rgba(2,6,23,0.5)] backdrop-blur-2xl sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-3">
+        {/* Bottom Docked Liquid-Glass Control Bar (clean borderless dock) */}
+        <div className="relative z-20 mx-auto flex w-full max-w-4xl flex-col gap-2.5 rounded-3xl bg-slate-900/70 p-2.5 shadow-[0_18px_48px_rgba(2,6,23,0.48)] backdrop-blur-2xl sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-3">
           <div className="no-scrollbar flex flex-nowrap items-center gap-1.5 overflow-x-auto sm:flex-wrap">
             {dockMachines.map((m) => {
               const isAct = m.id === active.id;
