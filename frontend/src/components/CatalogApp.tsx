@@ -1082,8 +1082,14 @@ export default function CatalogApp({ initialData, dataSource }: CatalogAppProps)
                   </span>
                   <h4 className="font-display text-base font-bold text-slate-900">Mark Device — Kannur</h4>
                   <p className="text-sm text-slate-500">
-                    Al-Noor Plaza, Bellard Road, Kannur - 670 001, Kerala, India
+                    CW 35-3960, Al-Noor Plaza, Bellard Road, Kannur, Kerala, India, Pin - 670 001
                   </p>
+                  <div className="mt-2.5 flex flex-wrap gap-x-4 gap-y-1 font-mono text-xs font-semibold text-md-blue">
+                    <a href="tel:+919447690983" className="hover:text-md-orange">+91 94476 90983</a>
+                    <a href="tel:+917907527226" className="hover:text-md-orange">+91 79075 27226</a>
+                    <a href="tel:+914972704245" className="hover:text-md-orange">+91 49727 04245</a>
+                    <a href="mailto:markknr@gmail.com" className="hover:text-md-orange">markknr@gmail.com</a>
+                  </div>
                 </div>
                 <div className="rounded-xl border border-slate-200 bg-white p-5">
                   <span className="mb-2 inline-block rounded bg-md-blue-soft px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider text-md-blue">
@@ -1091,8 +1097,12 @@ export default function CatalogApp({ initialData, dataSource }: CatalogAppProps)
                   </span>
                   <h4 className="font-display text-base font-bold text-slate-900">Mark Device — Mangalore</h4>
                   <p className="text-sm text-slate-500">
-                    Arfa Mirage Towers, Room No. 202, Morgans Gate, Juppu, Mangalore - 575 002, India
+                    Room No. 202, Arfa Mirage Towers, Morgans Gate, Jeepu, Mangalore, Pin - 575 002
                   </p>
+                  <div className="mt-2.5 flex flex-wrap gap-x-4 gap-y-1 font-mono text-xs font-semibold text-md-blue">
+                    <a href="tel:+918606409992" className="hover:text-md-orange">+91 86064 09992</a>
+                    <a href="mailto:markmnglr@gmail.com" className="hover:text-md-orange">markmnglr@gmail.com</a>
+                  </div>
                 </div>
               </div>
             </div>
@@ -1152,12 +1162,13 @@ export default function CatalogApp({ initialData, dataSource }: CatalogAppProps)
           <div className="text-xs leading-relaxed">
             <h4 className="mb-3 text-xs font-bold uppercase tracking-widest text-white">Offices</h4>
             <p>
-              <strong className="text-white">HO:</strong> Al-Noor Plaza, Bellard Road, Kannur - 670 001, Kerala
+              <strong className="text-white">HO:</strong> CW 35-3960, Al-Noor Plaza, Bellard Road, Kannur - 670 001, Kerala
             </p>
-            <p className="mt-2">
-              <strong className="text-white">Br:</strong> Arfa Mirage Towers, Room 202, Morgans Gate, Juppu,
-              Mangalore - 575 002
+            <p className="mt-1 font-mono text-[11px] text-slate-400">+91 94476 90983 · markknr@gmail.com</p>
+            <p className="mt-2.5">
+              <strong className="text-white">Br:</strong> Room No. 202, Arfa Mirage Towers, Morgans Gate, Jeepu, Mangalore - 575 002
             </p>
+            <p className="mt-1 font-mono text-[11px] text-slate-400">+91 86064 09992 · markmnglr@gmail.com</p>
             <p className="mt-3 font-mono text-orange-400">www.markdevice.com</p>
           </div>
         </div>

@@ -45,6 +45,76 @@ def _ensure_machine_columns():
             conn.execute(text("UPDATE machines SET is_latest = TRUE WHERE id = 'SZ-580'"))
 
 
+def _sync_2026_catalog_once():
+    """Insert-only one-time migration adding all 28 new machines & 2 solutions from Mark Device 2026.pdf.
+    Never modifies or deletes any existing machines, admin edits, is_hidden, or is_latest flags."""
+    import json
+    from pathlib import Path
+
+    migration_key = "mark-device-2026-pdf-import"
+    with engine.begin() as conn:
+        conn.execute(text("CREATE TABLE IF NOT EXISTS catalog_migrations (id VARCHAR(120) PRIMARY KEY)"))
+        already = conn.execute(
+            text("SELECT 1 FROM catalog_migrations WHERE id = :id"),
+            {"id": migration_key},
+        ).first()
+        if already:
+            return
+
+    seed_path = Path(__file__).parent / "catalog_seed.json"
+    payload = json.loads(seed_path.read_text(encoding="utf-8-sig"))
+
+    with SessionLocal() as db:
+        base_order = db.query(Machine).count()
+        for idx, m in enumerate(payload.get("machines", [])):
+            if db.get(Machine, m["id"]) is None:
+                db.add(
+                    Machine(
+                        id=m["id"],
+                        model=m["model"],
+                        name=m["name"],
+                        category_id=m["category"],
+                        image_url=m["image"],
+                        featured=bool(m.get("featured", False)),
+                        is_hidden=False,
+                        is_latest=False,
+                        variants=m.get("variants"),
+                        speed_num=m.get("speedNum"),
+                        speed_label=m.get("speedLabel", ""),
+                        power_num=m.get("powerNum"),
+                        power_label=m.get("powerLabel", ""),
+                        weight_label=m.get("weightLabel", ""),
+                        power_supply=m.get("powerSupply", ""),
+                        pouch_type=m.get("pouchType", ""),
+                        summary=m.get("summary", ""),
+                        features=m.get("features", []),
+                        tags=m.get("tags", []),
+                        spec_headers=m.get("specHeaders", []),
+                        specs=m.get("specs", []),
+                        sort_order=base_order + idx,
+                    )
+                )
+        sol_order = db.query(Solution).count()
+        for idx, s in enumerate(payload.get("solutions", [])):
+            if db.query(Solution).filter(Solution.title == s["title"]).first() is None:
+                db.add(
+                    Solution(
+                        title=s["title"],
+                        tag=s["tag"],
+                        image_url=s["image"],
+                        description=s["desc"],
+                        sort_order=sol_order + idx,
+                    )
+                )
+        db.commit()
+
+    with engine.begin() as conn:
+        conn.execute(
+            text("INSERT INTO catalog_migrations (id) VALUES (:id)"),
+            {"id": migration_key},
+        )
+
+
 @asynccontextmanager
 async def lifespan(_: FastAPI):
     Base.metadata.create_all(bind=engine)
@@ -53,6 +123,10 @@ async def lifespan(_: FastAPI):
             seed_database(db, force=False)
     try:
         _ensure_machine_columns()
+    except Exception:
+        pass
+    try:
+        _sync_2026_catalog_once()
     except Exception:
         pass
     yield

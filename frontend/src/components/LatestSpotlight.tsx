@@ -169,7 +169,7 @@ export default function LatestSpotlight({
           {[
             [String(totalVariants), "Model Variants"],
             ["8", "Machine Families"],
-            ["500/min", "Peak Wrap Speed"],
+            ["600/min", "Peak Wrap Speed"],
             ["2 Offices", "Kannur · Mangalore"]
           ].map(([num, label]) => (
             <div key={label}>

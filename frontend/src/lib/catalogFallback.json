@@ -4210,6 +4210,2144 @@
                                            "1186 Ã— 832 Ã— 1274 mm"
                                        ]
                                    ]
+                     },
+                     {
+                         "pouchType":  "Pillow pouches (Single / Double / Triple jaws)",
+                         "id":  "SZ-100",
+                         "speedLabel":  "30 - 450 bags/min",
+                         "specHeaders":  [
+                                             "SZ-100 (Single jaw)",
+                                             "SZ-100 (Double jaws)",
+                                             "SZ-100 (Triple jaws)"
+                                         ],
+                         "powerSupply":  "220V / 1Ph / 50Hz",
+                         "powerNum":  3.1,
+                         "features":  [
+                                          "Servo control",
+                                          "Single / Double / Triple jaws",
+                                          "Compact 360 kg frame"
+                                      ],
+                         "featured":  false,
+                         "model":  "SZ-100",
+                         "tags":  [
+                                      "3 variants",
+                                      "Up to 450/min",
+                                      "Pillow pouch"
+                                  ],
+                         "variants":  3,
+                         "specs":  [
+                                       [
+                                           "Bagging length (L)",
+                                           "120 - 300 mm",
+                                           "60 - 200 mm",
+                                           "45 - 100 mm"
+                                       ],
+                                       [
+                                           "Bagging width (W)",
+                                           "35 - 80 mm",
+                                           "35 - 80 mm",
+                                           "35 - 70 mm"
+                                       ],
+                                       [
+                                           "Product height (H)",
+                                           "5 - 35 mm",
+                                           "5 - 35 mm",
+                                           "5 - 30 mm"
+                                       ],
+                                       [
+                                           "Packing speed",
+                                           "30 - 150 bags/min",
+                                           "30 - 250 bags/min",
+                                           "30 - 450 bags/min"
+                                       ],
+                                       [
+                                           "Packing film width",
+                                           "90 - 220 mm",
+                                           "90 - 220 mm",
+                                           "90 - 220 mm"
+                                       ],
+                                       [
+                                           "General power",
+                                           "3.1 kW",
+                                           "3.8 kW",
+                                           "4.5 kW"
+                                       ],
+                                       [
+                                           "Power supply",
+                                           "220V / 1Ph / 50Hz",
+                                           "220V / 1Ph / 50Hz",
+                                           "220V / 1Ph / 50Hz"
+                                       ],
+                                       [
+                                           "Machine weight",
+                                           "360 kg",
+                                           "360 kg",
+                                           "360 kg"
+                                       ],
+                                       [
+                                           "Machine dimensions",
+                                           "4000 x 930 x 1370 mm",
+                                           "4000 x 930 x 1370 mm",
+                                           "4000 x 930 x 1370 mm"
+                                       ],
+                                       [
+                                           "Packing material",
+                                           "OPP/CPP, PT/PE, KOP/CPP, VMBOPP, VMCPP, VMPET, etc.",
+                                           "OPP/CPP, PT/PE, KOP/CPP, VMBOPP, VMCPP, VMPET, etc.",
+                                           "OPP/CPP, PT/PE, KOP/CPP, VMBOPP, VMCPP, VMPET, etc."
+                                       ]
+                                   ],
+                         "weightLabel":  "360 kg",
+                         "speedNum":  450,
+                         "summary":  "Compact high-speed horizontal flow wrapper available in single, double, and triple jaw configurations up to 450 bags/min.",
+                         "name":  "Horizontal Packaging Machine",
+                         "category":  "horizontal",
+                         "image":  "/images/pdf/SZ-100.jpg",
+                         "powerLabel":  "3.1 - 4.5 kW"
+                     },
+                     {
+                         "pouchType":  "Pillow pouches for bakery \u0026 food (width up to 200 mm)",
+                         "id":  "SZ-180L",
+                         "speedLabel":  "30 - 150 bags/min",
+                         "specHeaders":  [
+                                             "SZ-180L"
+                                         ],
+                         "powerSupply":  "220V / 1Ph / 50Hz",
+                         "powerNum":  4.5,
+                         "features":  [
+                                          "Servo control",
+                                          "Wide 200 mm product support",
+                                          "Rotary motion end sealing"
+                                      ],
+                         "featured":  false,
+                         "model":  "SZ-180L",
+                         "tags":  [
+                                      "Bakery",
+                                      "400mm film",
+                                      "220V 1Ph"
+                                  ],
+                         "variants":  null,
+                         "specs":  [
+                                       [
+                                           "Bagging size range",
+                                           "L 120 - 500 mm · W 35 - 200 mm"
+                                       ],
+                                       [
+                                           "Product size range",
+                                           "H 5 - 65 mm"
+                                       ],
+                                       [
+                                           "Packing speed",
+                                           "30 - 150 bags/min"
+                                       ],
+                                       [
+                                           "General power",
+                                           "4.5 kW"
+                                       ],
+                                       [
+                                           "Packing film width",
+                                           "90 - 400 mm"
+                                       ],
+                                       [
+                                           "Power supply",
+                                           "220V / 1Ph / 50Hz"
+                                       ],
+                                       [
+                                           "Machine weight",
+                                           "450 kg"
+                                       ],
+                                       [
+                                           "Machine dimensions",
+                                           "4200 x 930 x 1370 mm"
+                                       ],
+                                       [
+                                           "Packing material",
+                                           "OPP/CPP, PT/PE, KOP/CPP, VMBOPP, VMCPP, VMPET, etc."
+                                       ]
+                                   ],
+                         "weightLabel":  "450 kg",
+                         "speedNum":  150,
+                         "summary":  "Versatile wide-product horizontal flow wrapper accommodating product widths up to 200 mm and heights to 65 mm.",
+                         "name":  "Horizontal Packaging Machine",
+                         "category":  "horizontal",
+                         "image":  "/images/pdf/SZ-180L.jpg",
+                         "powerLabel":  "4.5 kW"
+                     },
+                     {
+                         "pouchType":  "Pillow pouches (132 Single / 132 Double / 90 Triple jaws)",
+                         "id":  "SZ-180",
+                         "speedLabel":  "30 - 450 bags/min",
+                         "specHeaders":  [
+                                             "SZ-180 (132 Single jaw)",
+                                             "SZ-180 (132 Double jaws)",
+                                             "SZ-180 (90 Triple jaws)"
+                                         ],
+                         "powerSupply":  "220V / 1Ph / 50Hz",
+                         "powerNum":  3.8,
+                         "features":  [
+                                          "Servo control",
+                                          "132 Single / 132 Double / 90 Triple jaws",
+                                          "400 mm film width"
+                                      ],
+                         "featured":  false,
+                         "model":  "SZ-180",
+                         "tags":  [
+                                      "3 variants",
+                                      "Up to 450/min",
+                                      "220V 1Ph"
+                                  ],
+                         "variants":  3,
+                         "specs":  [
+                                       [
+                                           "Bagging length (L)",
+                                           "120 - 500 mm",
+                                           "60 - 300 mm",
+                                           "45 - 100 mm"
+                                       ],
+                                       [
+                                           "Bagging width (W)",
+                                           "35 - 160 mm",
+                                           "35 - 160 mm",
+                                           "35 - 60 mm"
+                                       ],
+                                       [
+                                           "Product height (H)",
+                                           "5 - 60 mm",
+                                           "5 - 60 mm",
+                                           "5 - 30 mm"
+                                       ],
+                                       [
+                                           "Packing speed",
+                                           "30 - 120 bags/min",
+                                           "30 - 300 bags/min",
+                                           "30 - 450 bags/min"
+                                       ],
+                                       [
+                                           "Packing film width",
+                                           "90 - 400 mm",
+                                           "90 - 400 mm",
+                                           "90 - 400 mm"
+                                       ],
+                                       [
+                                           "General power",
+                                           "3.8 kW",
+                                           "5.3 kW",
+                                           "4.6 kW"
+                                       ],
+                                       [
+                                           "Power supply",
+                                           "220V / 1Ph / 50Hz",
+                                           "220V / 1Ph / 50Hz",
+                                           "220V / 1Ph / 50Hz"
+                                       ],
+                                       [
+                                           "Machine weight",
+                                           "400 kg",
+                                           "400 kg",
+                                           "400 kg"
+                                       ],
+                                       [
+                                           "Machine dimensions",
+                                           "4000 x 930 x 1370 mm",
+                                           "4000 x 930 x 1370 mm",
+                                           "4000 x 930 x 1370 mm"
+                                       ],
+                                       [
+                                           "Packing material",
+                                           "OPP/CPP, PT/PE, KOP/CPP, VMBOPP, VMCPP, VMPET, etc.",
+                                           "OPP/CPP, PT/PE, KOP/CPP, VMBOPP, VMCPP, VMPET, etc.",
+                                           "OPP/CPP, PT/PE, KOP/CPP, VMBOPP, VMCPP, VMPET, etc."
+                                       ]
+                                   ],
+                         "weightLabel":  "400 kg",
+                         "speedNum":  450,
+                         "summary":  "Flexible mid-width servo flow wrapper spanning 120 to 450 bags/min across single, double, and triple jaw builds.",
+                         "name":  "Horizontal Packaging Machine",
+                         "category":  "horizontal",
+                         "image":  "/images/pdf/SZ-180.jpg",
+                         "powerLabel":  "3.8 - 5.3 kW"
+                     },
+                     {
+                         "pouchType":  "High-speed pillow pouches (60 - 350 mm length)",
+                         "id":  "SZ-590",
+                         "speedLabel":  "30 - 350 bags/min",
+                         "specHeaders":  [
+                                             "SZ-590"
+                                         ],
+                         "powerSupply":  "220V / 50Hz",
+                         "powerNum":  8.5,
+                         "features":  [
+                                          "Servo control",
+                                          "Heavy-duty 940 kg frame",
+                                          "High-speed 350 bags/min"
+                                      ],
+                         "featured":  true,
+                         "model":  "SZ-590",
+                         "tags":  [
+                                      "High speed",
+                                      "Heavy-duty",
+                                      "8.5 kW"
+                                  ],
+                         "variants":  null,
+                         "specs":  [
+                                       [
+                                           "Bagging size range",
+                                           "L 60 - 350 mm · W 35 - 160 mm · H 5 - 60 mm"
+                                       ],
+                                       [
+                                           "Packing speed",
+                                           "30 - 350 bags/min"
+                                       ],
+                                       [
+                                           "Packing film width",
+                                           "90 - 400 mm"
+                                       ],
+                                       [
+                                           "Power supply",
+                                           "220V / 50Hz"
+                                       ],
+                                       [
+                                           "General power",
+                                           "8.5 kW"
+                                       ],
+                                       [
+                                           "Machine weight",
+                                           "940 kg"
+                                       ],
+                                       [
+                                           "Machine dimensions",
+                                           "4420 x 1010 x 1940 mm"
+                                       ],
+                                       [
+                                           "Packing material",
+                                           "OPP/CPP, PT/PE, KOP/CPP, VMBOPP, VMCPP, VMPET, etc."
+                                       ]
+                                   ],
+                         "weightLabel":  "940 kg",
+                         "speedNum":  350,
+                         "summary":  "Heavy-duty 940 kg high-speed horizontal flow wrapper designed for continuous high-output industrial production.",
+                         "name":  "High Speed Horizontal Packaging Machine",
+                         "category":  "horizontal",
+                         "image":  "/images/pdf/SZ-590.jpg",
+                         "powerLabel":  "8.5 kW"
+                     },
+                     {
+                         "pouchType":  "Box-motion pillow pouches (film 90 - 400 mm)",
+                         "id":  "SZ-400W",
+                         "speedLabel":  "30 - 120 bags/min",
+                         "specHeaders":  [
+                                             "SZ-400W"
+                                         ],
+                         "powerSupply":  "220V / 1Ph / 50Hz",
+                         "powerNum":  5.2,
+                         "features":  [
+                                          "Servo control",
+                                          "Box motion sealing",
+                                          "Stainless steel machine body"
+                                      ],
+                         "featured":  false,
+                         "model":  "SZ-400W",
+                         "tags":  [
+                                      "Box motion",
+                                      "Stainless steel",
+                                      "5.2 kW"
+                                  ],
+                         "variants":  null,
+                         "specs":  [
+                                       [
+                                           "Bagging size range",
+                                           "L 80 - 350 mm · W 35 - 180 mm"
+                                       ],
+                                       [
+                                           "Product size range",
+                                           "H 5 - 70 mm"
+                                       ],
+                                       [
+                                           "Packing speed",
+                                           "30 - 120 bags/min"
+                                       ],
+                                       [
+                                           "Packing film width",
+                                           "90 - 400 mm"
+                                       ],
+                                       [
+                                           "Power supply",
+                                           "220V / 1Ph / 50Hz"
+                                       ],
+                                       [
+                                           "General power",
+                                           "5.2 kW"
+                                       ],
+                                       [
+                                           "Machine weight",
+                                           "650 kg"
+                                       ],
+                                       [
+                                           "Machine dimensions",
+                                           "4200 x 880 x 1380 mm"
+                                       ],
+                                       [
+                                           "Packing material",
+                                           "OPP/CPP, PT/PE, KOP/CPP, VMBOPP, VMCPP, VMPET, etc."
+                                       ]
+                                   ],
+                         "weightLabel":  "650 kg",
+                         "speedNum":  120,
+                         "summary":  "Stainless-steel box-motion flow wrapper engineered for tight, leak-free sealing on laminated food films.",
+                         "name":  "Horizontal Packaging Machine",
+                         "category":  "horizontal",
+                         "image":  "/images/pdf/SZ-400W.jpg",
+                         "powerLabel":  "5.2 kW"
+                     },
+                     {
+                         "pouchType":  "Ultra-high-speed rotary \u0026 box-motion pillow pouches",
+                         "id":  "SZ5800",
+                         "speedLabel":  "30 - 600 bags/min",
+                         "specHeaders":  [
+                                             "SZ-5800 (90 Double)",
+                                             "SZ-5800 (132 Double)",
+                                             "SZ-5800W (120-80)",
+                                             "SZ-5800W (120-120)"
+                                         ],
+                         "powerSupply":  "220V / 50Hz",
+                         "powerNum":  5.3,
+                         "features":  [
+                                          "Up to 600 bags/min peak output",
+                                          "Rotary \u0026 box-motion variants",
+                                          "Heavy-duty 800-850 kg build"
+                                      ],
+                         "featured":  true,
+                         "model":  "SZ5800 / SZ5800W",
+                         "tags":  [
+                                      "4 models",
+                                      "Up to 600/min",
+                                      "Flagship"
+                                  ],
+                         "variants":  4,
+                         "specs":  [
+                                       [
+                                           "Bagging length (L)",
+                                           "60 - 350 mm",
+                                           "60 - 350 mm",
+                                           "80 - 350 mm",
+                                           "80 - 350 mm"
+                                       ],
+                                       [
+                                           "Bagging width (W)",
+                                           "35 - 160 mm",
+                                           "35 - 90 mm",
+                                           "35 - 160 mm",
+                                           "35 - 160 mm"
+                                       ],
+                                       [
+                                           "Product height (H)",
+                                           "5 - 60 mm",
+                                           "5 - 40 mm",
+                                           "5 - 40 mm",
+                                           "5 - 70 mm"
+                                       ],
+                                       [
+                                           "Packing speed",
+                                           "30 - 350 bags/min",
+                                           "30 - 600 bags/min",
+                                           "30 - 200 bags/min",
+                                           "30 - 150 bags/min"
+                                       ],
+                                       [
+                                           "Packing film width",
+                                           "90 - 400 mm",
+                                           "90 - 400 mm",
+                                           "90 - 400 mm",
+                                           "90 - 400 mm"
+                                       ],
+                                       [
+                                           "Power supply",
+                                           "220V / 50Hz",
+                                           "220V / 50Hz",
+                                           "220V / 50Hz",
+                                           "220V / 50Hz"
+                                       ],
+                                       [
+                                           "General power",
+                                           "6.7 kW",
+                                           "5.3 kW",
+                                           "7.8 kW",
+                                           "7.8 kW"
+                                       ],
+                                       [
+                                           "Machine weight",
+                                           "800 kg",
+                                           "800 kg",
+                                           "850 kg",
+                                           "850 kg"
+                                       ],
+                                       [
+                                           "Machine dimensions",
+                                           "4000 x 1010 x 1370 mm",
+                                           "4000 x 1010 x 1370 mm",
+                                           "4230 x 1010 x 1395 mm",
+                                           "4230 x 1010 x 1395 mm"
+                                       ],
+                                       [
+                                           "Packing material",
+                                           "OPP/CPP, PT/PE, KOP/CPP, VMBOPP, VMCPP, VMPET, etc.",
+                                           "OPP/CPP, PT/PE, KOP/CPP, VMBOPP, VMCPP, VMPET, etc.",
+                                           "OPP/CPP, PT/PE, KOP/CPP, VMBOPP, VMCPP, VMPET, etc.",
+                                           "OPP/CPP, PT/PE, KOP/CPP, VMBOPP, VMCPP, VMPET, etc."
+                                       ]
+                                   ],
+                         "weightLabel":  "800 - 850 kg",
+                         "speedNum":  600,
+                         "summary":  "Flagship 2026 ultra-high-speed horizontal wrapper reaching up to 600 bags/min in 132 double-jaw configuration.",
+                         "name":  "High Speed Horizontal Packaging Machine",
+                         "category":  "horizontal",
+                         "image":  "/images/pdf/SZ5800.jpg",
+                         "powerLabel":  "5.3 - 7.8 kW"
+                     },
+                     {
+                         "pouchType":  "Pillow pouches (film 90 - 450 mm)",
+                         "id":  "SZ-350-450",
+                         "speedLabel":  "30 - 120 bags/min",
+                         "specHeaders":  [
+                                             "SZ-350 (Single jaw)",
+                                             "SZ-450 (Single jaw)"
+                                         ],
+                         "powerSupply":  "220V / 1Ph / 50Hz",
+                         "powerNum":  2.95,
+                         "features":  [
+                                          "Low 2.95 kW power draw",
+                                          "Compact 260 kg frame",
+                                          "Single jaw rotary sealing"
+                                      ],
+                         "featured":  false,
+                         "model":  "SZ-350 / SZ-450",
+                         "tags":  [
+                                      "2 models",
+                                      "Low power",
+                                      "260 kg"
+                                  ],
+                         "variants":  2,
+                         "specs":  [
+                                       [
+                                           "Bagging length (L)",
+                                           "100 - 500 mm",
+                                           "100 - 500 mm"
+                                       ],
+                                       [
+                                           "Bagging width (W)",
+                                           "35 - 140 mm",
+                                           "35 - 200 mm"
+                                       ],
+                                       [
+                                           "Product height (H)",
+                                           "5 - 60 mm",
+                                           "5 - 60 mm"
+                                       ],
+                                       [
+                                           "Packing speed",
+                                           "30 - 120 bags/min",
+                                           "30 - 100 bags/min"
+                                       ],
+                                       [
+                                           "Packing film width",
+                                           "90 - 350 mm",
+                                           "90 - 450 mm"
+                                       ],
+                                       [
+                                           "Power supply",
+                                           "220V / 1Ph / 50Hz",
+                                           "220V / 1Ph / 50Hz"
+                                       ],
+                                       [
+                                           "General power",
+                                           "2.95 kW",
+                                           "3.25 kW"
+                                       ],
+                                       [
+                                           "Machine weight",
+                                           "260 kg",
+                                           "260 kg"
+                                       ],
+                                       [
+                                           "Machine dimensions",
+                                           "3570 x 880 x 1100 mm",
+                                           "3690 x 960 x 1100 mm"
+                                       ],
+                                       [
+                                           "Packing material",
+                                           "PP, CPP, PVC, PS, EVA, PET, PVDC+PVC, OPP/CPP, etc.",
+                                           "PP, CPP, PVC, PS, EVA, PET, PVDC+PVC, OPP/CPP, etc."
+                                       ]
+                                   ],
+                         "weightLabel":  "260 kg",
+                         "speedNum":  120,
+                         "summary":  "Energy-efficient, lightweight single-jaw flow wrappers built for small-to-medium food and snack lines.",
+                         "name":  "Horizontal Packaging Machine",
+                         "category":  "horizontal",
+                         "image":  "/images/pdf/SZ-350-450.jpg",
+                         "powerLabel":  "2.95 - 3.25 kW"
+                     },
+                     {
+                         "pouchType":  "Box-motion pillow pouches (film 90 - 450 mm)",
+                         "id":  "SZ-3000W",
+                         "speedLabel":  "30 - 120 bags/min",
+                         "specHeaders":  [
+                                             "SZ-3000W"
+                                         ],
+                         "powerSupply":  "220V / 1Ph / 50Hz",
+                         "powerNum":  5.2,
+                         "features":  [
+                                          "Box motion end sealing",
+                                          "450 mm film capacity",
+                                          "Heavy-duty 650 kg chassis"
+                                      ],
+                         "featured":  false,
+                         "model":  "SZ-3000W",
+                         "tags":  [
+                                      "Box motion",
+                                      "450mm film",
+                                      "220V 1Ph"
+                                  ],
+                         "variants":  null,
+                         "specs":  [
+                                       [
+                                           "Bagging size range",
+                                           "L 80 - 350 mm · W 35 - 180 mm"
+                                       ],
+                                       [
+                                           "Product size range",
+                                           "H 5 - 70 mm"
+                                       ],
+                                       [
+                                           "Packing speed",
+                                           "30 - 120 bags/min"
+                                       ],
+                                       [
+                                           "Packing film width",
+                                           "90 - 450 mm"
+                                       ],
+                                       [
+                                           "Power supply",
+                                           "220V / 1Ph / 50Hz"
+                                       ],
+                                       [
+                                           "General power",
+                                           "5.2 kW"
+                                       ],
+                                       [
+                                           "Machine weight",
+                                           "650 kg"
+                                       ],
+                                       [
+                                           "Machine dimensions",
+                                           "4000 x 1000 x 1430 mm"
+                                       ],
+                                       [
+                                           "Packing material",
+                                           "OPP/CPP, PT/PE, KOP/CPP, VMBOPP, VMCPP, VMPET, etc."
+                                       ]
+                                   ],
+                         "weightLabel":  "650 kg",
+                         "speedNum":  120,
+                         "summary":  "Box-motion sealing evolution of the SZ-3000 series supporting wider 450 mm film and taller 70 mm products.",
+                         "name":  "Horizontal Packaging Machine",
+                         "category":  "horizontal",
+                         "image":  "/images/pdf/SZ-3000W.jpg",
+                         "powerLabel":  "5.2 kW"
+                     },
+                     {
+                         "pouchType":  "Pillow pouches (film 200 - 600 mm)",
+                         "id":  "SZ-280XE",
+                         "speedLabel":  "25 - 80 bags/min",
+                         "specHeaders":  [
+                                             "SZ-280XE (150mm)",
+                                             "SZ-280XE (192mm)"
+                                         ],
+                         "powerSupply":  "220V / 1Ph / 50Hz",
+                         "powerNum":  4,
+                         "features":  [
+                                          "Rotary motion sealing",
+                                          "600 mm film capacity",
+                                          "4 kW energy-efficient drive"
+                                      ],
+                         "featured":  false,
+                         "model":  "SZ-280XE",
+                         "tags":  [
+                                      "Rotary motion",
+                                      "600mm film",
+                                      "4 kW"
+                                  ],
+                         "variants":  2,
+                         "specs":  [
+                                       [
+                                           "Center distance",
+                                           "150 mm",
+                                           "192 mm"
+                                       ],
+                                       [
+                                           "Bagging size range",
+                                           "L 120 - 600 · W 70 - 200 mm",
+                                           "L 120 - 600 · W 70 - 200 mm"
+                                       ],
+                                       [
+                                           "Product height (H)",
+                                           "20 - 70 mm",
+                                           "70 - 110 mm"
+                                       ],
+                                       [
+                                           "Packing speed",
+                                           "25 - 80 bags/min",
+                                           "25 - 80 bags/min"
+                                       ],
+                                       [
+                                           "Packing film width",
+                                           "200 - 600 mm",
+                                           "200 - 600 mm"
+                                       ],
+                                       [
+                                           "Power supply",
+                                           "220V / 1Ph / 50Hz",
+                                           "220V / 1Ph / 50Hz"
+                                       ],
+                                       [
+                                           "General power",
+                                           "4 kW",
+                                           "4 kW"
+                                       ],
+                                       [
+                                           "Machine weight",
+                                           "560 kg",
+                                           "560 kg"
+                                       ],
+                                       [
+                                           "Machine dimensions",
+                                           "4180 x 1150 x 1200 mm",
+                                           "4180 x 1150 x 1200 mm"
+                                       ],
+                                       [
+                                           "Packing material",
+                                           "OPP/CPP, PT/PE, KOP/CPP, VMBOPP, VMCPP, VMPET, etc.",
+                                           "OPP/CPP, PT/PE, KOP/CPP, VMBOPP, VMCPP, VMPET, etc."
+                                       ]
+                                   ],
+                         "weightLabel":  "560 kg",
+                         "speedNum":  80,
+                         "summary":  "Economical rotary-motion wrapper handling wide 600 mm film with 150 mm or 192 mm sealing center distance.",
+                         "name":  "Horizontal Packaging Machine",
+                         "category":  "horizontal",
+                         "image":  "/images/pdf/SZ-280XE.jpg",
+                         "powerLabel":  "4 kW"
+                     },
+                     {
+                         "pouchType":  "Hermetic pillow pouches (box motion)",
+                         "id":  "SW-60H",
+                         "speedLabel":  "30 - 150 bags/min",
+                         "specHeaders":  [
+                                             "SW-60E",
+                                             "SW-60H"
+                                         ],
+                         "powerSupply":  "220V / 1Ph / 50Hz",
+                         "powerNum":  7.5,
+                         "features":  [
+                                          "Box motion end sealing",
+                                          "Up to 150 bags/min (SW-60H)",
+                                          "Stainless steel machine body"
+                                      ],
+                         "featured":  false,
+                         "model":  "SW-60E / SW-60H",
+                         "tags":  [
+                                      "2 models",
+                                      "Box motion",
+                                      "150/min"
+                                  ],
+                         "variants":  2,
+                         "specs":  [
+                                       [
+                                           "Bagging size range",
+                                           "L 90 - 450 mm",
+                                           "L 90 - 450 mm"
+                                       ],
+                                       [
+                                           "Product size range",
+                                           "W 10 - 180 · H 5 - 60 mm",
+                                           "W 10 - 180 · H 5 - 60 mm"
+                                       ],
+                                       [
+                                           "Packing speed",
+                                           "30 - 120 bags/min",
+                                           "30 - 150 bags/min"
+                                       ],
+                                       [
+                                           "Packing film width",
+                                           "90 - 420 mm",
+                                           "90 - 420 mm"
+                                       ],
+                                       [
+                                           "Power supply",
+                                           "220V / 1Ph / 50Hz",
+                                           "220V / 1Ph / 50Hz"
+                                       ],
+                                       [
+                                           "General power",
+                                           "7.5 kW",
+                                           "7.9 kW"
+                                       ],
+                                       [
+                                           "Machine weight",
+                                           "700 kg",
+                                           "740 kg"
+                                       ],
+                                       [
+                                           "Machine dimensions",
+                                           "4140 x 870 x 1630 mm",
+                                           "4361 x 972 x 1429 mm"
+                                       ],
+                                       [
+                                           "Packing material",
+                                           "PP, PE, PVC, PS, EVA, PET, PVDC+PVC, OPP+CPP, etc.",
+                                           "PP, PE, PVC, PS, EVA, PET, PVDC+PVC, OPP+CPP, etc."
+                                       ]
+                                   ],
+                         "weightLabel":  "700 - 740 kg",
+                         "speedNum":  150,
+                         "summary":  "Enhanced high-speed SW-60H box-motion variant paired with SW-60E delivering up to 150 airtight packs/min.",
+                         "name":  "High Speed Box Motion Wrapper",
+                         "category":  "horizontal",
+                         "image":  "/images/pdf/SW-60H.jpg",
+                         "powerLabel":  "7.5 - 7.9 kW"
+                     },
+                     {
+                         "pouchType":  "Pillow pouches (film 320 - 730 mm)",
+                         "id":  "ZL-270P-350P",
+                         "speedLabel":  "15 - 60 bags/min",
+                         "specHeaders":  [
+                                             "ZL-270P",
+                                             "ZL-350P"
+                                         ],
+                         "powerSupply":  "220V / 1Ph / 50Hz",
+                         "powerNum":  5,
+                         "features":  [
+                                          "Servo control",
+                                          "Stainless steel machine body",
+                                          "Open-close motion end sealing"
+                                      ],
+                         "featured":  false,
+                         "model":  "ZL-270P / ZL-350P",
+                         "tags":  [
+                                      "2 models",
+                                      "730mm film",
+                                      "Stainless steel"
+                                  ],
+                         "variants":  2,
+                         "specs":  [
+                                       [
+                                           "Bagging size range",
+                                           "L 80 - 400 · W 150 - 275 mm",
+                                           "L 100 - 500 · W 200 - 350 mm"
+                                       ],
+                                       [
+                                           "Packing film width",
+                                           "320 - 570 mm",
+                                           "420 - 730 mm"
+                                       ],
+                                       [
+                                           "Packing speed",
+                                           "15 - 60 bags/min",
+                                           "15 - 60 bags/min"
+                                       ],
+                                       [
+                                           "General power",
+                                           "5.0 kW",
+                                           "5.0 kW"
+                                       ],
+                                       [
+                                           "Machine weight",
+                                           "340 kg",
+                                           "510 kg"
+                                       ],
+                                       [
+                                           "Machine dimensions",
+                                           "1730 x 1310 x 1620 mm",
+                                           "1940 x 1460 x 2030 mm"
+                                       ],
+                                       [
+                                           "Power supply",
+                                           "220V / 1Ph / 50Hz",
+                                           "220V / 1Ph / 50Hz"
+                                       ],
+                                       [
+                                           "Air source",
+                                           "\u003e= 6 kg/cm2, 60 l/min",
+                                           "\u003e= 6 kg/cm2, 60 l/min"
+                                       ],
+                                       [
+                                           "End sealing",
+                                           "Open-close motion",
+                                           "Open-close motion"
+                                       ],
+                                       [
+                                           "Packing material",
+                                           "PP, CPP, PVC, PS, EVA, PET, PVDC/PVC, OPP/CPP, etc.",
+                                           "PP, CPP, PVC, PS, EVA, PET, PVDC/PVC, OPP/CPP, etc."
+                                       ]
+                                   ],
+                         "weightLabel":  "340 - 510 kg",
+                         "speedNum":  60,
+                         "summary":  "Expanded-width VFFS vertical bagging machines supporting film widths up to 730 mm and bag lengths up to 500 mm.",
+                         "name":  "Vertical Packaging Machine",
+                         "category":  "vertical",
+                         "image":  "/images/pdf/ZL-270P-350P.jpg",
+                         "powerLabel":  "5.0 kW"
+                     },
+                     {
+                         "pouchType":  "Heavy pillow pouches up to 550 x 460 mm",
+                         "id":  "ZL-300B-450D",
+                         "speedLabel":  "15 - 55 bags/min",
+                         "specHeaders":  [
+                                             "ZL-300B",
+                                             "ZL-450D"
+                                         ],
+                         "powerSupply":  "220V / 1Ph / 50Hz",
+                         "powerNum":  3.94,
+                         "features":  [
+                                          "Up to 950 mm film width",
+                                          "Open-close motion end sealing",
+                                          "Aluminum film compatible"
+                                      ],
+                         "featured":  false,
+                         "model":  "ZL-300B / ZL-450D",
+                         "tags":  [
+                                      "2 models",
+                                      "950mm film",
+                                      "Heavy VFFS"
+                                  ],
+                         "variants":  2,
+                         "specs":  [
+                                       [
+                                           "Bagging size range",
+                                           "L 80 - 400 · W 105 - 280 mm",
+                                           "L 80 - 550 · W 200 - 460 mm"
+                                       ],
+                                       [
+                                           "Packing film width",
+                                           "240 - 600 mm",
+                                           "430 - 950 mm"
+                                       ],
+                                       [
+                                           "Packing speed",
+                                           "15 - 55 bags/min",
+                                           "15 - 35 bags/min"
+                                       ],
+                                       [
+                                           "General power",
+                                           "3.94 kW",
+                                           "5.58 kW"
+                                       ],
+                                       [
+                                           "Machine weight",
+                                           "530 kg",
+                                           "950 kg"
+                                       ],
+                                       [
+                                           "Machine dimensions",
+                                           "1865 x 1270 x 1660 mm",
+                                           "1988 x 1750 x 2115 mm"
+                                       ],
+                                       [
+                                           "Packing material",
+                                           "OPP/CPP, PT/PE, Aluminum Film",
+                                           "OPP/CPP, PT/PE, Aluminum Film"
+                                       ],
+                                       [
+                                           "End sealing",
+                                           "Open-close motion",
+                                           "Open-close motion"
+                                       ],
+                                       [
+                                           "Power supply",
+                                           "220V / 1Ph / 50Hz",
+                                           "220V / 1Ph / 50Hz"
+                                       ],
+                                       [
+                                           "Air source",
+                                           "\u003e= 6 kg/cm2, 300 l/min",
+                                           "\u003e= 6 kg/cm2, 300 l/min"
+                                       ]
+                                   ],
+                         "weightLabel":  "530 - 950 kg",
+                         "speedNum":  55,
+                         "summary":  "Wide-capacity VFFS series supporting laminated and aluminum film webs up to 950 mm on the ZL-450D.",
+                         "name":  "Vertical Packaging Machine",
+                         "category":  "vertical",
+                         "image":  "/images/pdf/ZL-300B-450D.jpg",
+                         "powerLabel":  "3.94 - 5.58 kW"
+                     },
+                     {
+                         "pouchType":  "Stick pouches (W 25 - 65 mm · L 80 - 400 mm)",
+                         "id":  "FL-300D",
+                         "speedLabel":  "15 - 50 bags/min",
+                         "specHeaders":  [
+                                             "FL-300D"
+                                         ],
+                         "powerSupply":  "220V / 1Ph / 50Hz",
+                         "powerNum":  2.75,
+                         "features":  [
+                                          "Dedicated stick pouch forming",
+                                          "Compact 300 kg footprint",
+                                          "Low 2.75 kW energy draw"
+                                      ],
+                         "featured":  true,
+                         "model":  "FL-300D",
+                         "tags":  [
+                                      "Stick pouch",
+                                      "Compact",
+                                      "2.75 kW"
+                                  ],
+                         "variants":  null,
+                         "specs":  [
+                                       [
+                                           "Bagging size range",
+                                           "L 80 - 400 mm · W 25 - 65 mm"
+                                       ],
+                                       [
+                                           "Packing film width",
+                                           "60 - 140 mm"
+                                       ],
+                                       [
+                                           "Packing speed",
+                                           "15 - 50 bags/min"
+                                       ],
+                                       [
+                                           "General power",
+                                           "2.75 kW"
+                                       ],
+                                       [
+                                           "Machine weight",
+                                           "300 kg"
+                                       ],
+                                       [
+                                           "Machine dimensions",
+                                           "1280 x 840 x 1560 mm"
+                                       ],
+                                       [
+                                           "Packing material",
+                                           "OPP/CPP, PT/PE, Aluminum Film"
+                                       ],
+                                       [
+                                           "Power supply",
+                                           "220V / 1Ph / 50Hz"
+                                       ],
+                                       [
+                                           "Air source",
+                                           "\u003e= 6 kg/cm2, 300 l/min"
+                                       ]
+                                   ],
+                         "weightLabel":  "300 kg",
+                         "speedNum":  50,
+                         "summary":  "Compact stainless-steel vertical stick-pouch packer engineered for coffee, powders, seasonings, and slim packs.",
+                         "name":  "Vertical Stick Pouch Packaging Machine",
+                         "category":  "vertical",
+                         "image":  "/images/pdf/FL-300D.jpg",
+                         "powerLabel":  "2.75 kW"
+                     },
+                     {
+                         "pouchType":  "3-side seal \u0026 4-side seal sachets (liquid / granule / powder)",
+                         "id":  "YL-150C-150A",
+                         "speedLabel":  "20 - 120 bags/min",
+                         "specHeaders":  [
+                                             "YL-150C (Liquid)",
+                                             "YL-150A (Granule / Powder)"
+                                         ],
+                         "powerSupply":  "220V / 1Ph / 50Hz",
+                         "powerNum":  3.5,
+                         "features":  [
+                                          "3-side \u0026 4-side seal",
+                                          "Liquid (150C) \u0026 Powder/Granule (150A)",
+                                          "Stainless steel body"
+                                      ],
+                         "featured":  false,
+                         "model":  "YL-150C / YL-150A",
+                         "tags":  [
+                                      "2 models",
+                                      "Liquid/Powder",
+                                      "3/4-side seal"
+                                  ],
+                         "variants":  2,
+                         "specs":  [
+                                       [
+                                           "Bagging size range",
+                                           "L 40 - 100 · W 40 - 100 mm",
+                                           "L 50 - 150 · W 40 - 100 mm"
+                                       ],
+                                       [
+                                           "Suitable product",
+                                           "Liquid, high viscosity fluid",
+                                           "Granule, powder"
+                                       ],
+                                       [
+                                           "Packing speed",
+                                           "20 - 120 bags/min",
+                                           "20 - 120 bags/min"
+                                       ],
+                                       [
+                                           "General power",
+                                           "4 kW",
+                                           "3 - 4 kW"
+                                       ],
+                                       [
+                                           "Machine weight",
+                                           "600 kg",
+                                           "420 kg"
+                                       ],
+                                       [
+                                           "Pouch type",
+                                           "3-side seal, 4-side seal",
+                                           "3-side seal, 4-side seal"
+                                       ],
+                                       [
+                                           "Machine dimensions",
+                                           "1200 x 800 x 2100 mm",
+                                           "1210 x 810 x 1420 mm"
+                                       ],
+                                       [
+                                           "Power supply",
+                                           "220V / 1Ph / 50Hz",
+                                           "220V / 1Ph / 50Hz"
+                                       ],
+                                       [
+                                           "Air source",
+                                           "0.6 mpa, 0.4 m3/min",
+                                           "0.6 mpa"
+                                       ],
+                                       [
+                                           "Packaging material",
+                                           "Single-layer PE, PE laminated film, paper film, etc.",
+                                           "Single-layer PE, PE laminated film, paper film, etc."
+                                       ]
+                                   ],
+                         "weightLabel":  "420 - 600 kg",
+                         "speedNum":  120,
+                         "summary":  "Twin sachet VFFS platform: YL-150C for liquids \u0026 viscous fluids, and YL-150A for granules \u0026 powders.",
+                         "name":  "3/4-Side-Seal Sachet Vertical Machine",
+                         "category":  "vertical",
+                         "image":  "/images/pdf/YL-150C-150A.jpg",
+                         "powerLabel":  "3 - 4 kW"
+                     },
+                     {
+                         "pouchType":  "Pillow pouches for bulk liquids (500 - 5000 g)",
+                         "id":  "YL-400B",
+                         "speedLabel":  "4 - 24 bags/min",
+                         "specHeaders":  [
+                                             "YL-400B"
+                                         ],
+                         "powerSupply":  "380V / 3Ph / 50Hz",
+                         "powerNum":  4,
+                         "features":  [
+                                          "500 - 5000 g dosing capacity",
+                                          "High viscosity fluid support",
+                                          "Stainless steel construction"
+                                      ],
+                         "featured":  false,
+                         "model":  "YL-400B",
+                         "tags":  [
+                                      "500-5000 g",
+                                      "Bulk liquid",
+                                      "380V 3Ph"
+                                  ],
+                         "variants":  null,
+                         "specs":  [
+                                       [
+                                           "Bagging size range",
+                                           "L 150 - 420 mm"
+                                       ],
+                                       [
+                                           "Packing film width",
+                                           "250 - 600 mm"
+                                       ],
+                                       [
+                                           "Suitable product",
+                                           "Liquid, high viscosity fluid"
+                                       ],
+                                       [
+                                           "Filling capacity",
+                                           "500 - 5000 g"
+                                       ],
+                                       [
+                                           "Packing speed",
+                                           "4 - 24 bags/min"
+                                       ],
+                                       [
+                                           "Power supply",
+                                           "380V / 3Ph / 50Hz"
+                                       ],
+                                       [
+                                           "General power",
+                                           "4.0 kW"
+                                       ],
+                                       [
+                                           "Machine weight",
+                                           "700 kg"
+                                       ],
+                                       [
+                                           "Packing material",
+                                           "Laminated film, NYPE etc."
+                                       ],
+                                       [
+                                           "Pouch type",
+                                           "Pillow pouch"
+                                       ],
+                                       [
+                                           "Machine dimensions",
+                                           "1800 x 1105 x 1960 mm"
+                                       ],
+                                       [
+                                           "Air source",
+                                           "\u003e= 6 kg/cm2, 300 l/min"
+                                       ]
+                                   ],
+                         "weightLabel":  "700 kg",
+                         "speedNum":  24,
+                         "summary":  "Upgraded bulk liquid \u0026 paste vertical pouch packer dosing 500 g to 5 kg at up to 24 bags/min.",
+                         "name":  "Liquid Vertical Packaging Machine",
+                         "category":  "vertical",
+                         "image":  "/images/pdf/YL-400B.jpg",
+                         "powerLabel":  "4.0 kW"
+                     },
+                     {
+                         "pouchType":  "Flat pouch, stand-up pouch, etc.",
+                         "id":  "GDS180B-06",
+                         "speedLabel":  "\u003c= 60 pouches/min",
+                         "specHeaders":  [
+                                             "GDS180B-06"
+                                         ],
+                         "powerSupply":  "380V / 3Ph / 50Hz",
+                         "powerNum":  4.5,
+                         "features":  [
+                                          "6 working stations",
+                                          "L 100 - 500 mm pouch range",
+                                          "Stainless steel body"
+                                      ],
+                         "featured":  false,
+                         "model":  "GDS180B-06",
+                         "tags":  [
+                                      "6 stations",
+                                      "350 kg",
+                                      "380V 3Ph"
+                                  ],
+                         "variants":  null,
+                         "specs":  [
+                                       [
+                                           "Working stations",
+                                           "6"
+                                       ],
+                                       [
+                                           "Packing speed",
+                                           "\u003c= 60 pouches/min"
+                                       ],
+                                       [
+                                           "Bag size",
+                                           "L 100 - 500 mm · W 80 - 180 mm"
+                                       ],
+                                       [
+                                           "Machine weight",
+                                           "350 kg"
+                                       ],
+                                       [
+                                           "Machine size",
+                                           "1560 x 1150 x 1080 mm"
+                                       ],
+                                       [
+                                           "General power",
+                                           "4.5 kW"
+                                       ],
+                                       [
+                                           "Power supply",
+                                           "380V / 3Ph / 50Hz"
+                                       ],
+                                       [
+                                           "Air source",
+                                           "5 - 7 kg/cm2, 0.4 m3/min"
+                                       ],
+                                       [
+                                           "Premade bag",
+                                           "Flat pouch, stand-up pouch, etc."
+                                       ],
+                                       [
+                                           "Package material",
+                                           "Single layer PE, PE laminated film, paper film and other laminated film"
+                                       ]
+                                   ],
+                         "weightLabel":  "350 kg",
+                         "speedNum":  60,
+                         "summary":  "Compact 6-station 2026-series rotary bagging machine handling pouches up to 500 mm long.",
+                         "name":  "Rotary Bagging Machine",
+                         "category":  "premade",
+                         "image":  "/images/pdf/GDS180B-06.jpg",
+                         "powerLabel":  "4.5 kW"
+                     },
+                     {
+                         "pouchType":  "Flat, stand-up, zipper, carry \u0026 M-type pouches",
+                         "id":  "GDS210B-10",
+                         "speedLabel":  "\u003c= 80 pouches/min",
+                         "specHeaders":  [
+                                             "GDS210B-10"
+                                         ],
+                         "powerSupply":  "380V / 3Ph / 50Hz",
+                         "powerNum":  6,
+                         "features":  [
+                                          "10 working stations",
+                                          "Carry \u0026 M-type pouch capable",
+                                          "6.0 kW energy-efficient drive"
+                                      ],
+                         "featured":  true,
+                         "model":  "GDS210B-10",
+                         "tags":  [
+                                      "10 stations",
+                                      "M-type pouch",
+                                      "6.0 kW"
+                                  ],
+                         "variants":  null,
+                         "specs":  [
+                                       [
+                                           "Working stations",
+                                           "10"
+                                       ],
+                                       [
+                                           "Packing speed",
+                                           "\u003c= 80 pouches/min"
+                                       ],
+                                       [
+                                           "Bag size",
+                                           "L 100 - 500 mm · W 90 - 210 mm"
+                                       ],
+                                       [
+                                           "Machine weight",
+                                           "600 kg"
+                                       ],
+                                       [
+                                           "Machine size",
+                                           "2040 x 1860 x 1400 mm"
+                                       ],
+                                       [
+                                           "General power",
+                                           "6.0 kW"
+                                       ],
+                                       [
+                                           "Power supply",
+                                           "380V / 3Ph / 50Hz"
+                                       ],
+                                       [
+                                           "Air source",
+                                           "5 - 7 kg/cm2, 0.4 m3/min"
+                                       ],
+                                       [
+                                           "Premade bag",
+                                           "Flat, stand-up, zipper, carry \u0026 M-type pouches"
+                                       ],
+                                       [
+                                           "Package material",
+                                           "Single layer PE, PE laminated film, paper film and other laminated film"
+                                       ]
+                                   ],
+                         "weightLabel":  "600 kg",
+                         "speedNum":  80,
+                         "summary":  "High-efficiency 10-station rotary premade bagging machine with energy-saving 6.0 kW power rating.",
+                         "name":  "Rotary Bagging Machine",
+                         "category":  "premade",
+                         "image":  "/images/pdf/GDS210B-10.jpg",
+                         "powerLabel":  "6.0 kW"
+                     },
+                     {
+                         "pouchType":  "Flat, stand-up, zipper, carry \u0026 M-type pouches",
+                         "id":  "GDS210B-08",
+                         "speedLabel":  "\u003c= 80 pouches/min",
+                         "specHeaders":  [
+                                             "GDS210B-08"
+                                         ],
+                         "powerSupply":  "380V / 3Ph / 50Hz",
+                         "powerNum":  6,
+                         "features":  [
+                                          "8 working stations",
+                                          "Up to 80 pouches/min",
+                                          "Stainless steel construction"
+                                      ],
+                         "featured":  false,
+                         "model":  "GDS210B-08",
+                         "tags":  [
+                                      "8 stations",
+                                      "Stainless steel",
+                                      "380V 3Ph"
+                                  ],
+                         "variants":  null,
+                         "specs":  [
+                                       [
+                                           "Working stations",
+                                           "8"
+                                       ],
+                                       [
+                                           "Packing speed",
+                                           "\u003c= 80 pouches/min"
+                                       ],
+                                       [
+                                           "Bag size",
+                                           "L 100 - 500 mm · W 90 - 210 mm"
+                                       ],
+                                       [
+                                           "Machine weight",
+                                           "500 kg"
+                                       ],
+                                       [
+                                           "Machine size",
+                                           "1820 x 1800 x 1400 mm"
+                                       ],
+                                       [
+                                           "General power",
+                                           "6.0 kW"
+                                       ],
+                                       [
+                                           "Power supply",
+                                           "380V / 3Ph / 50Hz"
+                                       ],
+                                       [
+                                           "Air source",
+                                           "5 - 7 kg/cm2, 0.4 m3/min"
+                                       ],
+                                       [
+                                           "Premade bag",
+                                           "Flat, stand-up, zipper, carry \u0026 M-type pouches"
+                                       ],
+                                       [
+                                           "Package material",
+                                           "Single layer PE, PE laminated film, paper film and other laminated film"
+                                       ]
+                                   ],
+                         "weightLabel":  "500 kg",
+                         "speedNum":  80,
+                         "summary":  "Compact 8-station rotary bagging machine reaching up to 80 pouches/min for dry foods, grains, and spices.",
+                         "name":  "Rotary Bagging Machine",
+                         "category":  "premade",
+                         "image":  "/images/pdf/GDS210B-08.jpg",
+                         "powerLabel":  "6.0 kW"
+                     },
+                     {
+                         "pouchType":  "Flat, stand-up, zipper, carry \u0026 M-type pouches",
+                         "id":  "GDS260B-08",
+                         "speedLabel":  "\u003c= 70 pouches/min",
+                         "specHeaders":  [
+                                             "GDS260B-08"
+                                         ],
+                         "powerSupply":  "380V / 3Ph / 50Hz",
+                         "powerNum":  6,
+                         "features":  [
+                                          "8 working stations",
+                                          "Wide 260 mm pouch support",
+                                          "6 kW energy-saving build"
+                                      ],
+                         "featured":  false,
+                         "model":  "GDS260B-08",
+                         "tags":  [
+                                      "8 stations",
+                                      "Wide pouch",
+                                      "6 kW"
+                                  ],
+                         "variants":  null,
+                         "specs":  [
+                                       [
+                                           "Working stations",
+                                           "8"
+                                       ],
+                                       [
+                                           "Packing speed",
+                                           "\u003c= 70 pouches/min"
+                                       ],
+                                       [
+                                           "Bag size",
+                                           "L 100 - 500 mm · W 130 - 260 mm"
+                                       ],
+                                       [
+                                           "Machine weight",
+                                           "550 kg"
+                                       ],
+                                       [
+                                           "Machine size",
+                                           "1900 x 1820 x 1400 mm"
+                                       ],
+                                       [
+                                           "General power",
+                                           "6 kW"
+                                       ],
+                                       [
+                                           "Power supply",
+                                           "380V / 3Ph / 50Hz"
+                                       ],
+                                       [
+                                           "Air source",
+                                           "5 - 7 kg/cm2, 0.4 m3/min"
+                                       ],
+                                       [
+                                           "Premade bag",
+                                           "Flat, stand-up, zipper, carry \u0026 M-type pouches"
+                                       ],
+                                       [
+                                           "Package material",
+                                           "Single layer PE, PE laminated film, paper film and other laminated film"
+                                       ]
+                                   ],
+                         "weightLabel":  "550 kg",
+                         "speedNum":  70,
+                         "summary":  "Wide 8-station rotary bagging platform accommodating pouch widths up to 260 mm and lengths to 500 mm.",
+                         "name":  "Rotary Bagging Machine",
+                         "category":  "premade",
+                         "image":  "/images/pdf/GDS260B-08.jpg",
+                         "powerLabel":  "6 kW"
+                     },
+                     {
+                         "pouchType":  "Flat, stand-up, zipper, carry \u0026 M-type pouches",
+                         "id":  "GDS300B-08",
+                         "speedLabel":  "\u003c= 65 pouches/min",
+                         "specHeaders":  [
+                                             "GDS300B-08"
+                                         ],
+                         "powerSupply":  "380V / 3Ph / 50Hz",
+                         "powerNum":  6,
+                         "features":  [
+                                          "8 working stations",
+                                          "Up to 300 mm wide pouches",
+                                          "Stainless steel construction"
+                                      ],
+                         "featured":  false,
+                         "model":  "GDS300B-08",
+                         "tags":  [
+                                      "8 stations",
+                                      "Heavy-duty",
+                                      "300mm wide"
+                                  ],
+                         "variants":  null,
+                         "specs":  [
+                                       [
+                                           "Working stations",
+                                           "8"
+                                       ],
+                                       [
+                                           "Packing speed",
+                                           "\u003c= 65 pouches/min"
+                                       ],
+                                       [
+                                           "Bag size",
+                                           "L 100 - 500 mm · W 160 - 300 mm"
+                                       ],
+                                       [
+                                           "Machine weight",
+                                           "650 kg"
+                                       ],
+                                       [
+                                           "Machine size",
+                                           "2100 x 1950 x 1400 mm"
+                                       ],
+                                       [
+                                           "General power",
+                                           "6.0 kW"
+                                       ],
+                                       [
+                                           "Power supply",
+                                           "380V / 3Ph / 50Hz"
+                                       ],
+                                       [
+                                           "Air source",
+                                           "5 - 7 kg/cm2, 0.4 m3/min"
+                                       ],
+                                       [
+                                           "Premade bag",
+                                           "Flat, stand-up, zipper, carry \u0026 M-type pouches"
+                                       ],
+                                       [
+                                           "Package material",
+                                           "Single layer PE, PE laminated film, paper film and other laminated film"
+                                       ]
+                                   ],
+                         "weightLabel":  "650 kg",
+                         "speedNum":  65,
+                         "summary":  "Heavy-duty 8-station rotary bagging unit handling wide pouches up to 300 mm and 500 mm long.",
+                         "name":  "Rotary Bagging Machine",
+                         "category":  "premade",
+                         "image":  "/images/pdf/GDS300B-08.jpg",
+                         "powerLabel":  "6.0 kW"
+                     },
+                     {
+                         "pouchType":  "Extra-wide flat, stand-up, zipper, carry \u0026 M-type pouches",
+                         "id":  "GDS350B-08",
+                         "speedLabel":  "\u003c= 50 pouches/min",
+                         "specHeaders":  [
+                                             "GDS350B-08",
+                                             "GDS420B-06"
+                                         ],
+                         "powerSupply":  "380V / 3Ph / 50Hz",
+                         "powerNum":  6,
+                         "features":  [
+                                          "Up to 420 mm pouch width",
+                                          "8 stations (350B) / 6 stations (420B)",
+                                          "6.0 kW power rating"
+                                      ],
+                         "featured":  false,
+                         "model":  "GDS350B-08 / GDS420B-06",
+                         "tags":  [
+                                      "2 models",
+                                      "420mm wide",
+                                      "Bulk pouch"
+                                  ],
+                         "variants":  2,
+                         "specs":  [
+                                       [
+                                           "Working stations",
+                                           "8",
+                                           "6"
+                                       ],
+                                       [
+                                           "Packing speed",
+                                           "\u003c= 50 pouches/min",
+                                           "\u003c= 50 pouches/min"
+                                       ],
+                                       [
+                                           "Bag size",
+                                           "L 100 - 500 · W 220 - 350 mm",
+                                           "L 100 - 500 · W 280 - 420 mm"
+                                       ],
+                                       [
+                                           "Machine weight",
+                                           "700 kg",
+                                           "700 kg"
+                                       ],
+                                       [
+                                           "Machine size",
+                                           "2450 x 2250 x 1400 mm",
+                                           "2500 x 2460 x 1550 mm"
+                                       ],
+                                       [
+                                           "General power",
+                                           "6.0 kW",
+                                           "6.0 kW"
+                                       ],
+                                       [
+                                           "Power supply",
+                                           "380V / 3Ph / 50Hz",
+                                           "380V / 3Ph / 50Hz"
+                                       ],
+                                       [
+                                           "Air source",
+                                           "5 - 7 kg/cm2, 0.4 m3/min",
+                                           "5 - 7 kg/cm2, 0.4 m3/min"
+                                       ],
+                                       [
+                                           "Premade bag",
+                                           "Flat, stand-up, zipper, carry \u0026 M-type pouches",
+                                           "Flat, stand-up, zipper, carry \u0026 M-type pouches"
+                                       ],
+                                       [
+                                           "Package material",
+                                           "Single layer PE, PE laminated film, paper film, etc.",
+                                           "Single layer PE, PE laminated film, paper film, etc."
+                                       ]
+                                   ],
+                         "weightLabel":  "700 kg",
+                         "speedNum":  50,
+                         "summary":  "Extra-large rotary bagging duo supporting bulk pouch widths up to 420 mm at up to 50 pouches/min.",
+                         "name":  "Large-Format Rotary Bagging Machine",
+                         "category":  "premade",
+                         "image":  "/images/pdf/GDS350B-08.jpg",
+                         "powerLabel":  "6.0 kW"
+                     },
+                     {
+                         "pouchType":  "Glue flap or tuck-in flap folding cartons",
+                         "id":  "ZH-200G",
+                         "speedLabel":  "30 - 70 cartons/min",
+                         "specHeaders":  [
+                                             "ZH-200G"
+                                         ],
+                         "powerSupply":  "380V / 3Ph / 50Hz",
+                         "powerNum":  8.75,
+                         "features":  [
+                                          "30 - 70 cartons/min",
+                                          "Glue flap or tuck-in optional",
+                                          "Lower 8.75 kW power draw"
+                                      ],
+                         "featured":  false,
+                         "model":  "ZH-200G",
+                         "tags":  [
+                                      "Cartoner",
+                                      "8.75 kW",
+                                      "380V 3Ph"
+                                  ],
+                         "variants":  null,
+                         "specs":  [
+                                       [
+                                           "Packing speed",
+                                           "30 - 70 cartons/min"
+                                       ],
+                                       [
+                                           "Carton size range",
+                                           "L 120 - 250 · W 45 - 180 · H 30 - 100 mm"
+                                       ],
+                                       [
+                                           "Rated power",
+                                           "8.75 kW"
+                                       ],
+                                       [
+                                           "Machine weight",
+                                           "850 kg"
+                                       ],
+                                       [
+                                           "Machine size",
+                                           "4290 x 1715 x 1700 mm"
+                                       ],
+                                       [
+                                           "Air source",
+                                           "0.6 - 0.8 Mpa"
+                                       ],
+                                       [
+                                           "Power supply",
+                                           "380V / 3Ph / 50Hz"
+                                       ],
+                                       [
+                                           "Type of carton",
+                                           "Optional models for glue flap carton or tuck-in flap carton"
+                                       ]
+                                   ],
+                         "weightLabel":  "850 kg",
+                         "speedNum":  70,
+                         "summary":  "Compact high-speed ZH-200G horizontal cartoner with optional glue-flap or tuck-in flap closure.",
+                         "name":  "Cartoning Machine (ZH-200G)",
+                         "category":  "cartoning",
+                         "image":  "/images/pdf/ZH-200G.jpg",
+                         "powerLabel":  "8.75 kW"
+                     },
+                     {
+                         "pouchType":  "Corrugated shipping cases (L 280-500 mm)",
+                         "id":  "EKXM-500",
+                         "speedLabel":  "\u003c= 18 boxes/min",
+                         "specHeaders":  [
+                                             "EKXM-500"
+                                         ],
+                         "powerSupply":  "220V / 1Ph / 50Hz",
+                         "powerNum":  1.5,
+                         "features":  [
+                                          "\u003c= 18 boxes/min",
+                                          "1.5 kW energy-saving drive",
+                                          "Quick box-size changeover"
+                                      ],
+                         "featured":  false,
+                         "model":  "EKXM-500",
+                         "tags":  [
+                                      "Robotic",
+                                      "1.5 kW",
+                                      "220V 1Ph"
+                                  ],
+                         "variants":  null,
+                         "specs":  [
+                                       [
+                                           "Erecting speed",
+                                           "\u003c= 18 boxes/min"
+                                       ],
+                                       [
+                                           "Box size range",
+                                           "L 280 - 500 · W 150 - 400 · H 150 - 400 mm"
+                                       ],
+                                       [
+                                           "Rated power",
+                                           "1.5 kW"
+                                       ],
+                                       [
+                                           "Air source",
+                                           "0.6 - 0.7 Mpa"
+                                       ],
+                                       [
+                                           "Machine weight",
+                                           "550 kg"
+                                       ],
+                                       [
+                                           "Machine size",
+                                           "2600 x 2000 x 1500 mm"
+                                       ],
+                                       [
+                                           "Power supply",
+                                           "220V / 1Ph / 50Hz"
+                                       ]
+                                   ],
+                         "weightLabel":  "550 kg",
+                         "speedNum":  18,
+                         "summary":  "Low-power 1.5 kW automated robotic case erector and bottom taper built for reliable continuous operation.",
+                         "name":  "Robotic Box Erecting Machine",
+                         "category":  "robotics",
+                         "image":  "/images/pdf/EKXM-500.jpg",
+                         "powerLabel":  "1.5 kW"
+                     },
+                     {
+                         "pouchType":  "Large corrugated shipping cases up to 650 x 500 x 500 mm",
+                         "id":  "TKXL-650",
+                         "speedLabel":  "\u003c= 20 boxes/min",
+                         "specHeaders":  [
+                                             "TKXL-650"
+                                         ],
+                         "powerSupply":  "220V / 1Ph / 50Hz",
+                         "powerNum":  2.1,
+                         "features":  [
+                                          "Large 650 x 500 x 500 mm cases",
+                                          "2.1 kW servo drive",
+                                          "Heavy-duty 900 kg frame"
+                                      ],
+                         "featured":  false,
+                         "model":  "TKXL-650",
+                         "tags":  [
+                                      "Robotic",
+                                      "Large case",
+                                      "900 kg"
+                                  ],
+                         "variants":  null,
+                         "specs":  [
+                                       [
+                                           "Erecting speed",
+                                           "\u003c= 20 boxes/min"
+                                       ],
+                                       [
+                                           "Box size range",
+                                           "L 280 - 650 · W 180 - 500 · H 150 - 500 mm"
+                                       ],
+                                       [
+                                           "Rated power",
+                                           "2.1 kW"
+                                       ],
+                                       [
+                                           "Air source",
+                                           "0.6 - 0.7 Mpa"
+                                       ],
+                                       [
+                                           "Machine weight",
+                                           "900 kg"
+                                       ],
+                                       [
+                                           "Machine size",
+                                           "3120 x 2220 x 1580 mm"
+                                       ],
+                                       [
+                                           "Power supply",
+                                           "220V / 1Ph / 50Hz"
+                                       ]
+                                   ],
+                         "weightLabel":  "900 kg",
+                         "speedNum":  20,
+                         "summary":  "Heavy-duty large-format robotic case erector forming oversized shipping boxes at up to 20 cases/min.",
+                         "name":  "Large-Case Robotic Box Erector",
+                         "category":  "robotics",
+                         "image":  "/images/pdf/TKXL-650.jpg",
+                         "powerLabel":  "2.1 kW"
+                     },
+                     {
+                         "pouchType":  "Automated case packing up to 50 kg payload",
+                         "id":  "STI-DT2",
+                         "speedLabel":  "15 - 40 times/min",
+                         "specHeaders":  [
+                                             "STI-DT2-700B",
+                                             "STI-DT2-1300B",
+                                             "STI-DT2-1500B",
+                                             "STI-DT2-600CV"
+                                         ],
+                         "powerSupply":  "220V / 1Ph / 50Hz",
+                         "powerNum":  1.5,
+                         "features":  [
+                                          "4 payload tiers (15 - 50 kg)",
+                                          "Up to 40 picks/min",
+                                          "Lightweight servo robot head"
+                                      ],
+                         "featured":  true,
+                         "model":  "STI-DT2 Series",
+                         "tags":  [
+                                      "4 models",
+                                      "Up to 50 kg",
+                                      "2-axis robot"
+                                  ],
+                         "variants":  4,
+                         "specs":  [
+                                       [
+                                           "Work distance",
+                                           "130 x 700 x 130 mm",
+                                           "150 x 1300 x 150 mm",
+                                           "150 x 1500 x 150 mm",
+                                           "600 x 600 x 600 mm"
+                                       ],
+                                       [
+                                           "Max payload",
+                                           "15 kg",
+                                           "16 kg",
+                                           "20 kg",
+                                           "50 kg"
+                                       ],
+                                       [
+                                           "Pickup speed",
+                                           "40 times/min (\u003c=8 kg)",
+                                           "20 times/min (\u003c=10 kg)",
+                                           "20 times/min (\u003c=10 kg)",
+                                           "15 times/min"
+                                       ],
+                                       [
+                                           "Motor power",
+                                           "750W x 2",
+                                           "750W x 2",
+                                           "1500W x 2",
+                                           "1800W x 2 + 400W"
+                                       ],
+                                       [
+                                           "Robot weight",
+                                           "78 kg",
+                                           "60 kg",
+                                           "75 kg",
+                                           "130 kg"
+                                       ]
+                                   ],
+                         "weightLabel":  "60 - 130 kg",
+                         "speedNum":  40,
+                         "summary":  "Four-model 2-axis high-speed delta/gantry robotic case packer series supporting payloads from 15 kg up to 50 kg.",
+                         "name":  "2-Axis Robotic Box Packing Machine",
+                         "category":  "robotics",
+                         "image":  "/images/pdf/STI-DT2.jpg",
+                         "powerLabel":  "750Wx2 - 1800Wx2"
+                     },
+                     {
+                         "pouchType":  "Dynamic grab with fixed or dynamic placement",
+                         "id":  "WS-800-1200",
+                         "speedLabel":  "30 - 80 pcs/min",
+                         "specHeaders":  [
+                                             "WS-800",
+                                             "WS-1200"
+                                         ],
+                         "powerSupply":  "220V / 1Ph / 50Hz",
+                         "powerNum":  3,
+                         "features":  [
+                                          "Dynamic grab \u0026 placement",
+                                          "800 mm / 1200 mm reach",
+                                          "3 kW servo power"
+                                      ],
+                         "featured":  false,
+                         "model":  "WS-800 / WS-1200",
+                         "tags":  [
+                                      "2 models",
+                                      "3+1-axis robot",
+                                      "80 pcs/min"
+                                  ],
+                         "variants":  2,
+                         "specs":  [
+                                       [
+                                           "Pick-up speed",
+                                           "60 - 80 pcs/min",
+                                           "30 - 50 pcs/min"
+                                       ],
+                                       [
+                                           "Rated payload",
+                                           "\u003c= 5 kg",
+                                           "\u003c= 5 kg"
+                                       ],
+                                       [
+                                           "Max. arm span",
+                                           "800 mm",
+                                           "1200 mm"
+                                       ],
+                                       [
+                                           "Robot power",
+                                           "3 kW",
+                                           "3 kW"
+                                       ],
+                                       [
+                                           "Machine size",
+                                           "1800 x 1400 x 1985 mm",
+                                           "2240 x 1440 x 2300 mm"
+                                       ],
+                                       [
+                                           "Machine weight",
+                                           "600 kg",
+                                           "600 kg"
+                                       ],
+                                       [
+                                           "Power supply",
+                                           "220V / 1Ph / 50Hz",
+                                           "220V / 1Ph / 50Hz"
+                                       ],
+                                       [
+                                           "Air source",
+                                           "5 kgf/cm2, 0.6 Mpa",
+                                           "5 kgf/cm2, 0.6 Mpa"
+                                       ],
+                                       [
+                                           "Applications",
+                                           "Dynamic Grab with Fixed or Dynamic Placement",
+                                           "Dynamic Grab with Fixed or Dynamic Placement"
+                                       ]
+                                   ],
+                         "weightLabel":  "600 kg",
+                         "speedNum":  80,
+                         "summary":  "High-speed 3+1-axis robotic box packing station available in 800 mm and 1200 mm arm-span reaches.",
+                         "name":  "3+1-Axis Robotic Box Packing Machine",
+                         "category":  "robotics",
+                         "image":  "/images/pdf/WS-800-1200.jpg",
+                         "powerLabel":  "3 kW"
+                     },
+                     {
+                         "pouchType":  "Carton pallets up to 50 kg payload \u0026 2450 mm height",
+                         "id":  "WP-30-50",
+                         "speedLabel":  "\u003c= 10 pcs/min",
+                         "specHeaders":  [
+                                             "WP-30",
+                                             "WP-50"
+                                         ],
+                         "powerSupply":  "220V / 1Ph / 50Hz",
+                         "powerNum":  3.5,
+                         "features":  [
+                                          "30 kg \u0026 50 kg payload options",
+                                          "2350 / 2450 mm stack height",
+                                          "1680 / 1780 mm arm reach"
+                                      ],
+                         "featured":  true,
+                         "model":  "WP-30 / WP-50",
+                         "tags":  [
+                                      "2 models",
+                                      "Up to 50 kg",
+                                      "Cobot"
+                                  ],
+                         "variants":  2,
+                         "specs":  [
+                                       [
+                                           "Pick-up speed",
+                                           "\u003c= 10 pcs/min",
+                                           "\u003c= 6 pcs/min"
+                                       ],
+                                       [
+                                           "Robot arm reach",
+                                           "1680 mm",
+                                           "1780 mm"
+                                       ],
+                                       [
+                                           "Palletizing height",
+                                           "\u003c= 2350 mm",
+                                           "\u003c= 2450 mm"
+                                       ],
+                                       [
+                                           "Max. payload",
+                                           "30 kg (incl. vacuum gripper)",
+                                           "50 kg (incl. vacuum gripper)"
+                                       ],
+                                       [
+                                           "General power",
+                                           "3.5 kW",
+                                           "3.5 kW"
+                                       ],
+                                       [
+                                           "Machine weight",
+                                           "600 kg",
+                                           "650 kg"
+                                       ],
+                                       [
+                                           "Air source",
+                                           "0.5 - 0.7 Mpa (240-460 l/min)",
+                                           "0.5 - 0.7 Mpa (240-460 l/min)"
+                                       ],
+                                       [
+                                           "Machine size",
+                                           "1700 x 1300 x 2490 mm",
+                                           "1700 x 1300 x 2615 mm"
+                                       ],
+                                       [
+                                           "Pallet size range",
+                                           "1200 mm x 1000 mm",
+                                           "1200 mm x 1100 mm"
+                                       ],
+                                       [
+                                           "Power supply",
+                                           "220V +/-10% / 1Ph / 50Hz +/-5%",
+                                           "220V +/-10% / 1Ph / 50Hz +/-5%"
+                                       ]
+                                   ],
+                         "weightLabel":  "600 - 650 kg",
+                         "speedNum":  10,
+                         "summary":  "Next-gen collaborative palletizing robots delivering 30 kg and 50 kg payload lifting up to 2450 mm stack height.",
+                         "name":  "Collaborative Palletizing Robot",
+                         "category":  "robotics",
+                         "image":  "/images/pdf/WP-30-50.jpg",
+                         "powerLabel":  "3.5 kW"
+                     },
+                     {
+                         "pouchType":  "Cartons L\u003c=600 x W\u003c=500 x H\u003c=450 mm",
+                         "id":  "WB-30-50",
+                         "speedLabel":  "\u003c= 15 pcs/min",
+                         "specHeaders":  [
+                                             "WB-30",
+                                             "WB-50"
+                                         ],
+                         "powerSupply":  "220V / 1Ph / 50Hz",
+                         "powerNum":  3,
+                         "features":  [
+                                          "Complete workstation w/ conveyor",
+                                          "30 kg \u0026 50 kg payload options",
+                                          "Up to 15 pcs/min"
+                                      ],
+                         "featured":  false,
+                         "model":  "WB-30 / WB-50",
+                         "tags":  [
+                                      "2 models",
+                                      "Workstation",
+                                      "30/50 kg"
+                                  ],
+                         "variants":  2,
+                         "specs":  [
+                                       [
+                                           "Pick-up speed",
+                                           "\u003c= 15 pcs/min",
+                                           "\u003c= 8 pcs/min"
+                                       ],
+                                       [
+                                           "Robot arm reach",
+                                           "1680 mm",
+                                           "1780 mm"
+                                       ],
+                                       [
+                                           "Max. payload",
+                                           "30 kg (incl. vacuum gripper)",
+                                           "50 kg (incl. vacuum gripper)"
+                                       ],
+                                       [
+                                           "Carton size range",
+                                           "L\u003c=600 · W\u003c=500 · H\u003c=450 mm",
+                                           "L\u003c=600 · W\u003c=500 · H\u003c=450 mm"
+                                       ],
+                                       [
+                                           "General power",
+                                           "3 kW",
+                                           "3 kW"
+                                       ],
+                                       [
+                                           "Machine weight",
+                                           "150 kg",
+                                           "150 kg"
+                                       ],
+                                       [
+                                           "Air source",
+                                           "5 kgf/cm2, 0.6 Mpa",
+                                           "5 kgf/cm2, 0.6 Mpa"
+                                       ],
+                                       [
+                                           "Machine size",
+                                           "2200 x 500 x 1100 mm",
+                                           "2200 x 500 x 1100 mm"
+                                       ],
+                                       [
+                                           "Power supply",
+                                           "220V / 1Ph / 50Hz",
+                                           "220V / 1Ph / 50Hz"
+                                       ]
+                                   ],
+                         "weightLabel":  "150 kg",
+                         "speedNum":  15,
+                         "summary":  "Turnkey lightweight collaborative palletizing workstation with integrated infeed conveyor and 30/50 kg vacuum arm.",
+                         "name":  "Collaborative Palletizing Robot Workstation",
+                         "category":  "robotics",
+                         "image":  "/images/pdf/WB-30-50.jpg",
+                         "powerLabel":  "3 kW"
                      }
                  ],
     "workflow":  [
@@ -4341,6 +6479,18 @@
                           "tag":  "Bakery Hot Sale",
                           "image":  "/images/pdf/sol-wafers.jpg",
                           "desc":  "Automated single or multi-piece wafer sorting, stacking, and high-efficiency pillow pouch sealing."
+                      },
+                      {
+                          "title":  "Sandwich Biscuits Packaging Line",
+                          "desc":  "Synchronized multi-lane feeding and high-speed pillow pouch wrapping engineered specifically for plain and cream sandwich biscuits.",
+                          "tag":  "Bakery Hot Sale",
+                          "image":  "/images/pdf/sol-sandwich-biscuits.jpg"
+                      },
+                      {
+                          "title":  "Rice Rollers Packaging Line",
+                          "desc":  "Gentle automated alignment and continuous horizontal flow wrapping tailored for fragile rice rollers and rolled snack products.",
+                          "tag":  "Bakery Hot Sale",
+                          "image":  "/images/pdf/sol-rice-rollers.jpg"
                       }
                   ],
     "optionalConfigs":  [
