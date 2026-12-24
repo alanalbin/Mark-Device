@@ -1,26 +1,40 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ArrowRight, Gauge, Sparkles, Zap } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Cpu, Globe2, ShieldCheck, Zap } from "lucide-react";
 import type { Machine } from "@/lib/types";
 import { resolveImageUrl } from "@/lib/api";
+import TiltCard from "./TiltCard";
 
 interface LatestSpotlightProps {
   machine: Machine;
+  totalMachines: number;
   totalVariants: number;
   onInspect: (machine: Machine) => void;
+  onInspectById: (id: string) => void;
   onQuote: (machine: Machine) => void;
+  onJumpCategory: (catId: string) => void;
 }
+
+const QUICK_CATEGORIES = [
+  { id: "horizontal", label: "Horizontal Flow" },
+  { id: "vertical", label: "Vertical VFFS" },
+  { id: "premade", label: "Premade Pouch" },
+  { id: "robotics", label: "Robotics & Cases" },
+  { id: "food", label: "Food Processing" }
+];
 
 export default function LatestSpotlight({
   machine,
+  totalMachines,
   totalVariants,
   onInspect,
-  onQuote
+  onInspectById,
+  onQuote,
+  onJumpCategory
 }: LatestSpotlightProps) {
   const sectionRef = useRef<HTMLElement | null>(null);
   const [scrollP, setScrollP] = useState(0);
-  const [tilt, setTilt] = useState({ x: 0, y: 0 });
 
   useEffect(() => {
     const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
@@ -31,7 +45,7 @@ export default function LatestSpotlight({
       const el = sectionRef.current;
       if (!el) return;
       const rect = el.getBoundingClientRect();
-      const p = Math.min(1, Math.max(0, -rect.top / Math.max(1, el.offsetHeight * 0.9)));
+      const p = Math.min(1, Math.max(0, -rect.top / Math.max(1, el.offsetHeight)));
       setScrollP(p);
       raf = 0;
     };
@@ -48,137 +62,215 @@ export default function LatestSpotlight({
     };
   }, []);
 
-  const titleY = scrollP * -54;
-  const titleOpacity = Math.max(0.15, 1 - scrollP * 1.15);
-  const stageScale = 1 + scrollP * 0.08;
-  const stageRotateX = scrollP * 10 - tilt.y * 6;
-  const stageRotateY = tilt.x * 8;
-  const stageY = scrollP * -28;
-
   return (
     <section
       ref={sectionRef}
-      aria-label="Latest Machine Spotlight"
-      className="relative z-10 overflow-hidden bg-md-dark text-white"
-      onPointerMove={(e) => {
-        if (e.pointerType !== "mouse") return;
-        setTilt({
-          x: (e.clientX / window.innerWidth - 0.5) * 2,
-          y: (e.clientY / window.innerHeight - 0.5) * 2
-        });
-      }}
-      onPointerLeave={() => setTilt({ x: 0, y: 0 })}
+      aria-label="Mark Device Front Page Hero"
+      className="relative z-10 overflow-hidden border-b border-slate-200/80 bg-white/75 backdrop-blur-[2px]"
     >
-      {/* Subtle Sapphire & Cyan Studio Ambient Lighting */}
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_75%_55%_at_50%_18%,rgba(56,189,248,0.18),transparent_68%)]" />
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_50%_at_50%_88%,rgba(29,78,216,0.34),transparent_70%)]" />
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-md-gold/45 to-transparent" />
+      {/* Subtle architectural blueprint hairline grid */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(15,58,138,0.035)_1px,transparent_1px),linear-gradient(to_bottom,rgba(15,58,138,0.035)_1px,transparent_1px)] bg-[size:64px_64px]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-40 -top-40 h-[520px] w-[520px] rounded-full bg-[radial-gradient(circle,rgba(56,189,248,0.16),transparent_68%)]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -left-32 bottom-0 h-[380px] w-[380px] rounded-full bg-[radial-gradient(circle,rgba(29,78,216,0.09),transparent_68%)]"
+      />
 
-      <div className="relative mx-auto flex min-h-[88vh] max-w-[1320px] flex-col items-center justify-center px-5 pb-16 pt-12 text-center">
-        {/* Top Gliding Copy */}
-        <div
-          style={{
-            transform: `translate3d(0, ${titleY.toFixed(1)}px, 0)`,
-            opacity: titleOpacity,
-            transition: "transform 120ms linear"
-          }}
-        >
-          <div className="apple-text-glide mb-5 inline-flex items-center gap-2 rounded-full border border-md-gold/30 bg-white/[0.04] px-4 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-md-gold backdrop-blur-xl">
-            <Sparkles className="h-3.5 w-3.5" />
-            Latest Release · {machine.model}
-          </div>
-
-          <h1 className="apple-text-glide mx-auto max-w-4xl font-display text-4xl font-extrabold leading-[1.04] tracking-tight sm:text-6xl lg:text-[68px]">
-            <span className="bg-gradient-to-b from-white via-stone-100 to-stone-400 bg-clip-text text-transparent">
-              {machine.name}
-            </span>
-          </h1>
-
-          <p className="apple-text-glide mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-slate-300 sm:text-base">
-            {machine.summary}
-          </p>
-
-          <div className="apple-text-glide mt-7 flex flex-wrap items-center justify-center gap-3">
-            <button
-              type="button"
-              onClick={() => onInspect(machine)}
-              className="inline-flex h-12 items-center gap-2 rounded-full bg-gradient-to-r from-blue-600 to-sky-500 px-7 text-sm font-bold text-white shadow-[0_14px_40px_rgba(37,99,235,0.42)] transition hover:-translate-y-0.5 hover:brightness-110"
-            >
-              Explore Specifications
-              <ArrowRight className="h-4 w-4" />
-            </button>
-            <button
-              type="button"
-              onClick={() => onQuote(machine)}
-              className="inline-flex h-12 items-center rounded-full border border-white/20 bg-white/[0.06] px-7 text-sm font-semibold text-white backdrop-blur-md transition hover:border-md-gold/60 hover:bg-white/10"
-            >
-              Request Quote
-            </button>
-          </div>
-        </div>
-
-        {/* Massive Floating HD Machine Stage */}
-        <div className="relative mt-10 w-full max-w-4xl [perspective:1600px]">
-          {/* Left Floating Glass Metric Pill */}
+      <div className="relative mx-auto max-w-[1320px] px-5 pb-12 pt-10 lg:pb-16 lg:pt-14">
+        {/* Asymmetric Editorial Split + Bento Showcase */}
+        <div className="grid items-center gap-10 lg:grid-cols-[0.88fr_1.12fr] lg:gap-12">
+          {/* LEFT: Crisp Architectural Typography & Direct Navigation */}
           <div
-            className="pointer-events-none absolute -left-4 top-10 z-20 hidden rounded-2xl border border-white/15 bg-md-dark-elevated/85 px-4 py-3 text-left shadow-2xl backdrop-blur-xl md:block"
             style={{
-              transform: `translate3d(${(tilt.x * -18).toFixed(1)}px, ${(scrollP * -40).toFixed(1)}px, 60px)`,
-              transition: "transform 160ms linear"
+              transform: `translate3d(0, ${(scrollP * -28).toFixed(1)}px, 0)`,
+              opacity: Math.max(0.35, 1 - scrollP * 0.9),
+              transition: "transform 110ms linear"
             }}
           >
-            <div className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-widest text-md-gold">
-              <Gauge className="h-3.5 w-3.5" /> Peak Output
+            <div className="mb-5 inline-flex items-center gap-2.5 text-[11px] font-bold uppercase tracking-[0.18em] text-md-blue">
+              <span className="h-[2px] w-7 bg-gradient-to-r from-md-blue to-sky-400" />
+              One-Stop Provider · Since 2010
             </div>
-            <div className="mt-0.5 font-mono text-sm font-bold text-white">{machine.speedLabel}</div>
+
+            <h1 className="apple-text-glide font-display text-4xl font-extrabold leading-[1.03] tracking-[-0.035em] text-slate-950 sm:text-5xl xl:text-[62px]">
+              Packaging Systems.
+              <span className="mt-1 block bg-gradient-to-r from-md-blue via-blue-600 to-sky-500 bg-clip-text text-transparent">
+                Engineered for Scale.
+              </span>
+            </h1>
+
+            <p className="apple-text-glide mt-5 max-w-lg text-[15px] leading-relaxed text-slate-600 sm:text-base">
+              Coding, packaging, and conveying automation built for continuous industrial output —
+              from standalone servo wrappers to turnkey robotic end-of-line factories.
+            </p>
+
+            {/* Primary CTA Row */}
+            <div className="apple-text-glide mt-7 flex flex-wrap items-center gap-3">
+              <a
+                href="#catalog"
+                className="inline-flex h-12 items-center gap-2 rounded-full bg-md-dark px-7 text-sm font-semibold text-white shadow-[0_12px_30px_rgba(7,17,32,0.20)] transition hover:-translate-y-0.5 hover:bg-md-orange"
+              >
+                Explore {totalMachines} Machines
+                <ArrowRight className="h-4 w-4" />
+              </a>
+              <button
+                type="button"
+                onClick={() => onQuote(machine)}
+                className="inline-flex h-12 items-center gap-2 rounded-full border border-slate-300 bg-white/90 px-6 text-sm font-semibold text-slate-800 transition hover:border-md-orange hover:text-md-orange"
+              >
+                Request a Quote
+              </button>
+            </div>
+
+            {/* Direct Category Quick-Jump Chips */}
+            <div className="mt-8 border-t border-slate-200/80 pt-5">
+              <span className="mb-2.5 block text-[10px] font-bold uppercase tracking-[0.16em] text-slate-400">
+                Quick Jump by Family
+              </span>
+              <div className="flex flex-wrap gap-2">
+                {QUICK_CATEGORIES.map((c) => (
+                  <button
+                    key={c.id}
+                    type="button"
+                    onClick={() => onJumpCategory(c.id)}
+                    className="rounded-full border border-slate-200 bg-white/90 px-3.5 py-1.5 text-xs font-semibold text-slate-700 transition hover:border-md-orange hover:bg-md-orange-soft hover:text-md-blue"
+                  >
+                    {c.label}
+                  </button>
+                ))}
+              </div>
+            </div>
           </div>
 
-          {/* Right Floating Glass Metric Pill */}
+          {/* RIGHT: Asymmetric 3-Panel Interactive Bento Stage */}
           <div
-            className="pointer-events-none absolute -right-4 bottom-12 z-20 hidden rounded-2xl border border-white/15 bg-md-dark-elevated/85 px-4 py-3 text-left shadow-2xl backdrop-blur-xl md:block"
+            className="grid gap-4 sm:grid-cols-2"
             style={{
-              transform: `translate3d(${(tilt.x * 18).toFixed(1)}px, ${(scrollP * 32).toFixed(1)}px, 70px)`,
-              transition: "transform 160ms linear"
-            }}
-          >
-            <div className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-widest text-sky-300">
-              <Zap className="h-3.5 w-3.5" /> Power Rating
-            </div>
-            <div className="mt-0.5 font-mono text-sm font-bold text-white">{machine.powerLabel}</div>
-          </div>
-
-          <div
-            onClick={() => onInspect(machine)}
-            className="group relative cursor-pointer overflow-hidden rounded-[28px] border border-white/20 bg-white p-6 shadow-[0_50px_120px_rgba(0,0,0,0.75)] sm:p-10"
-            style={{
-              transform: `perspective(1600px) translate3d(0, ${stageY.toFixed(1)}px, 24px) rotateX(${stageRotateX.toFixed(2)}deg) rotateY(${stageRotateY.toFixed(2)}deg) scale(${stageScale.toFixed(3)})`,
-              transformStyle: "preserve-3d",
+              transform: `perspective(1400px) translate3d(0, ${(scrollP * 18).toFixed(1)}px, 0) rotateX(${(scrollP * 4).toFixed(2)}deg)`,
               transition: "transform 130ms linear"
             }}
           >
-            <img
-              src={resolveImageUrl(machine.image)}
-              alt={`${machine.model} ${machine.name}`}
-              className="apple-img-glide aspect-[16/9] max-h-[380px] w-full object-contain transition duration-500 group-hover:scale-[1.03]"
-            />
+            {/* Main Spotlight Card (spans full width on top) */}
+            <TiltCard
+              maxDeg={3.5}
+              onClick={() => onInspect(machine)}
+              className="group cursor-pointer overflow-hidden rounded-[24px] border border-slate-200/90 bg-white p-5 shadow-[0_20px_55px_rgba(7,17,32,0.08)] sm:col-span-2 sm:p-6"
+            >
+              <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-2">
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-md-dark px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-sky-300">
+                    <span className="h-1.5 w-1.5 rounded-full bg-sky-400" />
+                    Latest Spotlight
+                  </span>
+                  <span className="font-mono text-xs font-bold text-md-blue">{machine.model}</span>
+                </div>
+                <span className="inline-flex items-center gap-1 text-xs font-semibold text-slate-500 transition group-hover:text-md-orange">
+                  View specs <ArrowUpRight className="h-3.5 w-3.5" />
+                </span>
+              </div>
+
+              <div className="relative overflow-hidden rounded-2xl bg-slate-50/70 p-4">
+                <img
+                  src={resolveImageUrl(machine.image)}
+                  alt={`${machine.model} ${machine.name}`}
+                  className="apple-img-glide aspect-[16/8] max-h-[250px] w-full object-contain transition duration-500 group-hover:scale-[1.03]"
+                />
+              </div>
+
+              <div className="mt-4 flex flex-wrap items-end justify-between gap-3 border-t border-slate-100 pt-3.5">
+                <div>
+                  <h2 className="font-display text-base font-extrabold text-slate-900 sm:text-lg">
+                    {machine.name}
+                  </h2>
+                  <p className="mt-0.5 text-xs text-slate-500">{machine.pouchType}</p>
+                </div>
+                <div className="flex items-center gap-4 font-mono text-xs">
+                  <div>
+                    <span className="block text-[9px] uppercase tracking-wider text-slate-400">Speed</span>
+                    <strong className="text-slate-900">{machine.speedLabel}</strong>
+                  </div>
+                  <div className="h-6 w-px bg-slate-200" />
+                  <div>
+                    <span className="block text-[9px] uppercase tracking-wider text-slate-400">Power</span>
+                    <strong className="text-slate-900">{machine.powerLabel}</strong>
+                  </div>
+                </div>
+              </div>
+            </TiltCard>
+
+            {/* Bottom-Left Deep Sapphire Peak Speed Tile */}
+            <TiltCard
+              maxDeg={4}
+              onClick={() => onInspectById("SZ5800")}
+              className="group flex cursor-pointer flex-col justify-between overflow-hidden rounded-[22px] bg-gradient-to-br from-md-dark via-md-dark-elevated to-md-blue p-5 text-white shadow-[0_18px_40px_rgba(7,17,32,0.18)]"
+            >
+              <div className="flex items-center justify-between">
+                <span className="text-[10px] font-bold uppercase tracking-[0.16em] text-sky-300">
+                  Peak Line Speed
+                </span>
+                <Zap className="h-4 w-4 text-sky-300 transition group-hover:translate-x-0.5" />
+              </div>
+              <div className="mt-5">
+                <div className="font-display text-3xl font-extrabold tracking-tight text-white">
+                  600<span className="ml-1 text-base font-semibold text-sky-300">/min</span>
+                </div>
+                <p className="mt-1 text-xs text-slate-300">
+                  SZ5800 / SZ5800W High Speed Horizontal Wrapper
+                </p>
+              </div>
+            </TiltCard>
+
+            {/* Bottom-Right Titanium Portfolio Tile */}
+            <a
+              href="#workflow"
+              className="group flex flex-col justify-between rounded-[22px] border border-slate-200 bg-md-porcelain p-5 transition hover:border-md-orange hover:bg-white hover:shadow-[0_18px_40px_rgba(7,17,32,0.08)]"
+            >
+              <div className="flex items-center justify-between">
+                <span className="text-[10px] font-bold uppercase tracking-[0.16em] text-slate-500">
+                  Full Portfolio
+                </span>
+                <ArrowUpRight className="h-4 w-4 text-slate-400 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-md-orange" />
+              </div>
+              <div className="mt-5">
+                <div className="font-display text-3xl font-extrabold tracking-tight text-slate-900">
+                  {totalVariants}
+                  <span className="ml-1.5 text-sm font-semibold text-md-blue">configs</span>
+                </div>
+                <p className="mt-1 text-xs text-slate-500">
+                  {totalMachines} series across 8 families · 7-step turnkey line
+                </p>
+              </div>
+            </a>
           </div>
         </div>
 
-        {/* Sleek Key Numbers Strip */}
-        <div className="mt-10 grid w-full max-w-3xl grid-cols-2 gap-6 border-t border-white/10 pt-6 sm:grid-cols-4">
+        {/* Clean Horizontal Engineering Trust Bar */}
+        <div className="mt-12 grid grid-cols-2 gap-4 border-t border-slate-200/80 pt-7 lg:grid-cols-4">
           {[
-            [String(totalVariants), "Model Variants"],
-            ["8", "Machine Families"],
-            ["600/min", "Peak Wrap Speed"],
-            ["2 Offices", "Kannur · Mangalore"]
-          ].map(([num, label]) => (
-            <div key={label}>
-              <strong className="block font-display text-xl font-extrabold text-white sm:text-2xl">
-                {num}
-              </strong>
-              <span className="text-[11px] uppercase tracking-wider text-slate-400">{label}</span>
-            </div>
-          ))}
+            [Cpu, "Servo & PLC Precision", "Digital recipe & seal control"],
+            [ShieldCheck, "304 Stainless Builds", "Food-grade hygienic frames"],
+            [Zap, "220V & 380V Ready", "Matched to Indian plants"],
+            [Globe2, "Kannur & Mangalore", "Direct sales & tech support"]
+          ].map(([Icon, title, sub]) => {
+            const Ic = Icon as typeof Cpu;
+            return (
+              <div key={String(title)} className="flex items-center gap-3">
+                <div className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white text-md-blue shadow-sm">
+                  <Ic className="h-4 w-4" />
+                </div>
+                <div>
+                  <strong className="block text-xs font-bold text-slate-900">{String(title)}</strong>
+                  <span className="block text-[11px] text-slate-500">{String(sub)}</span>
+                </div>
+              </div>
+            );
+          })}
         </div>
       </div>
     </section>

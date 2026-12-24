@@ -281,13 +281,19 @@ export default function CatalogApp({ initialData, dataSource }: CatalogAppProps)
       </header>
 
       <main id="top" className="relative z-10">
-        {/* ============================ BIG APPLE-STYLE LATEST MACHINE SPOTLIGHT ============================ */}
+        {/* ============================ ARCHITECTURAL SPLIT BENTO HERO ============================ */}
         {latestMachine && (
           <LatestSpotlight
             machine={latestMachine}
+            totalMachines={visibleMachines.length}
             totalVariants={totalVariants}
             onInspect={setSelectedMachine}
+            onInspectById={(id) => {
+              const found = visibleMachines.find((m) => m.id === id);
+              if (found) setSelectedMachine(found);
+            }}
             onQuote={jumpToQuote}
+            onJumpCategory={jumpToCategory}
           />
         )}
 
