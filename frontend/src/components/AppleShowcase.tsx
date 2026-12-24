@@ -258,8 +258,8 @@ export default function AppleShowcase({ machines, onSelectModel }: AppleShowcase
                 transition: "transform 160ms linear"
               }}
             >
-              <div className="mb-4 inline-flex items-center gap-2.5 font-mono text-[11px] font-medium uppercase tracking-widest text-blue-300">
-                <span className="h-[1px] w-6 bg-blue-400" />
+              <div className="mb-4 inline-flex items-center gap-2.5 font-mono text-[11px] font-medium uppercase tracking-widest text-amber-300">
+                <span className="h-[1px] w-6 bg-amber-400" />
                 {active.eyebrow}
               </div>
 

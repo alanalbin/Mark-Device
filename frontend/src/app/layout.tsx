@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { DM_Sans, JetBrains_Mono, Space_Grotesk } from "next/font/google";
+import { DM_Sans, JetBrains_Mono, Syne } from "next/font/google";
 import "./globals.css";
 
 const dmSans = DM_Sans({
@@ -7,10 +7,10 @@ const dmSans = DM_Sans({
   weight: ["400", "500", "600", "700"],
   variable: "--font-dm-sans"
 });
-const spaceGrotesk = Space_Grotesk({
+const syne = Syne({
   subsets: ["latin"],
-  weight: ["500", "600", "700"],
-  variable: "--font-space-grotesk"
+  weight: ["600", "700", "800"],
+  variable: "--font-syne"
 });
 const jetbrains = JetBrains_Mono({
   subsets: ["latin"],
@@ -26,8 +26,8 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${dmSans.variable} ${spaceGrotesk.variable} ${jetbrains.variable}`}>
-      <body className="font-sans antialiased bg-[#070b14] text-slate-100 selection:bg-blue-500/35 selection:text-white">
+    <html lang="en" className={`${dmSans.variable} ${syne.variable} ${jetbrains.variable}`}>
+      <body className="font-sans antialiased bg-[#070b14] text-slate-100 selection:bg-amber-400/35 selection:text-white">
         {children}
       </body>
     </html>
