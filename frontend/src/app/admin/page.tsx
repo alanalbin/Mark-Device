@@ -203,7 +203,7 @@ export default function AdminPage() {
     try {
       const res = await uploadAdminImage(token, file);
       setDraft((d) => ({ ...d, image: res.url }));
-      showToast("Image uploaded to Supabase Storage!");
+      showToast("Image uploaded successfully!");
     } catch (err) {
       handleActionError(err, "Image upload failed");
     } finally {
@@ -817,7 +817,7 @@ export default function AdminPage() {
                 </label>
               </div>
               <div className="sm:col-span-2">
-                <label className="mb-1 block text-xs font-semibold text-slate-300">Image URL (or upload to Supabase)</label>
+                <label className="mb-1 block text-xs font-semibold text-slate-300">Image URL (or upload a photo)</label>
                 <div className="flex items-center gap-2">
                   {draft.image && (
                     <img

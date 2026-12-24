@@ -427,7 +427,7 @@ export default function CatalogApp({ initialData, dataSource }: CatalogAppProps)
                     : "border-white/15 bg-white/5 text-slate-300"
                 }`}
               >
-                {liveSource === "api" ? "Live: FastAPI + PostgreSQL" : "Catalog Snapshot Mode"}
+                {liveSource === "api" ? "Live Catalog Connected" : "Catalog Snapshot Mode"}
               </span>
             </div>
 

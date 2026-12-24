@@ -51,7 +51,7 @@ export default function QuoteForm({ machines, selectedMachine, onChangeMachine, 
       onToast(`Quote #${saved.id} saved to database!`);
     } catch {
       setResult({ summary, savedToDb: false });
-      onToast("Quote summary ready (start FastAPI backend to save to PostgreSQL)");
+      onToast("Quote summary ready (could not reach server to save)");
     } finally {
       setSubmitting(false);
     }
@@ -74,7 +74,7 @@ export default function QuoteForm({ machines, selectedMachine, onChangeMachine, 
     <div className="reveal-3d in-view-3d rounded-3xl border border-white/15 bg-slate-900/55 p-7 shadow-card backdrop-blur-2xl">
       <h3 className="font-display text-2xl font-extrabold text-white">Request a Machine Quote</h3>
       <p className="mb-6 mt-1.5 text-sm text-slate-300">
-        Submit directly to the Mark Device PostgreSQL backend via FastAPI, and copy a ready-to-share inquiry summary.
+        Submit your inquiry directly to the Mark Device sales team, and copy a ready-to-share quote summary.
       </p>
 
       <form onSubmit={handleSubmit} className="grid gap-4 sm:grid-cols-2" noValidate>
@@ -188,7 +188,7 @@ export default function QuoteForm({ machines, selectedMachine, onChangeMachine, 
         <div className="mt-5 rounded-2xl border border-emerald-400/30 bg-emerald-500/10 p-4 text-sm text-emerald-100">
           <p className="font-bold">
             {result.savedToDb
-              ? `Quote Request #${result.quoteId} saved to PostgreSQL!`
+              ? `Quote Request #${result.quoteId} submitted successfully!`
               : "Quote summary prepared!"}
           </p>
           <pre className="my-2.5 whitespace-pre-wrap rounded-xl border border-white/10 bg-slate-950/60 p-3 font-mono text-xs text-slate-200">

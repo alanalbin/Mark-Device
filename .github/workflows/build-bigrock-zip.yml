@@ -1,0 +1,72 @@
+name: Build BigRock cPanel Package
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "frontend/**"
+      - "backend/app/catalog_seed.json"
+      - "bigrock/**"
+      - ".github/workflows/build-bigrock-zip.yml"
+
+jobs:
+  build-zip:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install frontend dependencies
+        working-directory: frontend
+        run: npm ci || npm install
+
+      - name: Prepare static export (keep Vercel SSR untouched in git)
+        run: |
+          sed -i 's/^export const dynamic = "force-dynamic";/export const dynamic = "force-static";/' frontend/src/app/page.tsx
+
+      - name: Build static Next.js site for BigRock (same-origin /api)
+        working-directory: frontend
+        env:
+          STATIC_EXPORT: "1"
+          NEXT_PUBLIC_API_URL: ""
+          NEXT_PUBLIC_SUPABASE_URL: ""
+          NEXT_PUBLIC_SUPABASE_BUCKET: ""
+        run: npm run build
+
+      - name: Assemble BigRock public_html package
+        run: |
+          mkdir -p dist_bigrock/api dist_bigrock/uploads/machines
+          cp -r frontend/out/* dist_bigrock/
+          cp bigrock/.htaccess dist_bigrock/.htaccess
+          cp bigrock/api/index.php dist_bigrock/api/index.php
+          cp bigrock/api/db.php dist_bigrock/api/db.php
+          cp bigrock/api/auth.php dist_bigrock/api/auth.php
+          cp bigrock/api/config.example.php dist_bigrock/api/config.example.php
+          cp bigrock/api/.htaccess dist_bigrock/api/.htaccess
+          cp backend/app/catalog_seed.json dist_bigrock/api/catalog_seed.json
+          cp bigrock/uploads/.htaccess dist_bigrock/uploads/.htaccess
+          touch dist_bigrock/uploads/machines/.gitkeep
+          cd dist_bigrock
+          zip -r ../markdevice-bigrock.zip . -x "*.DS_Store"
+
+      - name: Verify PHP syntax inside package
+        run: |
+          php -l dist_bigrock/api/index.php
+          php -l dist_bigrock/api/db.php
+          php -l dist_bigrock/api/auth.php
+          php -l dist_bigrock/api/config.example.php
+
+      - name: Upload ready-to-upload BigRock ZIP artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: markdevice-bigrock
+          path: markdevice-bigrock.zip
+          retention-days: 30

@@ -4,6 +4,8 @@
 .env*.local
 backend/.env
 frontend/.env.local
+bigrock/api/config.php
+markdevice-bigrock.zip
 
 # Node / Next.js
 node_modules/
