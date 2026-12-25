@@ -139,45 +139,67 @@ export default function CompanyIntro({
             </div>
           </div>
 
-          {/* Right Column: Clean Borderless Studio Photo Mosaic (100% Authentic PDF Photos) */}
-          <div className="grid grid-cols-2 gap-3.5 sm:gap-4">
-            {tiles.map((tile, i) => (
-              <button
-                key={tile.id}
-                type="button"
-                onClick={() => {
-                  if (tile.live && onInspectMachine) onInspectMachine(tile.live);
-                  else onSelectCategory?.(tile.catId);
-                }}
-                style={{ animationDelay: `${180 + i * 110}ms` }}
-                className={`stagger-item group relative overflow-hidden rounded-3xl bg-slate-900/55 p-2 text-left shadow-card transition duration-300 hover:-translate-y-1 hover:bg-slate-900/75 sm:p-2.5 ${
-                  i === 0 ? "col-span-2" : ""
-                }`}
-              >
-                <div
-                  className={`machine-studio-bg relative w-full overflow-hidden rounded-2xl ${
-                    i === 0 ? "aspect-[16/8.2] p-3 sm:p-4" : "aspect-[4/3] p-2.5 sm:p-3"
-                  }`}
+          {/* Right Column: Complete Turnkey Line Hero + Authentic Studio Machine Mosaic */}
+          <div className="space-y-3 sm:space-y-3.5">
+            {/* Featured Turnkey Packaging Line Showcase */}
+            <a
+              href="#workflow"
+              style={{ animationDelay: "160ms" }}
+              className="stagger-item group block overflow-hidden rounded-3xl bg-slate-900/55 p-2 text-left shadow-card transition duration-300 hover:-translate-y-1 hover:bg-slate-900/75 sm:p-2.5"
+            >
+              <div className="machine-studio-bg relative aspect-[16/9.6] w-full overflow-hidden rounded-2xl p-2 sm:p-3">
+                <img
+                  src="/images/pdf/turnkey-line-hero.jpg"
+                  alt="Mark Device Complete Automatic Packaging, Coding and Conveying Line"
+                  className="machine-studio-img h-full w-full object-contain transition duration-500 group-hover:scale-[1.03]"
+                />
+              </div>
+              <div className="flex items-center justify-between px-2 pb-0.5 pt-2">
+                <div className="min-w-0">
+                  <span className="block truncate font-display text-xs font-semibold text-white group-hover:text-sky-200 sm:text-[13.5px]">
+                    Complete Automatic Packaging Line
+                  </span>
+                  <span className="block font-mono text-[10px] text-sky-300/90">
+                    CODING · PACKAGING · CONVEYING
+                  </span>
+                </div>
+                <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-slate-400 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-sky-300" />
+              </div>
+            </a>
+
+            {/* Supporting 3-Machine Authentic PDF Row */}
+            <div className="grid grid-cols-3 gap-2.5 sm:gap-3">
+              {tiles.map((tile, i) => (
+                <button
+                  key={tile.id}
+                  type="button"
+                  onClick={() => {
+                    if (tile.live && onInspectMachine) onInspectMachine(tile.live);
+                    else onSelectCategory?.(tile.catId);
+                  }}
+                  style={{ animationDelay: `${260 + i * 90}ms` }}
+                  className="stagger-item group relative overflow-hidden rounded-2xl bg-slate-900/55 p-1.5 text-left shadow-card transition duration-300 hover:-translate-y-0.5 hover:bg-slate-900/75 sm:p-2"
                 >
-                  <img
-                    src={resolveImageUrl(tile.image)}
-                    alt={`${tile.model} ${tile.label}`}
-                    className="machine-studio-img h-full w-full object-contain transition duration-500 group-hover:scale-[1.05]"
-                  />
-                </div>
-                <div className="flex items-center justify-between px-2 pb-0.5 pt-2">
-                  <div className="min-w-0">
-                    <span className="block truncate font-display text-xs font-semibold text-white group-hover:text-sky-200 sm:text-[13px]">
-                      {tile.label}
-                    </span>
-                    <span className="block font-mono text-[10px] text-sky-300/90">
-                      {tile.model}
-                    </span>
+                  <div className="machine-studio-bg relative aspect-[4/3] w-full overflow-hidden rounded-xl p-1.5 sm:p-2">
+                    <img
+                      src={resolveImageUrl(tile.image)}
+                      alt={`${tile.model} ${tile.label}`}
+                      className="machine-studio-img h-full w-full object-contain transition duration-500 group-hover:scale-[1.06]"
+                    />
                   </div>
-                  <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-slate-400 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-sky-300" />
-                </div>
-              </button>
-            ))}
+                  <div className="flex items-center justify-between gap-1 px-1 pb-0.5 pt-1.5">
+                    <div className="min-w-0">
+                      <span className="block truncate font-display text-[10px] font-semibold text-white group-hover:text-sky-200 sm:text-[11px]">
+                        {tile.label}
+                      </span>
+                      <span className="block truncate font-mono text-[9px] text-sky-300/90">
+                        {tile.model}
+                      </span>
+                    </div>
+                  </div>
+                </button>
+              ))}
+            </div>
           </div>
         </div>
 
