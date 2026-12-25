@@ -351,7 +351,12 @@ def get_full_catalog(
     m_query = db.query(Machine)
     if not allow_hidden:
         m_query = m_query.filter(Machine.is_hidden.is_(False))
-    machines = m_query.order_by(desc(Machine.is_latest), desc(Machine.featured), asc(Machine.sort_order)).all()
+    machines = m_query.order_by(
+        asc(text("CASE WHEN sort_order < 0 THEN 0 ELSE 1 END")),
+        desc(Machine.is_latest),
+        desc(Machine.featured),
+        asc(Machine.sort_order),
+    ).all()
     workflow = db.query(WorkflowStep).order_by(asc(WorkflowStep.step)).all()
     solutions = db.query(Solution).order_by(asc(Solution.sort_order)).all()
     optional = db.query(OptionalConfig).order_by(asc(OptionalConfig.sort_order)).all()
@@ -443,7 +448,7 @@ def list_machines(
     elif sort == "power-asc":
         rows.sort(key=lambda m: m.power_num if m.power_num is not None else 999)
     else:
-        rows.sort(key=lambda m: (not m.featured, m.sort_order))
+        rows.sort(key=lambda m: (0 if m.sort_order < 0 else 1, not m.is_latest, not m.featured, m.sort_order))
 
     return [MachineOut.from_orm_obj(m) for m in rows]
 
@@ -465,6 +470,10 @@ def create_machine(payload: MachineBase, db: Session = Depends(get_db)):
 
     if payload.isLatest:
         db.query(Machine).update({Machine.is_latest: False})
+
+    # Place newly created admin machines at the very top of Browse (newest first)
+    min_order = db.execute(text("SELECT COALESCE(MIN(sort_order), 0) FROM machines")).scalar() or 0
+    top_order = min(int(min_order), 0) - 1
 
     m = Machine(
         id=payload.id,
@@ -488,6 +497,7 @@ def create_machine(payload: MachineBase, db: Session = Depends(get_db)):
         tags=payload.tags,
         spec_headers=payload.specHeaders,
         specs=payload.specs,
+        sort_order=top_order,
     )
     db.add(m)
     db.commit()

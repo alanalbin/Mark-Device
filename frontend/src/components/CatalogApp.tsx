@@ -192,7 +192,7 @@ export default function CatalogApp({ initialData, dataSource }: CatalogAppProps)
     if (sort === "name-asc") list.sort((a, b) => a.model.localeCompare(b.model));
     else if (sort === "speed-desc") list.sort((a, b) => (b.speedNum || 0) - (a.speedNum || 0));
     else if (sort === "power-asc") list.sort((a, b) => (a.powerNum ?? 999) - (b.powerNum ?? 999));
-    else list.sort((a, b) => Number(b.featured) - Number(a.featured));
+    // Default ("featured") preserves API order: newly added admin machines first -> latest -> featured -> catalog order
 
     return list;
   }, [visibleMachines, catalogData.categories, category, search, power, feature, sort]);

@@ -178,9 +178,9 @@ if ($method === 'GET' && $path === 'catalog') {
 
     $cats = $pdo->query("SELECT * FROM categories ORDER BY sort_order ASC")->fetchAll();
     if ($allowHidden) {
-        $machines = $pdo->query("SELECT * FROM machines ORDER BY is_latest DESC, featured DESC, sort_order ASC")->fetchAll();
+        $machines = $pdo->query("SELECT * FROM machines ORDER BY CASE WHEN sort_order < 0 THEN 0 ELSE 1 END ASC, is_latest DESC, featured DESC, sort_order ASC")->fetchAll();
     } else {
-        $machines = $pdo->query("SELECT * FROM machines WHERE is_hidden = 0 ORDER BY is_latest DESC, featured DESC, sort_order ASC")->fetchAll();
+        $machines = $pdo->query("SELECT * FROM machines WHERE is_hidden = 0 ORDER BY CASE WHEN sort_order < 0 THEN 0 ELSE 1 END ASC, is_latest DESC, featured DESC, sort_order ASC")->fetchAll();
     }
     $workflow = $pdo->query("SELECT * FROM workflow_steps ORDER BY step ASC")->fetchAll();
     $solutions = $pdo->query("SELECT * FROM solutions ORDER BY sort_order ASC")->fetchAll();
@@ -225,7 +225,7 @@ if (($segments[0] ?? '') === 'machines') {
 
     // GET /api/machines
     if ($method === 'GET' && $machineId === null) {
-        $rows = $pdo->query("SELECT * FROM machines WHERE is_hidden = 0 ORDER BY is_latest DESC, featured DESC, sort_order ASC")->fetchAll();
+        $rows = $pdo->query("SELECT * FROM machines WHERE is_hidden = 0 ORDER BY CASE WHEN sort_order < 0 THEN 0 ELSE 1 END ASC, is_latest DESC, featured DESC, sort_order ASC")->fetchAll();
         md_json_response(200, array_map('md_format_machine', $rows));
     }
 
@@ -265,7 +265,9 @@ if (($segments[0] ?? '') === 'machines') {
         if ($isLatest) {
             $pdo->exec("UPDATE machines SET is_latest = 0");
         }
-        $nextOrder = (int)$pdo->query("SELECT COALESCE(MAX(sort_order), 0) + 1 FROM machines")->fetchColumn();
+        // Place newly created admin machines at the very top of Browse (newest first)
+        $minOrder = (int)$pdo->query("SELECT COALESCE(MIN(sort_order), 0) FROM machines")->fetchColumn();
+        $topOrder = min($minOrder, 0) - 1;
         $stmt = $pdo->prepare("
             INSERT INTO machines (
                 id, model, name, category_id, image_url, featured, is_hidden, is_latest,
@@ -292,7 +294,7 @@ if (($segments[0] ?? '') === 'machines') {
             json_encode($b['tags'] ?? [], JSON_UNESCAPED_UNICODE),
             json_encode($b['specHeaders'] ?? [$model], JSON_UNESCAPED_UNICODE),
             json_encode($b['specs'] ?? [], JSON_UNESCAPED_UNICODE),
-            $nextOrder,
+            $topOrder,
         ]);
         $get = $pdo->prepare("SELECT * FROM machines WHERE id = ?");
         $get->execute([$id]);
