@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
 import type { Machine } from "@/lib/types";
 import { resolveImageUrl } from "@/lib/api";
 
@@ -72,56 +72,102 @@ export default function CompanyIntro({
           <div className="eyebrow-slide flex flex-wrap items-center justify-between gap-2 pb-3 font-mono text-[10px] font-medium uppercase tracking-[0.2em] text-slate-400 sm:text-[11px]">
             <span className="inline-flex items-center gap-2 text-sky-200">
               <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-sky-400" />
-              Mark Device · Est. 2010
+              Mark Device · Since 2010
             </span>
-            <span className="hidden sm:inline">Kannur · Mangalore · www.markdevice.com</span>
+            <span className="hidden italic tracking-[0.06em] normal-case text-slate-200 sm:inline">
+              Pack your product as per your needs
+            </span>
             <span className="text-sky-300">Import &amp; Export</span>
           </div>
           <div className="rule-draw h-[1px] w-full bg-gradient-to-r from-sky-400/50 via-white/15 to-transparent" />
         </div>
 
-        {/* Main Split Hero: Editorial Left + Authentic Machine Photo Grid Right */}
-        <div className="my-auto grid items-center gap-8 py-6 lg:grid-cols-[1.06fr_0.94fr] lg:gap-12 lg:py-5">
+        {/* Main Split Hero: Brochure Brand Copy & Offices Left + Complete Turnkey Line Right */}
+        <div className="my-auto grid items-center gap-8 py-6 lg:grid-cols-[1.06fr_0.94fr] lg:gap-10 lg:py-4">
           {/* Left Column */}
           <div>
-            <h1 className="headline-reveal font-display text-[clamp(30px,4.8vw,60px)] font-semibold leading-[1.03] tracking-[-0.035em]">
-              <span className="text-slate-100">Engineering </span>
-              <span className="headline-shimmer font-bold">Complete Packaging Lines</span>{" "}
-              <span className="text-sky-100/80">for Modern Industry.</span>
+            <p className="headline-reveal font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-sky-300 sm:text-xs">
+              Mfg. &amp; Distr. · All Packaging &amp; Food Processing Machines
+            </p>
+            <h1 className="headline-reveal mt-2 font-display text-[clamp(28px,4.3vw,54px)] font-semibold leading-[1.04] tracking-[-0.035em]">
+              <span className="text-slate-100">One-Stop Automatic </span>
+              <span className="headline-shimmer font-bold">Packaging Solution Provider</span>{" "}
+              <span className="text-sky-100/85">Since 2010.</span>
             </h1>
 
-            <div className="rule-draw mt-4 h-[2px] w-20 rounded-full bg-gradient-to-r from-sky-400 to-blue-500" />
+            <div className="rule-draw mt-3.5 h-[2px] w-20 rounded-full bg-gradient-to-r from-sky-400 to-blue-500" />
 
-            <p className="headline-reveal-d1 mt-5 max-w-xl text-sm leading-[1.72] text-slate-200 sm:text-[15.5px]">
-              <strong className="font-semibold text-white">MARK DEVICE</strong> is a dedicated
-              importer and supplier of automatic packaging and food processing machinery serving
-              manufacturers from <span className="text-sky-200">Kannur, Kerala</span> and{" "}
-              <span className="text-sky-200">Mangalore</span> — delivering turnkey lines tailored to
-              your product, pouch format, and output.
+            <p className="headline-reveal-d1 mt-4 max-w-xl text-sm font-medium italic text-sky-100 sm:text-[15.5px]">
+              “Pack your product as per your needs”
             </p>
-
-            {/* Quick inline division links (borderless) */}
-            <div className="headline-reveal-d2 mt-5 flex flex-wrap gap-x-5 gap-y-2 text-xs font-medium text-slate-300">
-              {[
-                ["Flow & VFFS", "horizontal"],
-                ["Premade Pouch", "premade"],
-                ["Vacuum", "vacuum"],
-                ["Robotics & Cases", "robotics"],
-                ["Food Processing", "food"]
-              ].map(([lbl, catId]) => (
-                <button
-                  key={catId}
-                  type="button"
-                  onClick={() => onSelectCategory?.(catId)}
-                  className="inline-flex items-center gap-1.5 transition hover:text-sky-300"
-                >
-                  <span className="h-1 w-1 rounded-full bg-sky-400" />
-                  {lbl}
-                </button>
-              ))}
+            <div className="headline-reveal-d1 mt-2.5 flex flex-wrap items-center gap-x-4 gap-y-1.5 font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-300">
+              <span>Coding</span>
+              <span className="text-sky-400">·</span>
+              <span>Packaging</span>
+              <span className="text-sky-400">·</span>
+              <span>Conveying</span>
             </div>
 
-            <div className="headline-reveal-d3 mt-7 flex flex-wrap items-center gap-5">
+            {/* Direct Brochure Office Directory (HO Kannur + Br Mangalore) */}
+            <div className="headline-reveal-d2 mt-5 grid gap-3 sm:grid-cols-2">
+              <div className="rounded-2xl bg-slate-900/50 p-3.5 backdrop-blur-md">
+                <div className="mb-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-sky-300">
+                  Head Office (HO) · Kannur
+                </div>
+                <div className="space-y-1 text-[11.5px] leading-snug text-slate-200">
+                  <div className="flex items-start gap-1.5">
+                    <Phone className="mt-0.5 h-3 w-3 shrink-0 text-sky-400" />
+                    <div className="flex flex-wrap gap-x-2 gap-y-0.5 font-mono text-[11px]">
+                      <a href="tel:+919447690983" className="font-semibold text-white hover:text-sky-300">
+                        +91 94476 90983
+                      </a>
+                      <a href="tel:+917907527226" className="text-slate-300 hover:text-sky-300">
+                        +91 79075 27226
+                      </a>
+                      <a href="tel:+914972704245" className="text-slate-300 hover:text-sky-300">
+                        +91 49727 04245
+                      </a>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-1.5">
+                    <Mail className="h-3 w-3 shrink-0 text-sky-400" />
+                    <a href="mailto:markknr@gmail.com" className="font-mono text-[11px] text-sky-200 hover:text-white">
+                      markknr@gmail.com
+                    </a>
+                  </div>
+                  <div className="flex items-start gap-1.5 text-[11px] text-slate-300">
+                    <MapPin className="mt-0.5 h-3 w-3 shrink-0 text-sky-400" />
+                    <span>CW 35-3960, Al-Noor Plaza, Bellard Road, Kannur, Kerala, India, Pin - 670 001</span>
+                  </div>
+                </div>
+              </div>
+
+              <div className="rounded-2xl bg-slate-900/50 p-3.5 backdrop-blur-md">
+                <div className="mb-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-sky-300">
+                  Branch Office (Br) · Mangalore
+                </div>
+                <div className="space-y-1 text-[11.5px] leading-snug text-slate-200">
+                  <div className="flex items-center gap-1.5">
+                    <Phone className="h-3 w-3 shrink-0 text-sky-400" />
+                    <a href="tel:+918606409992" className="font-mono text-[11px] font-semibold text-white hover:text-sky-300">
+                      +91 86064 09992
+                    </a>
+                  </div>
+                  <div className="flex items-center gap-1.5">
+                    <Mail className="h-3 w-3 shrink-0 text-sky-400" />
+                    <a href="mailto:markmnglr@gmail.com" className="font-mono text-[11px] text-sky-200 hover:text-white">
+                      markmnglr@gmail.com
+                    </a>
+                  </div>
+                  <div className="flex items-start gap-1.5 text-[11px] text-slate-300">
+                    <MapPin className="mt-0.5 h-3 w-3 shrink-0 text-sky-400" />
+                    <span>Room No. 202, Arfa Mirage Towers, Morgans Gate, Jeepu, Mangalore, Pin - 575 002</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className="headline-reveal-d3 mt-6 flex flex-wrap items-center gap-5">
               <a
                 href="#catalog"
                 className="inline-flex h-11 items-center gap-2 rounded-full bg-sky-400 px-6 text-sm font-semibold text-slate-950 shadow-card transition hover:-translate-y-0.5 hover:bg-sky-300"
