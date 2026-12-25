@@ -7535,6 +7535,1800 @@
                                            "Open-close motion"
                                        ]
                                    ]
+                     },
+                     {
+                         "id":  "CE-BG-MHW",
+                         "model":  "CT AC-6B10HEAD-2B-01X",
+                         "name":  "CE BG Multihead Weigher with Packaging Machine",
+                         "category":  "vertical",
+                         "image":  "/images/pdf/CE-BG-MHW.jpg",
+                         "featured":  false,
+                         "variants":  null,
+                         "speedNum":  70,
+                         "speedLabel":  "40 – 70 pkt/min",
+                         "powerNum":  null,
+                         "powerLabel":  "420V 3Ph",
+                         "weightLabel":  "1800×1800×3600 mm",
+                         "powerSupply":  "420V / 3Ph / 50Hz",
+                         "pouchType":  "Laminated film pouches (W 200–500 × L 30–250 mm*)",
+                         "summary":  "Complete 10-head computer weigher integrated with pneumatic VFFS bagging line, bucket elevator, and multi-language touch screen control for high-accuracy 5g to 2kg packing.",
+                         "features":  [
+                                          "Computer-calculated accurate weighing",
+                                          "Stagger dump prevents pile-up",
+                                          "Multi-language LCD touch screen",
+                                          "99 preset programs",
+                                          "SS 304 / 316 or powder-coated finish",
+                                          "Optional 1.3L \u0026 2.5L buckets"
+                                      ],
+                         "tags":  [
+                                      "10-head weigher",
+                                      "5g–2kg",
+                                      "PLC Control"
+                                  ],
+                         "specHeaders":  [
+                                             "CT AC-6B10HEAD-2B-01X"
+                                         ],
+                         "specs":  [
+                                       [
+                                           "Model",
+                                           "CT AC-6B10HEAD-2B-01X"
+                                       ],
+                                       [
+                                           "Filling / Weighing range",
+                                           "5g – 2 kg*"
+                                       ],
+                                       [
+                                           "Packaging speed",
+                                           "40 – 70 pkt/min"
+                                       ],
+                                       [
+                                           "Control",
+                                           "PLC Control"
+                                       ],
+                                       [
+                                           "Operation",
+                                           "Pneumatic"
+                                       ],
+                                       [
+                                           "Packaging material",
+                                           "Laminated Film"
+                                       ],
+                                       [
+                                           "Reel core diameter",
+                                           "70 – 76 mm"
+                                       ],
+                                       [
+                                           "Heating system",
+                                           "Hot Bar Induction Heating"
+                                       ],
+                                       [
+                                           "Electric required",
+                                           "420V, 3Ph, 50Hz"
+                                       ],
+                                       [
+                                           "Material loading",
+                                           "Bucket Elevator / Hopper*"
+                                       ],
+                                       [
+                                           "Compressed air required",
+                                           "2 CFM at 6 bar pressure"
+                                       ],
+                                       [
+                                           "Dimensions (approx.)",
+                                           "1800W × 1800L × 3600H mm"
+                                       ],
+                                       [
+                                           "Available models",
+                                           "5g–200g*, 200g–1kg*, 1kg–2kg*"
+                                       ],
+                                       [
+                                           "Packaging film size",
+                                           "W: 200–500 mm × L: 30–250 mm*"
+                                       ]
+                                   ]
+                     },
+                     {
+                         "id":  "D-770-H",
+                         "model":  "D 770 V (Horizontal)",
+                         "name":  "Band Sealing Machine Horizontal",
+                         "category":  "shrink",
+                         "image":  "/images/pdf/D-770-H.jpg",
+                         "featured":  false,
+                         "variants":  null,
+                         "speedNum":  12,
+                         "speedLabel":  "0 – 12 m/min",
+                         "powerNum":  0.65,
+                         "powerLabel":  "650 W",
+                         "weightLabel":  "Benchtop unit",
+                         "powerSupply":  "220V / 50Hz",
+                         "pouchType":  "Continuous horizontal band sealing (0.08 mm film)",
+                         "summary":  "Continuous horizontal band sealer with temperature control up to 300 °C and an 840 × 153 mm conveyor for fast, clean pouch sealing.",
+                         "features":  [
+                                          "0–12 m/min variable conveyor speed",
+                                          "8–10 mm seal width",
+                                          "0–300 °C temperature range",
+                                          "840 × 153 mm belt conveyor"
+                                      ],
+                         "tags":  [
+                                      "650 W",
+                                      "0–12 m/min",
+                                      "Horizontal"
+                                  ],
+                         "specHeaders":  [
+                                             "D 770 V"
+                                         ],
+                         "specs":  [
+                                       [
+                                           "Model",
+                                           "D 770 V"
+                                       ],
+                                       [
+                                           "Voltage (V/Hz)",
+                                           "220V / 50Hz"
+                                       ],
+                                       [
+                                           "Power",
+                                           "650 W"
+                                       ],
+                                       [
+                                           "Sealing speed",
+                                           "0 – 12 m/min"
+                                       ],
+                                       [
+                                           "Sealing width",
+                                           "8 – 10 mm"
+                                       ],
+                                       [
+                                           "Temperature range",
+                                           "0 – 300 °C"
+                                       ],
+                                       [
+                                           "Conveyor size (L × W)",
+                                           "840 × 153 mm"
+                                       ],
+                                       [
+                                           "Film thickness",
+                                           "0.08 mm"
+                                       ]
+                                   ]
+                     },
+                     {
+                         "id":  "D-770-V",
+                         "model":  "D 770 V (Vertical)",
+                         "name":  "Band Sealing Machine Vertical",
+                         "category":  "shrink",
+                         "image":  "/images/pdf/D-770-V.jpg",
+                         "featured":  false,
+                         "variants":  null,
+                         "speedNum":  12,
+                         "speedLabel":  "0 – 12 m/min",
+                         "powerNum":  0.65,
+                         "powerLabel":  "650 W",
+                         "weightLabel":  "Stand-mounted",
+                         "powerSupply":  "220V / 50Hz",
+                         "pouchType":  "Vertical stand-up \u0026 liquid pouch band sealing",
+                         "summary":  "Vertical orientation continuous band sealer designed for standing pouches containing liquids, powders, or granules to prevent spillage.",
+                         "features":  [
+                                          "Upright pouch feeding",
+                                          "0–12 m/min variable speed",
+                                          "0–300 °C temperature control",
+                                          "840 × 153 mm conveyor table"
+                                      ],
+                         "tags":  [
+                                      "650 W",
+                                      "0–12 m/min",
+                                      "Vertical"
+                                  ],
+                         "specHeaders":  [
+                                             "D 770 V"
+                                         ],
+                         "specs":  [
+                                       [
+                                           "Model",
+                                           "D 770 V"
+                                       ],
+                                       [
+                                           "Voltage (V/Hz)",
+                                           "220V / 50Hz"
+                                       ],
+                                       [
+                                           "Power",
+                                           "650 W"
+                                       ],
+                                       [
+                                           "Sealing speed",
+                                           "0 – 12 m/min"
+                                       ],
+                                       [
+                                           "Sealing width",
+                                           "8 – 10 mm"
+                                       ],
+                                       [
+                                           "Temperature range",
+                                           "0 – 300 °C"
+                                       ],
+                                       [
+                                           "Conveyor size (L × W)",
+                                           "840 × 153 mm"
+                                       ],
+                                       [
+                                           "Film thickness",
+                                           "0.08 mm"
+                                       ]
+                                   ]
+                     },
+                     {
+                         "id":  "SA-STRAP",
+                         "model":  "SA-STRAP",
+                         "name":  "Semi Automatic Strapping Machine",
+                         "category":  "robotics",
+                         "image":  "/images/pdf/SA-STRAP.jpg",
+                         "featured":  false,
+                         "variants":  null,
+                         "speedNum":  40,
+                         "speedLabel":  "1.5 sec/cycle",
+                         "powerNum":  0.4,
+                         "powerLabel":  "400 W",
+                         "weightLabel":  "Mobile cabinet",
+                         "powerSupply":  "220V / 50Hz",
+                         "pouchType":  "Cartons \u0026 bundles (9 mm / 12 mm PP strap)",
+                         "summary":  "Reliable semi-automatic carton strapping cabinet offering 1.5-second cycle speed, adjustable tension, and support for both 9 mm and 12 mm straps.",
+                         "features":  [
+                                          "1.5 sec/cycle strapping speed",
+                                          "Supports 9 mm / 12 mm straps",
+                                          "Adjustable tension control",
+                                          "Caster-mounted mobile frame"
+                                      ],
+                         "tags":  [
+                                      "400 W",
+                                      "1.5 s/cycle",
+                                      "9/12 mm"
+                                  ],
+                         "specHeaders":  [
+                                             "Semi Auto"
+                                         ],
+                         "specs":  [
+                                       [
+                                           "Voltage (V/Hz)",
+                                           "220V / 50Hz"
+                                       ],
+                                       [
+                                           "Power",
+                                           "400 W"
+                                       ],
+                                       [
+                                           "Strapping speed",
+                                           "1.5 sec/cycle"
+                                       ],
+                                       [
+                                           "Strap sizes",
+                                           "9 mm / 12 mm"
+                                       ],
+                                       [
+                                           "Tension",
+                                           "Adjustable"
+                                       ]
+                                   ]
+                     },
+                     {
+                         "id":  "VAC-CH380",
+                         "model":  "VAC-CH380",
+                         "name":  "Vacuum Packaging Machine",
+                         "category":  "vacuum",
+                         "image":  "/images/pdf/VAC-CH380.jpg",
+                         "featured":  false,
+                         "variants":  null,
+                         "speedNum":  null,
+                         "speedLabel":  "Chamber cycle",
+                         "powerNum":  6.5,
+                         "powerLabel":  "6.5 kW",
+                         "weightLabel":  "Stainless chamber",
+                         "powerSupply":  "AC 440V / 50Hz",
+                         "pouchType":  "Vacuum pouches (380 × 320 × 60 mm chamber)",
+                         "summary":  "Compact stainless steel chamber vacuum sealer with transparent hinged lid, 370 W vacuum pump, and 300 mm sealing bar for extended shelf-life packing.",
+                         "features":  [
+                                          "380 × 320 × 60 mm vacuum chamber",
+                                          "370 W vacuum pump",
+                                          "10 × 300 mm seal bar",
+                                          "Digital control panel"
+                                      ],
+                         "tags":  [
+                                      "370 W pump",
+                                      "300 mm seal",
+                                      "Stainless steel"
+                                  ],
+                         "specHeaders":  [
+                                             "VAC-CH380"
+                                         ],
+                         "specs":  [
+                                       [
+                                           "Voltage (V/Hz)",
+                                           "AC 440V / 50Hz"
+                                       ],
+                                       [
+                                           "Power",
+                                           "6.5 kW"
+                                       ],
+                                       [
+                                           "Pump",
+                                           "370 W"
+                                       ],
+                                       [
+                                           "Sealing power",
+                                           "150 W"
+                                       ],
+                                       [
+                                           "Sealing bar",
+                                           "W 10 mm × 300 L mm"
+                                       ],
+                                       [
+                                           "Vacuum chamber size",
+                                           "380 × 320 × 60 mm"
+                                       ]
+                                   ]
+                     },
+                     {
+                         "id":  "SHRINK-T900",
+                         "model":  "SHRINK-T900",
+                         "name":  "Shrink Tunnel",
+                         "category":  "shrink",
+                         "image":  "/images/pdf/SHRINK-T900.jpg",
+                         "featured":  false,
+                         "variants":  null,
+                         "speedNum":  10,
+                         "speedLabel":  "1 – 10 m/min",
+                         "powerNum":  6.5,
+                         "powerLabel":  "6.5 kW",
+                         "weightLabel":  "Max load 15 kg",
+                         "powerSupply":  "AC 440V / 50Hz",
+                         "pouchType":  "Heat-shrink film bundles \u0026 cartons",
+                         "summary":  "Heavy-duty industrial heat shrink tunnel featuring a 900 × 450 × 250 mm chamber, 15 kg conveyor capacity, and rapid 10–15 minute warm-up.",
+                         "features":  [
+                                          "900L × 450W × 250H mm tunnel",
+                                          "1–10 m/min variable speed",
+                                          "Up to 15 kg conveyor load",
+                                          "10–15 min heating time"
+                                      ],
+                         "tags":  [
+                                      "6.5 kW",
+                                      "15 kg load",
+                                      "900×450 mm"
+                                  ],
+                         "specHeaders":  [
+                                             "SHRINK-T900"
+                                         ],
+                         "specs":  [
+                                       [
+                                           "Voltage (V/Hz)",
+                                           "AC 440V / 50Hz"
+                                       ],
+                                       [
+                                           "Power",
+                                           "6.5 kW"
+                                       ],
+                                       [
+                                           "Motor",
+                                           "1/4 HP"
+                                       ],
+                                       [
+                                           "Tunnel size",
+                                           "900L × 450W × 250H mm"
+                                       ],
+                                       [
+                                           "Speed",
+                                           "1 – 10 m/min"
+                                       ],
+                                       [
+                                           "Conveyor loading",
+                                           "Up to 15 kg"
+                                       ],
+                                       [
+                                           "Heating time",
+                                           "10 – 15 min"
+                                       ]
+                                   ]
+                     },
+                     {
+                         "id":  "CARTON-S500",
+                         "model":  "CARTON-S500",
+                         "name":  "Carton Sealer",
+                         "category":  "cartoning",
+                         "image":  "/images/pdf/CARTON-S500.jpg",
+                         "featured":  false,
+                         "variants":  null,
+                         "speedNum":  20,
+                         "speedLabel":  "10 – 20 m/min",
+                         "powerNum":  null,
+                         "powerLabel":  "1/5 HP Motor",
+                         "weightLabel":  "Roller frame",
+                         "powerSupply":  "AC 220V / 50Hz",
+                         "pouchType":  "Corrugated cartons (W 140–500 × H 150–600 mm)",
+                         "summary":  "Top-and-bottom tape carton sealing machine with side drive belts and roller tables supporting 48, 60, and 78 mm packaging tapes.",
+                         "features":  [
+                                          "Max carton W 500 × H 600 mm",
+                                          "Min carton W 140 × H 150 mm",
+                                          "10–20 m/min sealing speed",
+                                          "48 / 60 / 78 mm tape widths"
+                                      ],
+                         "tags":  [
+                                      "1/5 HP",
+                                      "10–20 m/min",
+                                      "48–78 mm tape"
+                                  ],
+                         "specHeaders":  [
+                                             "CARTON-S500"
+                                         ],
+                         "specs":  [
+                                       [
+                                           "Voltage (V/Hz)",
+                                           "AC 220V / 50Hz"
+                                       ],
+                                       [
+                                           "Motor",
+                                           "1/5 HP"
+                                       ],
+                                       [
+                                           "Max carton size",
+                                           "W 500 × H 600 mm"
+                                       ],
+                                       [
+                                           "Min carton size",
+                                           "W 140 × H 150 mm"
+                                       ],
+                                       [
+                                           "Sealing speed",
+                                           "10 – 20 m/min"
+                                       ],
+                                       [
+                                           "Tape width",
+                                           "48 / 60 / 78 mm"
+                                       ]
+                                   ]
+                     },
+                     {
+                         "id":  "LIQ-FILL-12",
+                         "model":  "Model 1 \u0026 2 HEAD",
+                         "name":  "Liquid Filling / Paste Filling Machine",
+                         "category":  "food",
+                         "image":  "/images/pdf/LIQ-FILL-12.jpg",
+                         "featured":  false,
+                         "variants":  2,
+                         "speedNum":  18,
+                         "speedLabel":  "10 – 18 times/min",
+                         "powerNum":  0.02,
+                         "powerLabel":  "20 W",
+                         "weightLabel":  "Stainless piston",
+                         "powerSupply":  "220V / 50Hz",
+                         "pouchType":  "Bottles \u0026 jars (50–1000 ml liquids \u0026 pastes)",
+                         "summary":  "Pneumatic stainless steel piston filler available in single-head and double-head configurations with ≤1% filling accuracy for viscous pastes and liquids.",
+                         "features":  [
+                                          "Single \u0026 double head options",
+                                          "50–100, 100–500 \u0026 100–1000 ml ranges",
+                                          "≤ 1% filling accuracy",
+                                          "0.4–0.6 MPa pneumatic drive"
+                                      ],
+                         "tags":  [
+                                      "1 \u0026 2 Head",
+                                      "50–1000 ml",
+                                      "≤1% accuracy"
+                                  ],
+                         "specHeaders":  [
+                                             "Model 1 \u0026 2 HEAD"
+                                         ],
+                         "specs":  [
+                                       [
+                                           "Model",
+                                           "1 \u0026 2 HEAD"
+                                       ],
+                                       [
+                                           "Voltage (V/Hz)",
+                                           "220V / 50Hz"
+                                       ],
+                                       [
+                                           "Power",
+                                           "20 W"
+                                       ],
+                                       [
+                                           "Air pressure",
+                                           "0.4 – 0.6 MPa"
+                                       ],
+                                       [
+                                           "Filling range",
+                                           "50–100, 100–500, 100–1000 ml"
+                                       ],
+                                       [
+                                           "Filling capacity",
+                                           "10 – 18 times/min"
+                                       ],
+                                       [
+                                           "Filling accuracy",
+                                           "≤ 1%"
+                                       ]
+                                   ]
+                     },
+                     {
+                         "id":  "MAG-PUMP-FILL",
+                         "model":  "D B2T2000IA / R1T100IA / CL1T2000IA-6000A",
+                         "name":  "Magnetic Pump Filling Machine",
+                         "category":  "food",
+                         "image":  "/images/pdf/MAG-PUMP-FILL.jpg",
+                         "featured":  false,
+                         "variants":  3,
+                         "speedNum":  18,
+                         "speedLabel":  "10 – 18 times/min",
+                         "powerNum":  0.5,
+                         "powerLabel":  "0.2 / 0.4 / 0.5 kW",
+                         "weightLabel":  "Digital desktop",
+                         "powerSupply":  "220V / 50Hz",
+                         "pouchType":  "Free-flowing liquids (1–500 ml dosing)",
+                         "summary":  "Digital magnetic gear pump liquid filler with programmable timer/volume panel and foot pedal control for clean, repeatable bottle dosing.",
+                         "features":  [
+                                          "Digital programmable dosing panel",
+                                          "Foot-pedal \u0026 auto cycle modes",
+                                          "0.2 / 0.4 / 0.5 kW options",
+                                          "Corrosion-resistant fluid path"
+                                      ],
+                         "tags":  [
+                                      "Magnetic pump",
+                                      "1–500 ml",
+                                      "Digital control"
+                                  ],
+                         "specHeaders":  [
+                                             "D B2T2000IA / R1T100IA / CL1T2000IA-6000A"
+                                         ],
+                         "specs":  [
+                                       [
+                                           "Models",
+                                           "D B2T2000IA / R1T100IA / CL1T2000IA-6000A"
+                                       ],
+                                       [
+                                           "Voltage (V/Hz)",
+                                           "220V / 50Hz"
+                                       ],
+                                       [
+                                           "Power",
+                                           "0.2 / 0.4 / 0.5 kW"
+                                       ],
+                                       [
+                                           "Filling range",
+                                           "2×5–500 / 1–200 / 5–500 ml"
+                                       ],
+                                       [
+                                           "Filling capacity",
+                                           "10 – 18 times/min"
+                                       ]
+                                   ]
+                     },
+                     {
+                         "id":  "CUP-SEALER",
+                         "model":  "MANUAL / SEMI / AUTO",
+                         "name":  "Cup Sealer",
+                         "category":  "shrink",
+                         "image":  "/images/pdf/CUP-SEALER.jpg",
+                         "featured":  false,
+                         "variants":  3,
+                         "speedNum":  3,
+                         "speedLabel":  "100 – 200 cups/hour",
+                         "powerNum":  0.36,
+                         "powerLabel":  "360 W",
+                         "weightLabel":  "Compact counter",
+                         "powerSupply":  "220V / 50Hz",
+                         "pouchType":  "Disposable beverage \u0026 food cups",
+                         "summary":  "Available in manual, semi-automatic, and automatic versions for sealing juice, dessert, dairy, and takeaway cups at up to 200 cups/hour.",
+                         "features":  [
+                                          "Manual, semi \u0026 auto versions",
+                                          "360 W compact heating head",
+                                          "100–200 cups/hour capacity",
+                                          "Film roll auto indexing"
+                                      ],
+                         "tags":  [
+                                      "360 W",
+                                      "100–200/hr",
+                                      "Manual/Semi/Auto"
+                                  ],
+                         "specHeaders":  [
+                                             "MANUAL / SEMI / AUTO"
+                                         ],
+                         "specs":  [
+                                       [
+                                           "Model",
+                                           "MANUAL / SEMI / AUTO"
+                                       ],
+                                       [
+                                           "Voltage (V/Hz)",
+                                           "220V / 50Hz"
+                                       ],
+                                       [
+                                           "Power",
+                                           "360 W"
+                                       ],
+                                       [
+                                           "Filling capacity",
+                                           "100 – 200 cups/hour"
+                                       ]
+                                   ]
+                     },
+                     {
+                         "id":  "HITACHI-IJP",
+                         "model":  "3 / 6 Line Printer",
+                         "name":  "Hitachi Ink Jet Printer",
+                         "category":  "cartoning",
+                         "image":  "/images/pdf/HITACHI-IJP.jpg",
+                         "featured":  false,
+                         "variants":  2,
+                         "speedNum":  null,
+                         "speedLabel":  "On-line \u0026 off-line",
+                         "powerNum":  null,
+                         "powerLabel":  "Continuous IJP",
+                         "weightLabel":  "Stainless enclosure",
+                         "powerSupply":  "220V / 50Hz",
+                         "pouchType":  "3 / 6 line industrial continuous inkjet coding",
+                         "summary":  "Made-in-Japan Hitachi continuous inkjet printer with LCD touch screen interface, low maintenance cost, and flexible on-line or off-line installation.",
+                         "features":  [
+                                          "3 / 6 line printing",
+                                          "LCD display touch screen",
+                                          "Low maintenance cost",
+                                          "On-line \u0026 off-line line integration"
+                                      ],
+                         "tags":  [
+                                      "Made in Japan",
+                                      "3/6 Line",
+                                      "Touch screen"
+                                  ],
+                         "specHeaders":  [
+                                             "Hitachi IJP"
+                                         ],
+                         "specs":  [
+                                       [
+                                           "Configuration",
+                                           "3 / 6 Line Printer"
+                                       ],
+                                       [
+                                           "Display",
+                                           "LCD Display Touch Screen"
+                                       ],
+                                       [
+                                           "Maintenance",
+                                           "Low maintain cost, maintenance-free design"
+                                       ],
+                                       [
+                                           "Installation",
+                                           "On-line \u0026 off-line packaging line"
+                                       ]
+                                   ]
+                     },
+                     {
+                         "id":  "TIJ-HANDHELD",
+                         "model":  "TIJ-HANDHELD",
+                         "name":  "Thermal Ink Jet Printer Hand Held",
+                         "category":  "cartoning",
+                         "image":  "/images/pdf/TIJ-HANDHELD.jpg",
+                         "featured":  false,
+                         "variants":  null,
+                         "speedNum":  76,
+                         "speedLabel":  "Max 76 m/min @ 300 dpi",
+                         "powerNum":  null,
+                         "powerLabel":  "Portable TIJ",
+                         "weightLabel":  "Handheld ABS body",
+                         "powerSupply":  "Rechargeable / TIJ",
+                         "pouchType":  "Text, logo, barcode, lot, date \u0026 expiry printing",
+                         "summary":  "Portable handheld thermal inkjet coder supporting 1.69–12.7 mm print heights, barcodes, logos, 100 stored messages, and CSV/Excel/Access database import.",
+                         "features":  [
+                                          "1.69–12.7 mm print height",
+                                          "100 message memory capacity",
+                                          "Excel, Access \u0026 CSV database import",
+                                          "Max 76 m/min at 300×300 dpi"
+                                      ],
+                         "tags":  [
+                                      "Handheld",
+                                      "300×300 dpi",
+                                      "Barcode/Date"
+                                  ],
+                         "specHeaders":  [
+                                             "TIJ Hand Held"
+                                         ],
+                         "specs":  [
+                                       [
+                                           "Printability",
+                                           "ABS Black"
+                                       ],
+                                       [
+                                           "Print content",
+                                           "Text, Logo, Barcode, Counter, Shift code, Box/lot, Date, Time, Expiry date, Custom String"
+                                       ],
+                                       [
+                                           "Max message length",
+                                           "~ 1.0 meter"
+                                       ],
+                                       [
+                                           "Message height",
+                                           "1.69 – 12.7 mm"
+                                       ],
+                                       [
+                                           "Message capacity",
+                                           "100 messages"
+                                       ],
+                                       [
+                                           "Database support",
+                                           "Excel, Access, CSV"
+                                       ],
+                                       [
+                                           "Max speed",
+                                           "76 m/min at 300×300 dpi"
+                                       ]
+                                   ]
+                     },
+                     {
+                         "id":  "TIJ-INLINE",
+                         "model":  "R1010",
+                         "name":  "Thermal Ink Jet Printer",
+                         "category":  "cartoning",
+                         "image":  "/images/pdf/TIJ-INLINE.jpg",
+                         "featured":  false,
+                         "variants":  null,
+                         "speedNum":  76,
+                         "speedLabel":  "Max 76 m/min @ 300 dpi",
+                         "powerNum":  null,
+                         "powerLabel":  "Inline TIJ",
+                         "weightLabel":  "Compact controller",
+                         "powerSupply":  "AC Adapter / Inline",
+                         "pouchType":  "Inline text, logo, barcode, date \u0026 expiry coding",
+                         "summary":  "Compact R1010 thermal inkjet coder engineered for continuous conveyor lines with 300×300 dpi resolution, 100-message storage, and Excel/CSV/Access import.",
+                         "features":  [
+                                          "Compact inline R1010 unit",
+                                          "1.69–12.7 mm print height",
+                                          "100 stored messages",
+                                          "76 m/min at 300×300 dpi"
+                                      ],
+                         "tags":  [
+                                      "R1010",
+                                      "300×300 dpi",
+                                      "Inline TIJ"
+                                  ],
+                         "specHeaders":  [
+                                             "R1010"
+                                         ],
+                         "specs":  [
+                                       [
+                                           "Model",
+                                           "R1010"
+                                       ],
+                                       [
+                                           "Printability",
+                                           "ABS Black"
+                                       ],
+                                       [
+                                           "Print content",
+                                           "Text, Logo, Barcode, Counter, Shift code, Box/lot, Date, Time, Expiry date, Custom String"
+                                       ],
+                                       [
+                                           "Max message length",
+                                           "~ 1.0 meter"
+                                       ],
+                                       [
+                                           "Message height",
+                                           "1.69 – 12.7 mm"
+                                       ],
+                                       [
+                                           "Message capacity",
+                                           "100 messages"
+                                       ],
+                                       [
+                                           "Database support",
+                                           "Excel, Access, CSV"
+                                       ],
+                                       [
+                                           "Max speed",
+                                           "76 m/min at 300×300 dpi"
+                                       ]
+                                   ]
+                     },
+                     {
+                         "id":  "BC-810-600",
+                         "model":  "BC 810 / BC 600",
+                         "name":  "Batch Coder Hot Ink Roller",
+                         "category":  "cartoning",
+                         "image":  "/images/pdf/BC-810-600.jpg",
+                         "featured":  false,
+                         "variants":  2,
+                         "speedNum":  100,
+                         "speedLabel":  "20 – 100 pcs/min",
+                         "powerNum":  0.23,
+                         "powerLabel":  "230 W",
+                         "weightLabel":  "Benchtop coder",
+                         "powerSupply":  "AC 220V / 50Hz",
+                         "pouchType":  "Pouches \u0026 labels (BC 810 / BC 600 sizes)",
+                         "summary":  "High-speed hot ink roller batch coder printing MRP, batch number, and dates at 20–100 pcs/min using crisp 2 mm and 3 mm brass letter sets.",
+                         "features":  [
+                                          "20–100 pcs/min printing speed",
+                                          "BC 810 \u0026 BC 600 pouch ranges",
+                                          "2 mm \u0026 3 mm brass letters",
+                                          "Hot ink roll cartridge"
+                                      ],
+                         "tags":  [
+                                      "BC 810 / 600",
+                                      "230 W",
+                                      "20–100/min"
+                                  ],
+                         "specHeaders":  [
+                                             "BC 810 / BC 600"
+                                         ],
+                         "specs":  [
+                                       [
+                                           "Models",
+                                           "BC 810 / BC 600"
+                                       ],
+                                       [
+                                           "Voltage (V/Hz)",
+                                           "AC 220V / 50Hz"
+                                       ],
+                                       [
+                                           "Power",
+                                           "230 W"
+                                       ],
+                                       [
+                                           "Printing speed",
+                                           "20 – 100 pcs/min"
+                                       ],
+                                       [
+                                           "Pouch size (BC 810)",
+                                           "L 60–600 × W 50–300 mm"
+                                       ],
+                                       [
+                                           "Pouch size (BC 600)",
+                                           "L 50–500 × W 30–190 mm"
+                                       ],
+                                       [
+                                           "Letter size",
+                                           "2, 3 mm Brass Letter"
+                                       ],
+                                       [
+                                           "Ink",
+                                           "Hot Ink Roll Cartridge"
+                                       ]
+                                   ]
+                     },
+                     {
+                         "id":  "HOT-INK-AUTO",
+                         "model":  "SK-1100A",
+                         "name":  "Hot Ink Coding (Automatic Packaging)",
+                         "category":  "cartoning",
+                         "image":  "/images/pdf/HOT-INK-AUTO.jpg",
+                         "featured":  false,
+                         "variants":  null,
+                         "speedNum":  300,
+                         "speedLabel":  "0 – 300 ppm",
+                         "powerNum":  null,
+                         "powerLabel":  "Film Driven",
+                         "weightLabel":  "Mountable head",
+                         "powerSupply":  "220V / 50Hz",
+                         "pouchType":  "1–5 line film-driven automatic pouch coding",
+                         "summary":  "Automatic packaging hot ink coding head with digital LED controller, 40 × 60 mm print area, and high-speed film-driven synchronization up to 300 ppm.",
+                         "features":  [
+                                          "0–300 ppm printing speed",
+                                          "1–5 lines, 40 × 60 mm print area",
+                                          "Film-driven operation",
+                                          "Digital LED temperature display"
+                                      ],
+                         "tags":  [
+                                      "0–300 ppm",
+                                      "1–5 lines",
+                                      "LED Display"
+                                  ],
+                         "specHeaders":  [
+                                             "Hot Ink Auto"
+                                         ],
+                         "specs":  [
+                                       [
+                                           "Print lines",
+                                           "1 – 5 lines"
+                                       ],
+                                       [
+                                           "Printing speed",
+                                           "0 – 300 ppm"
+                                       ],
+                                       [
+                                           "Printing area",
+                                           "40 × 60 mm"
+                                       ],
+                                       [
+                                           "Drive",
+                                           "Film Driven"
+                                       ],
+                                       [
+                                           "Display",
+                                           "LED display"
+                                       ]
+                                   ]
+                     },
+                     {
+                         "id":  "HP-241",
+                         "model":  "HP 241",
+                         "name":  "Ribbon Flow Pack Coding",
+                         "category":  "cartoning",
+                         "image":  "/images/pdf/HP-241.jpg",
+                         "featured":  false,
+                         "variants":  null,
+                         "speedNum":  300,
+                         "speedLabel":  "0 – 300 ppm",
+                         "powerNum":  0.23,
+                         "powerLabel":  "230 W",
+                         "weightLabel":  "Machine-mounted",
+                         "powerSupply":  "AC 220V / 50Hz",
+                         "pouchType":  "Automatic packaging machine hot foil ribbon coding",
+                         "summary":  "Motorized hot foil ribbon coder engineered for automatic flow-pack and VFFS machines, printing 1–4 lines cleanly at up to 300 ppm.",
+                         "features":  [
+                                          "1–4 line print area",
+                                          "0–300 ppm speed",
+                                          "3 / 4 mm brass letter types",
+                                          "Hot foil ribbon printing"
+                                      ],
+                         "tags":  [
+                                      "HP 241",
+                                      "230 W",
+                                      "0–300 ppm"
+                                  ],
+                         "specHeaders":  [
+                                             "HP 241"
+                                         ],
+                         "specs":  [
+                                       [
+                                           "Model",
+                                           "HP 241"
+                                       ],
+                                       [
+                                           "Voltage (V/Hz)",
+                                           "AC 220V / 50Hz"
+                                       ],
+                                       [
+                                           "Power",
+                                           "230 W"
+                                       ],
+                                       [
+                                           "Print area",
+                                           "1 – 4 lines"
+                                       ],
+                                       [
+                                           "Printing speed",
+                                           "0 – 300 ppm"
+                                       ],
+                                       [
+                                           "Letter size",
+                                           "3 / 4 mm Brass Letter"
+                                       ],
+                                       [
+                                           "Ink",
+                                           "Hot Foil Ribbon"
+                                       ]
+                                   ]
+                     },
+                     {
+                         "id":  "HP-241-B",
+                         "model":  "HP 241 B",
+                         "name":  "Motorised Manual Ribbon Coder",
+                         "category":  "cartoning",
+                         "image":  "/images/pdf/HP-241-B.jpg",
+                         "featured":  false,
+                         "variants":  null,
+                         "speedNum":  25,
+                         "speedLabel":  "10 – 25 pcs/min",
+                         "powerNum":  0.23,
+                         "powerLabel":  "230 W",
+                         "weightLabel":  "Foot-pedal bench",
+                         "powerSupply":  "AC 220V / 50Hz",
+                         "pouchType":  "Pouches, cartons \u0026 laminated labels (1–4 lines)",
+                         "summary":  "Foot-pedal actuated motorized ribbon coder ideal for small-to-medium batch date, MRP, and lot printing using crisp hot foil ribbons.",
+                         "features":  [
+                                          "Motorized foot-pedal operation",
+                                          "1–4 line brass letter holder",
+                                          "3 \u0026 4 mm letter size",
+                                          "10–25 pcs/min speed"
+                                      ],
+                         "tags":  [
+                                      "HP 241 B",
+                                      "230 W",
+                                      "Hot Foil"
+                                  ],
+                         "specHeaders":  [
+                                             "HP 241 B"
+                                         ],
+                         "specs":  [
+                                       [
+                                           "Model",
+                                           "HP 241 B"
+                                       ],
+                                       [
+                                           "Voltage (V/Hz)",
+                                           "AC 220V / 50Hz"
+                                       ],
+                                       [
+                                           "Power",
+                                           "230 W"
+                                       ],
+                                       [
+                                           "Letter size",
+                                           "3, 4 mm Brass Letter"
+                                       ],
+                                       [
+                                           "Printing size",
+                                           "1 – 4 lines"
+                                       ],
+                                       [
+                                           "Printing speed",
+                                           "10 – 25 pcs/min"
+                                       ],
+                                       [
+                                           "Ink",
+                                           "Hot Foil Ribbon"
+                                       ]
+                                   ]
+                     },
+                     {
+                         "id":  "HP-30",
+                         "model":  "D HP-30",
+                         "name":  "Manual Ribbon Coder",
+                         "category":  "cartoning",
+                         "image":  "/images/pdf/HP-30.jpg",
+                         "featured":  false,
+                         "variants":  null,
+                         "speedNum":  25,
+                         "speedLabel":  "10 – 25 pcs/min",
+                         "powerNum":  0.23,
+                         "powerLabel":  "230 W",
+                         "weightLabel":  "Tabletop lever",
+                         "powerSupply":  "AC 220V / 50Hz",
+                         "pouchType":  "1–4 line manual pouch \u0026 label hot foil coding",
+                         "summary":  "Compact lever-operated manual hot foil ribbon coder printing up to 4 lines × 15 characters on laminated films, pouches, paper labels, and thin boxes.",
+                         "features":  [
+                                          "1–4 lines (15 CH, 4 × 35 mm)",
+                                          "3 \u0026 4 mm brass letter types",
+                                          "10–25 pcs/min manual cycle",
+                                          "Clean dry hot foil ribbon"
+                                      ],
+                         "tags":  [
+                                      "D HP-30",
+                                      "230 W",
+                                      "Manual lever"
+                                  ],
+                         "specHeaders":  [
+                                             "D HP-30"
+                                         ],
+                         "specs":  [
+                                       [
+                                           "Model",
+                                           "D HP-30"
+                                       ],
+                                       [
+                                           "Voltage (V/Hz)",
+                                           "AC 220V / 50Hz"
+                                       ],
+                                       [
+                                           "Power",
+                                           "230 W"
+                                       ],
+                                       [
+                                           "Printing speed",
+                                           "10 – 25 pcs/min"
+                                       ],
+                                       [
+                                           "Printing size",
+                                           "1–4 line (15 CH, 4 × 35 mm)"
+                                       ],
+                                       [
+                                           "Brass letter size",
+                                           "3, 4 mm"
+                                       ],
+                                       [
+                                           "Ink",
+                                           "Hot Foil Ribbon"
+                                       ]
+                                   ]
+                     },
+                     {
+                         "id":  "NUMAX-CODER",
+                         "model":  "NUMAX-CODER",
+                         "name":  "Numax Coder / Handy Coder",
+                         "category":  "cartoning",
+                         "image":  "/images/pdf/NUMAX-CODER.jpg",
+                         "featured":  false,
+                         "variants":  null,
+                         "speedNum":  null,
+                         "speedLabel":  "Manual hand stamp",
+                         "powerNum":  null,
+                         "powerLabel":  "Non-electric",
+                         "weightLabel":  "Handheld kit",
+                         "powerSupply":  "Manual",
+                         "pouchType":  "Cartons, sacks \u0026 laminated packs (1–5 lines)",
+                         "summary":  "Versatile manual stamping and roller handy coders supporting grooved rubber type sets and both porous and non-porous ink cartridges.",
+                         "features":  [
+                                          "1–5 line printing size",
+                                          "2, 3, 4 mm letter options",
+                                          "Porous \u0026 non-porous cartridges",
+                                          "Sizes 1\", 3\", 5\", 7\" (W) × 8\", 10\" (L)"
+                                      ],
+                         "tags":  [
+                                      "Manual",
+                                      "1–5 lines",
+                                      "Porous/Non-porous"
+                                  ],
+                         "specHeaders":  [
+                                             "Numax / Handy Coder"
+                                         ],
+                         "specs":  [
+                                       [
+                                           "Printing size",
+                                           "1 – 5 lines"
+                                       ],
+                                       [
+                                           "Letter size",
+                                           "2, 3, 4 mm"
+                                       ],
+                                       [
+                                           "Ink",
+                                           "Non-Porous / Porous Cartridge"
+                                       ],
+                                       [
+                                           "Sizes",
+                                           "1\", 3\", 5\", 7\" (W) × 8\", 10\" (L)"
+                                       ],
+                                       [
+                                           "Type set",
+                                           "Rubber Grooved"
+                                       ]
+                                   ]
+                     },
+                     {
+                         "id":  "RD-Y70",
+                         "model":  "D RD-Y70",
+                         "name":  "Manual Pad Printing Machine",
+                         "category":  "cartoning",
+                         "image":  "/images/pdf/RD-Y70.jpg",
+                         "featured":  false,
+                         "variants":  null,
+                         "speedNum":  60,
+                         "speedLabel":  "0 – 60 pcs/min",
+                         "powerNum":  0.23,
+                         "powerLabel":  "230 W",
+                         "weightLabel":  "Benchtop unit",
+                         "powerSupply":  "AC 220V / 50Hz",
+                         "pouchType":  "Curved \u0026 flat caps, bottles, tubes \u0026 parts",
+                         "summary":  "Tabletop manual pad printing machine offering adjustable 0–300 mm printing height and an 85 × 175 mm plate mould for precise logo and date marking.",
+                         "features":  [
+                                          "0–60 pcs/min speed",
+                                          "0–300 mm printer height",
+                                          "85 × 175 mm print mould",
+                                          "230 W compact drive"
+                                      ],
+                         "tags":  [
+                                      "D RD-Y70",
+                                      "230 W",
+                                      "0–60/min"
+                                  ],
+                         "specHeaders":  [
+                                             "D RD-Y70"
+                                         ],
+                         "specs":  [
+                                       [
+                                           "Model",
+                                           "D RD-Y70"
+                                       ],
+                                       [
+                                           "Voltage (V/Hz)",
+                                           "AC 220V / 50Hz"
+                                       ],
+                                       [
+                                           "Power",
+                                           "230 W"
+                                       ],
+                                       [
+                                           "Printing speed",
+                                           "0 – 60 pcs/min"
+                                       ],
+                                       [
+                                           "Printer height",
+                                           "0 – 300 mm"
+                                       ],
+                                       [
+                                           "Print mould",
+                                           "85 × 175 mm"
+                                       ]
+                                   ]
+                     },
+                     {
+                         "id":  "DGY-F200-1000",
+                         "model":  "D GY-F200/F300/F500/F1000",
+                         "name":  "Handheld Induction Sealer",
+                         "category":  "shrink",
+                         "image":  "/images/pdf/DGY-F200-1000.jpg",
+                         "featured":  false,
+                         "variants":  4,
+                         "speedNum":  20,
+                         "speedLabel":  "5 – 20 pcs/min",
+                         "powerNum":  0.6,
+                         "powerLabel":  "600 W",
+                         "weightLabel":  "5 kg*",
+                         "powerSupply":  "AC 220V / 50Hz",
+                         "pouchType":  "Foil-lined bottle \u0026 jar caps (15–130 mm)",
+                         "summary":  "Lightweight 5 kg portable electromagnetic induction cap sealer creating tamper-evident airtight foil seals across bottle diameters from 15 mm to 130 mm.",
+                         "features":  [
+                                          "Four head sizes (15–130 mm dia.)",
+                                          "600 W digital induction generator",
+                                          "5–20 bottles/min speed",
+                                          "Compact 5 kg net weight"
+                                      ],
+                         "tags":  [
+                                      "600 W",
+                                      "15–130 mm",
+                                      "5 kg portable"
+                                  ],
+                         "specHeaders":  [
+                                             "D GY-F200/F300/F500/F1000"
+                                         ],
+                         "specs":  [
+                                       [
+                                           "Models",
+                                           "D GY-F200 / F300 / F500 / F1000"
+                                       ],
+                                       [
+                                           "Voltage (V/Hz)",
+                                           "AC 220V / 50Hz"
+                                       ],
+                                       [
+                                           "Power",
+                                           "600 W"
+                                       ],
+                                       [
+                                           "Sealing diameter",
+                                           "20–80 / 15–50 / 20–100 / 70–130 mm"
+                                       ],
+                                       [
+                                           "Speed",
+                                           "5 – 20 pcs/min"
+                                       ],
+                                       [
+                                           "Net weight",
+                                           "5 kg*"
+                                       ]
+                                   ]
+                     },
+                     {
+                         "id":  "LX-6000A",
+                         "model":  "D LX-6000A",
+                         "name":  "Continuous Induction Sealer Machine",
+                         "category":  "shrink",
+                         "image":  "/images/pdf/LX-6000A.jpg",
+                         "featured":  false,
+                         "variants":  null,
+                         "speedNum":  10,
+                         "speedLabel":  "0 – 10 m/min",
+                         "powerNum":  1.2,
+                         "powerLabel":  "1200 W",
+                         "weightLabel":  "45 kg",
+                         "powerSupply":  "220V / 50Hz",
+                         "pouchType":  "Bottles \u0026 jars (20–80 mm cap, 20–330 mm H)",
+                         "summary":  "Inline stainless steel continuous conveyor induction sealer delivering leak-proof foil sealing for bottles 20–330 mm tall at up to 10 m/min.",
+                         "features":  [
+                                          "1200 W air-cooled tunnel head",
+                                          "20–80 mm sealing diameter",
+                                          "20–330 mm bottle height range",
+                                          "Integrated belt conveyor"
+                                      ],
+                         "tags":  [
+                                      "1200 W",
+                                      "45 kg",
+                                      "20–80 mm cap"
+                                  ],
+                         "specHeaders":  [
+                                             "D LX-6000A"
+                                         ],
+                         "specs":  [
+                                       [
+                                           "Model",
+                                           "D LX-6000A"
+                                       ],
+                                       [
+                                           "Voltage (V/Hz)",
+                                           "220V / 50Hz"
+                                       ],
+                                       [
+                                           "Power",
+                                           "1200 W"
+                                       ],
+                                       [
+                                           "Seal diameter",
+                                           "20 – 80 mm"
+                                       ],
+                                       [
+                                           "Seal speed",
+                                           "0 – 10 m/min"
+                                       ],
+                                       [
+                                           "Bottle height",
+                                           "20 – 330 mm"
+                                       ],
+                                       [
+                                           "Dimensions (L × W × H)",
+                                           "1120 × 470 × 590 mm"
+                                       ],
+                                       [
+                                           "Weight",
+                                           "45 kg"
+                                       ]
+                                   ]
+                     },
+                     {
+                         "id":  "PNEU-CUP-FILLER",
+                         "model":  "PNEU-CUP-FILLER",
+                         "name":  "Pneumatic FFS Chute Machine — Cup Filler",
+                         "category":  "vertical",
+                         "image":  "/images/pdf/PNEU-CUP-FILLER.jpg",
+                         "featured":  false,
+                         "variants":  3,
+                         "speedNum":  50,
+                         "speedLabel":  "25 – 50 pkt/min",
+                         "powerNum":  null,
+                         "powerLabel":  "1/2 HP + 4×350 W",
+                         "weightLabel":  "750×750×3600 mm",
+                         "powerSupply":  "220V / 50Hz + 6 bar air",
+                         "pouchType":  "Solids, granules \u0026 powders (10–500g)",
+                         "summary":  "PLC-controlled chute-type volumetric cup filler VFFS machine for coffee, tea, spices, mustard, cumin, fenugreek, fennel, flour, and saunf pouches.",
+                         "features":  [
+                                          "LCD touch screen PLC control",
+                                          "Built-in self-fault diagnosis",
+                                          "10–50g, 50–200g, 250–500g models",
+                                          "Hot bar induction heating"
+                                      ],
+                         "tags":  [
+                                      "Cup Filler",
+                                      "25–50 pkt/min",
+                                      "PLC / Photo Cell"
+                                  ],
+                         "specHeaders":  [
+                                             "Cup Filler FFS"
+                                         ],
+                         "specs":  [
+                                       [
+                                           "Models available",
+                                           "10–50g, 50–200g, 250–500g"
+                                       ],
+                                       [
+                                           "Packaging speed",
+                                           "25 – 50 pkt/min"
+                                       ],
+                                       [
+                                           "Film width",
+                                           "60 – 380 mm*"
+                                       ],
+                                       [
+                                           "Film length",
+                                           "60 – 260 mm*"
+                                       ],
+                                       [
+                                           "Control",
+                                           "PLC / Photo Cell"
+                                       ],
+                                       [
+                                           "Operation",
+                                           "Pneumatic"
+                                       ],
+                                       [
+                                           "Heat system",
+                                           "Hot Bar Induction Heating"
+                                       ],
+                                       [
+                                           "Motor power",
+                                           "1/2 HP, 220V"
+                                       ],
+                                       [
+                                           "Heater load",
+                                           "350 W × 4 Nos."
+                                       ],
+                                       [
+                                           "Material loading",
+                                           "Manual, Screw Loader"
+                                       ],
+                                       [
+                                           "Compressor air req.",
+                                           "2 CFM at 6 bar pressure"
+                                       ],
+                                       [
+                                           "Dimensions (approx.)",
+                                           "750W × 750L × 3600H mm"
+                                       ]
+                                   ]
+                     },
+                     {
+                         "id":  "PNEU-AUGER-FILLER",
+                         "model":  "PNEU-AUGER-FILLER",
+                         "name":  "Pneumatic FFS Collar — Auger Filler",
+                         "category":  "vertical",
+                         "image":  "/images/pdf/PNEU-AUGER-FILLER.jpg",
+                         "featured":  false,
+                         "variants":  null,
+                         "speedNum":  50,
+                         "speedLabel":  "25 – 50 pkt/min",
+                         "powerNum":  null,
+                         "powerLabel":  "2 HP Servo + 4×350 W",
+                         "weightLabel":  "1800×1800×3600 mm",
+                         "powerSupply":  "220V / 50Hz + 6 bar air",
+                         "pouchType":  "Non-free-flowing powders (10g* – 2 kg*)",
+                         "summary":  "Collar-type servo auger filler VFFS packer engineered for non-free-flowing powders including spices, soup mixes, detergents, flour, cocoa, and ground spices.",
+                         "features":  [
+                                          "2 HP servo auger dosing*",
+                                          "PLC control with LCD",
+                                          "60–500 mm film width*",
+                                          "Hot bar induction heating"
+                                      ],
+                         "tags":  [
+                                      "Auger Filler",
+                                      "10g–2kg",
+                                      "2 HP Servo"
+                                  ],
+                         "specHeaders":  [
+                                             "Auger Filler FFS"
+                                         ],
+                         "specs":  [
+                                       [
+                                           "Models available",
+                                           "10g* – 2 kg*"
+                                       ],
+                                       [
+                                           "Packaging speed",
+                                           "25 – 50 pkt/min"
+                                       ],
+                                       [
+                                           "Film width",
+                                           "60 – 500 mm*"
+                                       ],
+                                       [
+                                           "Film length",
+                                           "60 – 300 mm*"
+                                       ],
+                                       [
+                                           "Control",
+                                           "PLC controlled with LCD"
+                                       ],
+                                       [
+                                           "Operation",
+                                           "Pneumatic"
+                                       ],
+                                       [
+                                           "Heat system",
+                                           "Hot Bar Induction Heating"
+                                       ],
+                                       [
+                                           "Servo motor",
+                                           "2 HP Servo*"
+                                       ],
+                                       [
+                                           "Gear motor",
+                                           "1 HP \u0026 1/2 HP"
+                                       ],
+                                       [
+                                           "Heater load",
+                                           "350 W × 4 Nos."
+                                       ],
+                                       [
+                                           "Compressor air req.",
+                                           "2 CFM at 6 bar pressure"
+                                       ],
+                                       [
+                                           "Dimensions (approx.)",
+                                           "1800W × 1800L × 3600H mm"
+                                       ]
+                                   ]
+                     },
+                     {
+                         "id":  "PNEU-CONV-FILLER",
+                         "model":  "PNEU-CONV-FILLER",
+                         "name":  "Pneumatic FFS Chute Machine — Manual Conveyor Filler",
+                         "category":  "vertical",
+                         "image":  "/images/pdf/PNEU-CONV-FILLER.jpg",
+                         "featured":  false,
+                         "variants":  null,
+                         "speedNum":  25,
+                         "speedLabel":  "10 – 25 pkt/min",
+                         "powerNum":  null,
+                         "powerLabel":  "1/2 HP + 4×350 W",
+                         "weightLabel":  "1800×1800×3600 mm",
+                         "powerSupply":  "220V / 50Hz + 6 bar air",
+                         "pouchType":  "Snacks, mixtures, chips, sweet balls \u0026 ground nuts",
+                         "summary":  "Manual-feed chute VFFS packaging machine with PLC/LCD control tailored for fragile snacks, mixtures, chips, sweet balls, and ground nuts.",
+                         "features":  [
+                                          "10g–250g pack range",
+                                          "Gentle manual conveyor loading",
+                                          "PLC controlled with LCD",
+                                          "Hot bar induction heating"
+                                      ],
+                         "tags":  [
+                                      "Conveyor Filler",
+                                      "10–25 pkt/min",
+                                      "Snacks \u0026 chips"
+                                  ],
+                         "specHeaders":  [
+                                             "Manual Conveyor FFS"
+                                         ],
+                         "specs":  [
+                                       [
+                                           "Models available",
+                                           "10g – 250g"
+                                       ],
+                                       [
+                                           "Packaging speed",
+                                           "10 – 25 pkt/min"
+                                       ],
+                                       [
+                                           "Film width",
+                                           "60 – 380 mm*"
+                                       ],
+                                       [
+                                           "Film length",
+                                           "60 – 260 mm*"
+                                       ],
+                                       [
+                                           "Control",
+                                           "PLC controlled with LCD"
+                                       ],
+                                       [
+                                           "Operation",
+                                           "Pneumatic"
+                                       ],
+                                       [
+                                           "Heat system",
+                                           "Hot Bar Induction Heating"
+                                       ],
+                                       [
+                                           "Motor power",
+                                           "1/2 HP, 220V"
+                                       ],
+                                       [
+                                           "Heater load",
+                                           "350 W × 4 Nos."
+                                       ],
+                                       [
+                                           "Material loading",
+                                           "Manual"
+                                       ],
+                                       [
+                                           "Compressor air req.",
+                                           "2 CFM at 6 bar pressure"
+                                       ],
+                                       [
+                                           "Dimensions (approx.)",
+                                           "1800W × 1800L × 3600H mm"
+                                       ]
+                                   ]
+                     },
+                     {
+                         "id":  "FLOW-RAP-PM",
+                         "model":  "FLOW-RAP-PM",
+                         "name":  "Flow Wrap Packaging Machine",
+                         "category":  "horizontal",
+                         "image":  "/images/pdf/FLOW-RAP-PM.jpg",
+                         "featured":  false,
+                         "variants":  null,
+                         "speedNum":  100,
+                         "speedLabel":  "25 – 100 pkt/min",
+                         "powerNum":  null,
+                         "powerLabel":  "2 HP AC Drive",
+                         "weightLabel":  "400 – 500 kg approx.",
+                         "powerSupply":  "220V / 1Ph / 50Hz",
+                         "pouchType":  "Syringes, cakes, soaps, bars, noodles \u0026 auto parts",
+                         "summary":  "Horizontal flow-wrap packaging machine with AC drive, PLC and PID temperature controllers for disposable syringes, cakes, ice cream bars, soaps, and noodles.",
+                         "features":  [
+                                          "2 HP AC drive",
+                                          "PLC + PID temperature controllers",
+                                          "25–100 pkt/min output",
+                                          "Gear system / automatic line change"
+                                      ],
+                         "tags":  [
+                                      "AC Drive",
+                                      "25–100/min",
+                                      "400–500 kg"
+                                  ],
+                         "specHeaders":  [
+                                             "Flow Wrap"
+                                         ],
+                         "specs":  [
+                                       [
+                                           "Drive",
+                                           "AC Drive"
+                                       ],
+                                       [
+                                           "Motor",
+                                           "2 HP, 220V Single Phase"
+                                       ],
+                                       [
+                                           "Controllers",
+                                           "P.I.D."
+                                       ],
+                                       [
+                                           "Control",
+                                           "PLC"
+                                       ],
+                                       [
+                                           "Packaging speed",
+                                           "25 – 100 pkt/min"
+                                       ],
+                                       [
+                                           "Line change",
+                                           "Gear System / Automatic"
+                                       ],
+                                       [
+                                           "Weighing",
+                                           "Number of Pieces Only"
+                                       ],
+                                       [
+                                           "Feeding",
+                                           "Single feeder in the machine"
+                                       ],
+                                       [
+                                           "Machine dimensions",
+                                           "3000L × 1200W × 1000H mm"
+                                       ],
+                                       [
+                                           "Weight",
+                                           "400 – 500 kg Approx."
+                                       ]
+                                   ]
+                     },
+                     {
+                         "id":  "SZ100-FULL-SERVO",
+                         "model":  "SZ100",
+                         "name":  "Horizontal Packaging Machine Full Servo (SZ100)",
+                         "category":  "horizontal",
+                         "image":  "/images/pdf/SZ100-FULL-SERVO.jpg",
+                         "featured":  false,
+                         "variants":  null,
+                         "speedNum":  250,
+                         "speedLabel":  "30 – 250 bags/min",
+                         "powerNum":  3.8,
+                         "powerLabel":  "3.8 kW",
+                         "weightLabel":  "360 kg",
+                         "powerSupply":  "1Ph 220V / 50Hz",
+                         "pouchType":  "Peanut candy, cakes, soaps, noodles \u0026 ice cream bars",
+                         "summary":  "Compact full-servo horizontal flow wrapper delivering up to 250 bags/min with PLC control and quick bag-length adjustments from 60 to 250 mm.",
+                         "features":  [
+                                          "Full-servo drive architecture",
+                                          "30–250 bags/min throughput",
+                                          "90–220 mm film width",
+                                          "PLC control with compact frame"
+                                      ],
+                         "tags":  [
+                                      "SZ100",
+                                      "Full Servo",
+                                      "250 bags/min"
+                                  ],
+                         "specHeaders":  [
+                                             "SZ100"
+                                         ],
+                         "specs":  [
+                                       [
+                                           "Model",
+                                           "SZ100"
+                                       ],
+                                       [
+                                           "Drive",
+                                           "Servo"
+                                       ],
+                                       [
+                                           "Power",
+                                           "3.8 kW"
+                                       ],
+                                       [
+                                           "Power supply",
+                                           "1Ph 220V / 50Hz"
+                                       ],
+                                       [
+                                           "Sealer",
+                                           "Small"
+                                       ],
+                                       [
+                                           "Control",
+                                           "PLC"
+                                       ],
+                                       [
+                                           "Feeding",
+                                           "Manual"
+                                       ],
+                                       [
+                                           "Packaging speed",
+                                           "30 – 250 bags/min"
+                                       ],
+                                       [
+                                           "Film width",
+                                           "90 – 220 mm"
+                                       ],
+                                       [
+                                           "Bag size",
+                                           "L 60–250, W 35–80, H 5–35 mm"
+                                       ],
+                                       [
+                                           "Machine dimensions",
+                                           "4000L × 930W × 1370H mm"
+                                       ],
+                                       [
+                                           "Weight",
+                                           "360 kg"
+                                       ]
+                                   ]
+                     },
+                     {
+                         "id":  "SMALL-SACHET-1HW",
+                         "model":  "SMALL-SACHET-1HW",
+                         "name":  "Small Sachets Filling Packing Machine",
+                         "category":  "cartoning",
+                         "image":  "/images/pdf/SMALL-SACHET-1HW.jpg",
+                         "featured":  false,
+                         "variants":  null,
+                         "speedNum":  10,
+                         "speedLabel":  "5 – 10 pkt/min",
+                         "powerNum":  0.5,
+                         "powerLabel":  "500 W",
+                         "weightLabel":  "55 kg approx.",
+                         "powerSupply":  "220V / 50Hz",
+                         "pouchType":  "Center / side seal laminated sachets (W 80 × L 150 mm)",
+                         "summary":  "Compact 55 kg single-head weigher sachet packer engineered for small laminated pouches with ±1% accuracy and simple hot-bar sealing.",
+                         "features":  [
+                                          "1 head weigher dosing",
+                                          "Center / side seal pouch format",
+                                          "±1% packing accuracy",
+                                          "Compact 55 kg footprint"
+                                      ],
+                         "tags":  [
+                                      "500 W",
+                                      "55 kg",
+                                      "1-Head Weigher"
+                                  ],
+                         "specHeaders":  [
+                                             "Small Sachet"
+                                         ],
+                         "specs":  [
+                                       [
+                                           "Packaging material",
+                                           "Laminated Film"
+                                       ],
+                                       [
+                                           "Weighing",
+                                           "1 Head Weigher"
+                                       ],
+                                       [
+                                           "Roll width",
+                                           "200 mm (Bag W 80 × L 150 mm)"
+                                       ],
+                                       [
+                                           "Sealing type",
+                                           "Hot Bar"
+                                       ],
+                                       [
+                                           "Pouch type",
+                                           "Center / Side Seal Pouch"
+                                       ],
+                                       [
+                                           "Motor power",
+                                           "0.25 HP, 220V"
+                                       ],
+                                       [
+                                           "Power",
+                                           "500 W"
+                                       ],
+                                       [
+                                           "Weight",
+                                           "55 kg (Approx.)"
+                                       ],
+                                       [
+                                           "Dimensions",
+                                           "430W × 140L × 510H mm"
+                                       ],
+                                       [
+                                           "Packaging speed",
+                                           "5 – 10 pkt/min"
+                                       ],
+                                       [
+                                           "Accuracy",
+                                           "±1%"
+                                       ]
+                                   ]
                      }
                  ],
     "workflow":  [

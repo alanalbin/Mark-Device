@@ -35,6 +35,7 @@ function md_get_db(array $config): PDO {
     md_ensure_schema($pdo);
     if (!empty($config['AUTO_SEED'])) {
         md_seed_if_empty($pdo);
+        md_sync_brochure_28_once($pdo);
     }
 
     return $pdo;
@@ -129,6 +130,12 @@ function md_ensure_schema(PDO $pdo): void {
             status VARCHAR(32) NOT NULL DEFAULT 'new',
             created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
             INDEX idx_quotes_status (status)
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
+    ");
+
+    $pdo->exec("
+        CREATE TABLE IF NOT EXISTS catalog_migrations (
+            id VARCHAR(120) PRIMARY KEY
         ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
     ");
 }
@@ -256,5 +263,91 @@ function md_seed_if_empty(PDO $pdo): void {
             $pdo->rollBack();
         }
         md_json_response(500, ['detail' => 'Seed failed: ' . $e->getMessage()]);
+    }
+}
+
+/**
+ * Insert-only one-time migration appending the 28 brochure machines (95 -> 123) at the end.
+ * Never modifies or deletes any existing machines, admin edits, is_hidden, or is_latest flags.
+ */
+function md_sync_brochure_28_once(PDO $pdo): void {
+    $migrationKey = 'mark-device-brochure-28-append';
+    $check = $pdo->prepare("SELECT 1 FROM catalog_migrations WHERE id = ?");
+    $check->execute([$migrationKey]);
+    if ($check->fetchColumn()) {
+        return;
+    }
+
+    $seedPath = __DIR__ . '/catalog_seed.json';
+    if (!is_file($seedPath)) {
+        return;
+    }
+
+    $raw = file_get_contents($seedPath);
+    if ($raw === false) {
+        return;
+    }
+    $raw = preg_replace('/^\xEF\xBB\xBF/', '', $raw);
+    $payload = json_decode($raw, true);
+    if (!is_array($payload) || empty($payload['machines'])) {
+        return;
+    }
+
+    $maxOrder = (int)$pdo->query("SELECT COALESCE(MAX(sort_order), -1) FROM machines")->fetchColumn();
+    $nextOrder = $maxOrder + 1;
+
+    $pdo->beginTransaction();
+    try {
+        $existsStmt = $pdo->prepare("SELECT 1 FROM machines WHERE id = ?");
+        $insStmt = $pdo->prepare("
+            INSERT IGNORE INTO machines (
+                id, model, name, category_id, image_url, featured, is_hidden, is_latest,
+                variants, speed_num, speed_label, power_num, power_label, weight_label,
+                power_supply, pouch_type, summary, features, tags, spec_headers, specs, sort_order
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        ");
+
+        foreach ($payload['machines'] as $m) {
+            $id = (string)$m['id'];
+            $existsStmt->execute([$id]);
+            if ($existsStmt->fetchColumn()) {
+                continue;
+            }
+            $insStmt->execute([
+                $id,
+                (string)$m['model'],
+                (string)$m['name'],
+                (string)$m['category'],
+                (string)($m['image'] ?? ''),
+                !empty($m['featured']) ? 1 : 0,
+                0,
+                0,
+                isset($m['variants']) && $m['variants'] !== null ? (int)$m['variants'] : null,
+                isset($m['speedNum']) && $m['speedNum'] !== null ? (float)$m['speedNum'] : null,
+                (string)($m['speedLabel'] ?? ''),
+                isset($m['powerNum']) && $m['powerNum'] !== null ? (float)$m['powerNum'] : null,
+                (string)($m['powerLabel'] ?? ''),
+                (string)($m['weightLabel'] ?? ''),
+                (string)($m['powerSupply'] ?? ''),
+                (string)($m['pouchType'] ?? ''),
+                (string)($m['summary'] ?? ''),
+                json_encode($m['features'] ?? [], JSON_UNESCAPED_UNICODE),
+                json_encode($m['tags'] ?? [], JSON_UNESCAPED_UNICODE),
+                json_encode($m['specHeaders'] ?? [], JSON_UNESCAPED_UNICODE),
+                json_encode($m['specs'] ?? [], JSON_UNESCAPED_UNICODE),
+                $nextOrder,
+            ]);
+            $nextOrder++;
+        }
+
+        $mark = $pdo->prepare("INSERT IGNORE INTO catalog_migrations (id) VALUES (?)");
+        $mark->execute([$migrationKey]);
+        $pdo->commit();
+    } catch (Throwable $e) {
+        if ($pdo->inTransaction()) {
+            $pdo->rollBack();
+        }
+        // Do not block API requests if migration fails transiently
+        error_log('[markdevice] md_sync_brochure_28_once failed: ' . $e->getMessage());
     }
 }
