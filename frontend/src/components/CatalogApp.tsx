@@ -257,9 +257,9 @@ export default function CatalogApp({ initialData, dataSource }: CatalogAppProps)
 
           <nav className="hidden items-center gap-1 md:flex" aria-label="Primary">
             {[
+              ["Packing Line", "#workflow"],
               ["Categories", "#categories"],
               ["Machines", "#catalog"],
-              ["Packing Line", "#workflow"],
               ["Solutions", "#solutions"],
               ["Contact", "#contact"]
             ].map(([label, href]) => (
@@ -321,9 +321,9 @@ export default function CatalogApp({ initialData, dataSource }: CatalogAppProps)
           <div className="border-b border-white/10 bg-[#0b1020]/95 px-5 pb-5 pt-2 shadow-2xl backdrop-blur-2xl md:hidden">
             <div className="flex flex-col gap-1">
               {[
+                ["7-Step Packing Line", "#workflow"],
                 ["Categories", "#categories"],
                 ["All Machines", "#catalog"],
-                ["7-Step Packing Line", "#workflow"],
                 ["Solutions", "#solutions"],
                 ["About & Contact", "#contact"],
                 ["Admin Login", "/admin"]
@@ -377,6 +377,93 @@ export default function CatalogApp({ initialData, dataSource }: CatalogAppProps)
             else showToast(`${modelId} is currently hidden or unavailable in the catalog`);
           }}
         />
+
+        {/* ============================ 7-STEP WORKFLOW ============================ */}
+        <section id="workflow" className="bg-[#070b14]/35 py-20 text-white">
+          <div className="mx-auto max-w-[1320px] px-5">
+            <div className="mb-9 flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
+              <div>
+                <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-blue-400">
+                  <span className="h-0.5 w-4 bg-blue-400" /> Turnkey Integration
+                </span>
+                <h2 className="heading-accent mt-2 font-display text-3xl font-bold tracking-tight">
+                  One-Stop 7-Step Automatic Packing Line
+                </h2>
+              </div>
+              <p className="max-w-md text-sm text-slate-300">
+                Click any station below to explore how Mark Device synchronizes primary wrapping, sorting,
+                cartoning, case packing, sealing, and palletizing.
+              </p>
+            </div>
+
+            <div className="mb-6 grid grid-cols-2 gap-2.5 sm:grid-cols-4 lg:grid-cols-7">
+              {catalogData.workflow.map((w) => {
+                const active = w.step === activeStep;
+                return (
+                  <button
+                    key={w.step}
+                    type="button"
+                    onClick={() => setActiveStep(w.step)}
+                    className={`rounded-2xl border p-3.5 text-left backdrop-blur-xl transition duration-200 hover:-translate-y-1 ${
+                      active
+                        ? "border-blue-400/75 bg-gradient-to-b from-blue-600/30 to-slate-900/65 shadow-lg"
+                        : "border-white/10 bg-slate-900/45 hover:border-blue-400/45"
+                    }`}
+                  >
+                    <span
+                      className={`mb-2.5 inline-flex h-6 w-6 items-center justify-center rounded-full font-mono text-xs font-bold ${
+                        active ? "bg-blue-500 text-white" : "bg-white/10 text-white"
+                      }`}
+                    >
+                      {w.step}
+                    </span>
+                    <span className="block font-mono text-[11px] text-blue-300">{w.code}</span>
+                    <span className="mt-0.5 block text-xs font-bold leading-snug text-white">{w.title}</span>
+                  </button>
+                );
+              })}
+            </div>
+
+            <div
+              key={activeWorkflow.step}
+              className="workflow-glide grid items-center gap-8 rounded-3xl border border-white/15 bg-slate-900/55 p-5 backdrop-blur-2xl sm:p-7 lg:grid-cols-[1.1fr_0.9fr]"
+            >
+              <div className="machine-studio-bg aspect-[16/10] overflow-hidden rounded-2xl p-4">
+                <img
+                  src={resolveImageUrl(activeWorkflow.image)}
+                  alt={activeWorkflow.title}
+                  className="machine-studio-img h-full w-full object-contain"
+                />
+              </div>
+              <div>
+                <span className="text-xs font-bold uppercase tracking-widest text-blue-400">
+                  Stage {activeWorkflow.step} of 7 · {activeWorkflow.code}
+                </span>
+                <h3 className="mt-2 font-display text-2xl font-extrabold text-white">
+                  {activeWorkflow.title}
+                </h3>
+                <p className="mt-3 text-sm leading-relaxed text-slate-300">{activeWorkflow.desc}</p>
+                <div className="my-5 flex flex-wrap gap-2">
+                  {activeWorkflow.specs.map((sp) => (
+                    <span
+                      key={sp}
+                      className="rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-xs text-slate-100"
+                    >
+                      {sp}
+                    </span>
+                  ))}
+                </div>
+                <button
+                  type="button"
+                  onClick={() => jumpToCategory(activeWorkflow.category)}
+                  className="h-9 rounded-md bg-white px-4 text-xs font-bold text-md-dark transition hover:bg-blue-50"
+                >
+                  Browse Matching Machines
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
 
         {/* ============================ CATEGORIES ============================ */}
         <section id="categories" className="bg-[#070b14]/35 py-20">
@@ -782,93 +869,6 @@ export default function CatalogApp({ initialData, dataSource }: CatalogAppProps)
                 })}
               </div>
             )}
-          </div>
-        </section>
-
-        {/* ============================ 7-STEP WORKFLOW ============================ */}
-        <section id="workflow" className="bg-[#070b14]/40 py-20 text-white">
-          <div className="mx-auto max-w-[1320px] px-5">
-            <div className="mb-9 flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
-              <div>
-                <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-blue-400">
-                  <span className="h-0.5 w-4 bg-blue-400" /> Turnkey Integration
-                </span>
-                <h2 className="heading-accent mt-2 font-display text-3xl font-bold tracking-tight">
-                  One-Stop 7-Step Automatic Packing Line
-                </h2>
-              </div>
-              <p className="max-w-md text-sm text-slate-300">
-                Click any station below to explore how Mark Device synchronizes primary wrapping, sorting,
-                cartoning, case packing, sealing, and palletizing.
-              </p>
-            </div>
-
-            <div className="mb-6 grid grid-cols-2 gap-2.5 sm:grid-cols-4 lg:grid-cols-7">
-              {catalogData.workflow.map((w) => {
-                const active = w.step === activeStep;
-                return (
-                  <button
-                    key={w.step}
-                    type="button"
-                    onClick={() => setActiveStep(w.step)}
-                    className={`rounded-2xl border p-3.5 text-left backdrop-blur-xl transition duration-200 hover:-translate-y-1 ${
-                      active
-                        ? "border-blue-400/75 bg-gradient-to-b from-blue-600/30 to-slate-900/65 shadow-lg"
-                        : "border-white/10 bg-slate-900/45 hover:border-blue-400/45"
-                    }`}
-                  >
-                    <span
-                      className={`mb-2.5 inline-flex h-6 w-6 items-center justify-center rounded-full font-mono text-xs font-bold ${
-                        active ? "bg-blue-500 text-white" : "bg-white/10 text-white"
-                      }`}
-                    >
-                      {w.step}
-                    </span>
-                    <span className="block font-mono text-[11px] text-blue-300">{w.code}</span>
-                    <span className="mt-0.5 block text-xs font-bold leading-snug text-white">{w.title}</span>
-                  </button>
-                );
-              })}
-            </div>
-
-            <div
-              key={activeWorkflow.step}
-              className="workflow-glide grid items-center gap-8 rounded-3xl border border-white/15 bg-slate-900/55 p-5 backdrop-blur-2xl sm:p-7 lg:grid-cols-[1.1fr_0.9fr]"
-            >
-              <div className="machine-studio-bg aspect-[16/10] overflow-hidden rounded-2xl p-4">
-                <img
-                  src={resolveImageUrl(activeWorkflow.image)}
-                  alt={activeWorkflow.title}
-                  className="machine-studio-img h-full w-full object-contain"
-                />
-              </div>
-              <div>
-                <span className="text-xs font-bold uppercase tracking-widest text-blue-400">
-                  Stage {activeWorkflow.step} of 7 · {activeWorkflow.code}
-                </span>
-                <h3 className="mt-2 font-display text-2xl font-extrabold text-white">
-                  {activeWorkflow.title}
-                </h3>
-                <p className="mt-3 text-sm leading-relaxed text-slate-300">{activeWorkflow.desc}</p>
-                <div className="my-5 flex flex-wrap gap-2">
-                  {activeWorkflow.specs.map((sp) => (
-                    <span
-                      key={sp}
-                      className="rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-xs text-slate-100"
-                    >
-                      {sp}
-                    </span>
-                  ))}
-                </div>
-                <button
-                  type="button"
-                  onClick={() => jumpToCategory(activeWorkflow.category)}
-                  className="h-9 rounded-md bg-white px-4 text-xs font-bold text-md-dark transition hover:bg-blue-50"
-                >
-                  Browse Matching Machines
-                </button>
-              </div>
-            </div>
           </div>
         </section>
 
