@@ -14,7 +14,11 @@ const VERTEX_SHADER = `
 // Domain-warped FBM Fluid Smoke shader using the user's exact palette
 // (#0b1020 base, #475569 slate shadow, #94a3b8 silver mist, subtle #3b82f6 sapphire depth)
 const FRAGMENT_SHADER = `
-  precision highp float;
+  #ifdef GL_FRAGMENT_PRECISION_HIGH
+    precision highp float;
+  #else
+    precision mediump float;
+  #endif
   varying vec2 v_uv;
   uniform vec2 u_res;
   uniform float u_time;
@@ -84,20 +88,20 @@ const FRAGMENT_SHADER = `
     vec3 silver = vec3(0.580, 0.639, 0.722);    // #94a3b8
     vec3 sapphire = vec3(0.145, 0.388, 0.922);  // #2563eb
 
-    float veil = smoothstep(0.18, 0.92, f);
-    float crest = smoothstep(0.45, 0.95, length(q) * 0.85 + r.x * 0.45);
-    float sheen = smoothstep(0.52, 0.98, f + r.y * 0.22);
+    float veil = smoothstep(0.16, 0.90, f);
+    float crest = smoothstep(0.42, 0.94, length(q) * 0.88 + r.x * 0.48);
+    float sheen = smoothstep(0.48, 0.96, f + r.y * 0.25);
 
     vec3 col = mix(bg, slateDeep, veil);
-    col = mix(col, slateMid, clamp(veil * 0.95 + crest * 0.4, 0.0, 1.0));
-    col = mix(col, silver, sheen * 0.68);
+    col = mix(col, slateMid, clamp(veil * 0.98 + crest * 0.46, 0.0, 1.0));
+    col = mix(col, silver, sheen * 0.76);
 
     // Subtle cool sapphire atmospheric rim near cursor & central crests
-    col += sapphire * (swirl * 0.18 + sheen * 0.09);
+    col += sapphire * (swirl * 0.22 + sheen * 0.11);
 
     // Gentle vignette so edges stay rich and deep while smoke reads unmistakably
-    float vig = 1.0 - smoothstep(0.55, 1.45, length((v_uv - 0.5) * vec2(1.15, 1.05)));
-    col = mix(bg * 0.75, col, 0.62 + 0.38 * vig);
+    float vig = 1.0 - smoothstep(0.58, 1.48, length((v_uv - 0.5) * vec2(1.12, 1.02)));
+    col = mix(bg * 0.78, col, 0.68 + 0.32 * vig);
 
     gl_FragColor = vec4(col, 1.0);
   }
@@ -126,15 +130,9 @@ export default function Scene3D() {
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
 
-    // On mobile / touch devices, use the lightweight GPU-accelerated CSS fluid-smoke fallback
-    // so scrolling stays buttery-smooth with zero battery or shader lag.
     const isMobileLike =
       window.innerWidth < 768 ||
       window.matchMedia?.("(pointer: coarse)").matches;
-    if (isMobileLike) {
-      setFallback(true);
-      return () => window.removeEventListener("scroll", onScroll);
-    }
 
     const canvas = canvasRef.current;
     if (!canvas) {
@@ -200,12 +198,22 @@ export default function Scene3D() {
 
     const mouse = { x: 0.5, y: 0.5, tx: 0.5, ty: 0.5 };
     const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    let lastW = 0;
+    let lastH = 0;
 
-    const resize = () => {
-      // Cap DPR at 1.0 so the fluid smoke stays ultra-smooth even on 4K displays
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.0);
-      const w = Math.max(1, Math.floor(window.innerWidth * dpr));
-      const h = Math.max(1, Math.floor(window.innerHeight * dpr));
+    const resize = (force = false) => {
+      const vw = Math.max(1, window.innerWidth);
+      const vh = Math.max(1, window.innerHeight);
+      // Skip tiny mobile address-bar height jitters so scrolling never flickers
+      if (!force && isMobileLike && Math.abs(vw - lastW) < 4 && Math.abs(vh - lastH) < 140) {
+        return;
+      }
+      lastW = vw;
+      lastH = vh;
+      // Mobile runs the EXACT same fluid smoke at a silky soft 0.42x GPU scale (zero lag, zero battery spike)
+      const scale = isMobileLike ? 0.42 : Math.min(window.devicePixelRatio || 1, 1.0);
+      const w = Math.max(1, Math.floor(vw * scale));
+      const h = Math.max(1, Math.floor(vh * scale));
       canvas.width = w;
       canvas.height = h;
       gl.viewport(0, 0, w, h);
@@ -217,17 +225,37 @@ export default function Scene3D() {
       mouse.ty = 1.0 - e.clientY / Math.max(1, window.innerHeight);
     };
 
-    resize();
-    window.addEventListener("resize", resize, { passive: true });
+    const onTouchMove = (e: TouchEvent) => {
+      const t = e.touches[0];
+      if (!t) return;
+      mouse.tx = t.clientX / Math.max(1, window.innerWidth);
+      mouse.ty = 1.0 - t.clientY / Math.max(1, window.innerHeight);
+    };
+
+    const onResize = () => resize(false);
+
+    resize(true);
+    window.addEventListener("resize", onResize, { passive: true });
     window.addEventListener("pointermove", onPointerMove, { passive: true });
+    window.addEventListener("touchmove", onTouchMove, { passive: true });
 
     let rafId = 0;
     const start = performance.now();
+    let lastDraw = 0;
+    // Throttle mobile shader updates to ~26 fps so touch scroll stays locked 60fps
+    const minFrameMs = isMobileLike ? 38 : 0;
 
     const draw = (now: number) => {
-      const elapsed = reduced ? 12.0 : (now - start) * 0.001 + 8.0;
-      mouse.x += (mouse.tx - mouse.x) * 0.04;
-      mouse.y += (mouse.ty - mouse.y) * 0.04;
+      if (minFrameMs > 0 && now - lastDraw < minFrameMs && !reduced) {
+        rafId = requestAnimationFrame(draw);
+        return;
+      }
+      lastDraw = now;
+      // Slightly livelier drift speed on mobile so motion reads immediately on small screens
+      const speedMult = isMobileLike ? 1.45 : 1.0;
+      const elapsed = reduced ? 12.0 : ((now - start) * 0.001 * speedMult) + 8.0;
+      mouse.x += (mouse.tx - mouse.x) * 0.05;
+      mouse.y += (mouse.ty - mouse.y) * 0.05;
 
       gl.uniform1f(uTime, elapsed);
       gl.uniform2f(uMouse, mouse.x, mouse.y);
@@ -243,9 +271,10 @@ export default function Scene3D() {
 
     return () => {
       cancelAnimationFrame(rafId);
-      window.removeEventListener("resize", resize);
+      window.removeEventListener("resize", onResize);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("pointermove", onPointerMove);
+      window.removeEventListener("touchmove", onTouchMove);
       gl.deleteBuffer(buf);
       gl.deleteProgram(program);
       gl.deleteShader(vs);

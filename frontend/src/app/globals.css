@@ -23,19 +23,20 @@ body {
   z-index: 0;
   pointer-events: none;
   background: #0b1020;
+  transform: translateZ(0);
 }
 
-/* Ultra-lightweight Zero-Blur Animated CSS Fluid Smoke (60fps on ALL mobile & desktop!) */
+/* Zero-Blur Animated CSS Fluid Smoke Fallback (used only if WebGL is unavailable) */
 @keyframes fluidDriftA {
-  0% { transform: translate3d(-4%, -3%, 0); }
-  50% { transform: translate3d(4%, 3%, 0); }
-  100% { transform: translate3d(-4%, -3%, 0); }
+  0% { transform: translate3d(-10%, -8%, 0) scale(1.0); }
+  50% { transform: translate3d(10%, 8%, 0) scale(1.12); }
+  100% { transform: translate3d(-10%, -8%, 0) scale(1.0); }
 }
 
 @keyframes fluidDriftB {
-  0% { transform: translate3d(3%, 4%, 0); }
-  50% { transform: translate3d(-4%, -3%, 0); }
-  100% { transform: translate3d(3%, 4%, 0); }
+  0% { transform: translate3d(9%, 10%, 0) scale(1.08); }
+  50% { transform: translate3d(-9%, -7%, 0) scale(0.96); }
+  100% { transform: translate3d(9%, 10%, 0) scale(1.08); }
 }
 
 .fluid-smoke-fallback {
@@ -45,8 +46,8 @@ body {
   pointer-events: none;
   overflow: hidden;
   background:
-    radial-gradient(ellipse 90% 65% at 20% 25%, rgba(71, 85, 105, 0.42) 0%, transparent 65%),
-    radial-gradient(ellipse 80% 60% at 80% 70%, rgba(59, 130, 246, 0.22) 0%, transparent 65%),
+    radial-gradient(ellipse 95% 70% at 22% 28%, rgba(71, 85, 105, 0.56) 0%, transparent 66%),
+    radial-gradient(ellipse 85% 65% at 78% 68%, rgba(59, 130, 246, 0.28) 0%, transparent 66%),
     #0b1020;
 }
 
@@ -54,23 +55,23 @@ body {
 .fluid-smoke-fallback::after {
   content: "";
   position: absolute;
-  inset: -12%;
-  opacity: 0.78;
+  inset: -18%;
+  opacity: 0.92;
   will-change: transform;
 }
 
 .fluid-smoke-fallback::before {
   background:
-    radial-gradient(ellipse 52% 44% at 30% 38%, rgba(148, 163, 184, 0.30) 0%, transparent 68%),
-    radial-gradient(ellipse 46% 50% at 72% 62%, rgba(71, 85, 105, 0.42) 0%, transparent 66%);
-  animation: fluidDriftA 22s ease-in-out infinite;
+    radial-gradient(ellipse 56% 46% at 32% 36%, rgba(148, 163, 184, 0.46) 0%, transparent 66%),
+    radial-gradient(ellipse 50% 52% at 70% 62%, rgba(71, 85, 105, 0.58) 0%, transparent 64%);
+  animation: fluidDriftA 11s ease-in-out infinite;
 }
 
 .fluid-smoke-fallback::after {
   background:
-    radial-gradient(ellipse 54% 40% at 68% 30%, rgba(59, 130, 246, 0.18) 0%, transparent 68%),
-    radial-gradient(ellipse 48% 48% at 28% 76%, rgba(100, 116, 139, 0.34) 0%, transparent 68%);
-  animation: fluidDriftB 28s ease-in-out infinite;
+    radial-gradient(ellipse 58% 42% at 66% 32%, rgba(59, 130, 246, 0.26) 0%, transparent 66%),
+    radial-gradient(ellipse 50% 50% at 26% 74%, rgba(148, 163, 184, 0.38) 0%, transparent 66%);
+  animation: fluidDriftB 14s ease-in-out infinite;
 }
 
 /* Liquid Sapphire -> Silver Top Scroll Progress Rail */

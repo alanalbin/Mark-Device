@@ -164,7 +164,7 @@ export default function AppleShowcase({ machines, onSelectModel }: AppleShowcase
       {/* ==================== MOBILE SHOWCASE (ZERO SCROLL LAG, CALM TABS) ==================== */}
       <section
         aria-label="Flagship Machine Showcase"
-        className="relative z-10 bg-[#070b14]/50 px-4 py-14 text-white md:hidden"
+        className="relative z-10 bg-[#070b14]/25 px-4 py-14 text-white md:hidden"
       >
         <div className="mx-auto max-w-xl">
           {/* Chapter Selector Pills */}

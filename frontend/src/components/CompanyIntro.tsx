@@ -64,7 +64,7 @@ export default function CompanyIntro({
     <section
       id="about"
       aria-label="About Mark Device"
-      className="relative z-10 bg-[#070b14]/38 py-8 text-white sm:py-10 lg:flex lg:min-h-[calc(100svh-72px)] lg:flex-col lg:justify-between lg:py-7"
+      className="relative z-10 bg-[#070b14]/20 py-8 text-white sm:py-10 lg:flex lg:min-h-[calc(100svh-72px)] lg:flex-col lg:justify-between lg:py-7"
     >
       <div className="mx-auto flex w-full max-w-[1320px] flex-1 flex-col justify-between px-4 sm:px-6">
         {/* Top Architectural Metadata Bar */}
