@@ -1,6 +1,5 @@
 "use client";
 
-import type React from "react";
 import { ArrowRight, ArrowUpRight, Check, Globe, Layers, ShieldCheck, Wrench } from "lucide-react";
 import type { Machine } from "@/lib/types";
 import { resolveImageUrl } from "@/lib/api";
@@ -13,38 +12,6 @@ interface CompanyIntroProps {
   onSelectCategory?: (catId: string) => void;
   onInspectMachine?: (machine: Machine) => void;
 }
-
-const CAPABILITIES: {
-  key: string;
-  icon: React.ReactNode;
-  title: string;
-  desc: string;
-}[] = [
-  {
-    key: "turnkey",
-    icon: <Layers className="h-4 w-4" />,
-    title: "Complete Turnkey Lines",
-    desc: "Primary wrapping, weighing, coding, cartoning, case packing & palletizing."
-  },
-  {
-    key: "import-export",
-    icon: <Globe className="h-4 w-4" />,
-    title: "Import & Export Specialist",
-    desc: "Global sourcing of precision automatic packaging & food processing machinery."
-  },
-  {
-    key: "hygiene",
-    icon: <ShieldCheck className="h-4 w-4" />,
-    title: "Food-Grade Build",
-    desc: "Stainless steel hygiene standards engineered for long-shift reliability."
-  },
-  {
-    key: "support",
-    icon: <Wrench className="h-4 w-4" />,
-    title: "End-to-End Support",
-    desc: "Line configuration, installation guidance, commissioning & spares support."
-  }
-];
 
 export default function CompanyIntro({
   totalMachines,
@@ -162,22 +129,42 @@ export default function CompanyIntro({
 
             {/* 4 Key Company Strengths */}
             <div className="headline-reveal-d2 mt-6 grid gap-3 sm:grid-cols-2">
-              {CAPABILITIES.map((item) => (
-                <div
-                  key={item.key}
-                  className="flex items-start gap-2.5 rounded-2xl border border-[#dbeafe] bg-white/90 p-3 shadow-[0_6px_20px_rgba(15,41,107,0.05)]"
-                >
-                  <span className="mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#0f296b] to-[#2563eb] text-white shadow-sm">
-                    {item.icon}
-                  </span>
-                  <div className="min-w-0">
-                    <div className="font-display text-[13px] font-bold text-[#0f172a]">
-                      {item.title}
-                    </div>
-                    <p className="mt-0.5 text-[11.5px] leading-snug text-[#475569]">{item.desc}</p>
-                  </div>
+              <div className="flex items-start gap-2.5 rounded-2xl border border-[#dbeafe] bg-white/90 p-3 shadow-[0_6px_20px_rgba(15,41,107,0.05)]">
+                <span className="mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#0f296b] to-[#2563eb] text-white shadow-sm">
+                  <Layers className="h-4 w-4" />
+                </span>
+                <div className="min-w-0">
+                  <div className="font-display text-[13px] font-bold text-[#0f172a]">Complete Turnkey Lines</div>
+                  <p className="mt-0.5 text-[11.5px] leading-snug text-[#475569]">Primary wrapping, weighing, coding, cartoning, case packing &amp; palletizing.</p>
                 </div>
-              ))}
+              </div>
+              <div className="flex items-start gap-2.5 rounded-2xl border border-[#dbeafe] bg-white/90 p-3 shadow-[0_6px_20px_rgba(15,41,107,0.05)]">
+                <span className="mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#0f296b] to-[#2563eb] text-white shadow-sm">
+                  <Globe className="h-4 w-4" />
+                </span>
+                <div className="min-w-0">
+                  <div className="font-display text-[13px] font-bold text-[#0f172a]">Import &amp; Export Specialist</div>
+                  <p className="mt-0.5 text-[11.5px] leading-snug text-[#475569]">Global sourcing of precision automatic packaging &amp; food processing machinery.</p>
+                </div>
+              </div>
+              <div className="flex items-start gap-2.5 rounded-2xl border border-[#dbeafe] bg-white/90 p-3 shadow-[0_6px_20px_rgba(15,41,107,0.05)]">
+                <span className="mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#0f296b] to-[#2563eb] text-white shadow-sm">
+                  <ShieldCheck className="h-4 w-4" />
+                </span>
+                <div className="min-w-0">
+                  <div className="font-display text-[13px] font-bold text-[#0f172a]">Food-Grade Build</div>
+                  <p className="mt-0.5 text-[11.5px] leading-snug text-[#475569]">Stainless steel hygiene standards engineered for long-shift reliability.</p>
+                </div>
+              </div>
+              <div className="flex items-start gap-2.5 rounded-2xl border border-[#dbeafe] bg-white/90 p-3 shadow-[0_6px_20px_rgba(15,41,107,0.05)]">
+                <span className="mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#0f296b] to-[#2563eb] text-white shadow-sm">
+                  <Wrench className="h-4 w-4" />
+                </span>
+                <div className="min-w-0">
+                  <div className="font-display text-[13px] font-bold text-[#0f172a]">End-to-End Support</div>
+                  <p className="mt-0.5 text-[11.5px] leading-snug text-[#475569]">Line configuration, installation guidance, commissioning &amp; spares support.</p>
+                </div>
+              </div>
             </div>
 
             {/* Primary CTAs */}
