@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { DM_Sans, JetBrains_Mono, Space_Grotesk } from "next/font/google";
+import { Caveat, DM_Sans, JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 
 const dmSans = DM_Sans({
@@ -17,6 +17,11 @@ const jetbrains = JetBrains_Mono({
   weight: ["500", "600", "700"],
   variable: "--font-jetbrains"
 });
+const caveat = Caveat({
+  subsets: ["latin"],
+  weight: ["600", "700"],
+  variable: "--font-script"
+});
 
 export const metadata: Metadata = {
   title: "MARK DEVICE — Complete Packaging Solution & Machinery Catalog",
@@ -26,8 +31,11 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${dmSans.variable} ${spaceGrotesk.variable} ${jetbrains.variable}`}>
-      <body className="font-sans antialiased bg-[#070b14] text-slate-100 selection:bg-blue-500/35 selection:text-white">
+    <html
+      lang="en"
+      className={`${dmSans.variable} ${spaceGrotesk.variable} ${jetbrains.variable} ${caveat.variable}`}
+    >
+      <body className="font-sans antialiased bg-[#070b14] text-slate-100 selection:bg-[#ea671f]/35 selection:text-white">
         {children}
       </body>
     </html>

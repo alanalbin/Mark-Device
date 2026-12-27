@@ -74,7 +74,7 @@ body {
   animation: fluidDriftB 14s ease-in-out infinite;
 }
 
-/* Liquid Sapphire -> Silver Top Scroll Progress Rail */
+/* Burnt Orange -> Warm Peach Top Scroll Progress Rail */
 #scrollProgress3d {
   position: fixed;
   top: 0;
@@ -84,8 +84,8 @@ body {
   z-index: 250;
   transform-origin: 0 50%;
   transform: scaleX(0);
-  background: linear-gradient(90deg, #475569 0%, #3b82f6 55%, #94a3b8 100%);
-  box-shadow: 0 0 12px rgba(96, 165, 250, 0.55);
+  background: linear-gradient(90deg, #ea671f 0%, #fb923c 55%, #f6c4a2 100%);
+  box-shadow: 0 0 12px rgba(234, 103, 31, 0.55);
   pointer-events: none;
 }
 
@@ -407,11 +407,11 @@ body {
 .headline-shimmer {
   background: linear-gradient(
     110deg,
-    #38bdf8 0%,
-    #60a5fa 28%,
-    #e0f2fe 50%,
-    #60a5fa 72%,
-    #38bdf8 100%
+    #ea671f 0%,
+    #f97316 30%,
+    #fdba74 52%,
+    #f97316 74%,
+    #ea671f 100%
   );
   background-size: 240% 100%;
   -webkit-background-clip: text;
@@ -420,9 +420,9 @@ body {
   animation: headlineShimmer 6.5s ease-in-out infinite alternate;
 }
 
-/* Subtle Glacier-Blue Heading Accent for Section Titles */
+/* Warm Orange-Ivory Heading Accent for Dark Catalog Section Titles */
 .heading-accent {
-  background: linear-gradient(95deg, #f8fafc 0%, #bae6fd 55%, #60a5fa 100%);
+  background: linear-gradient(95deg, #fff7ed 0%, #fed7aa 55%, #fb923c 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;

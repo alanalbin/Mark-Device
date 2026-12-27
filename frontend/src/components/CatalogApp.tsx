@@ -296,13 +296,13 @@ export default function CatalogApp({ initialData, dataSource }: CatalogAppProps)
             >
               <ArrowLeftRight className="h-3.5 w-3.5" />
               <span className="hidden sm:inline">Compare</span>
-              <span className="inline-flex h-5 min-w-[20px] items-center justify-center rounded-full bg-blue-600 px-1.5 text-[11px] font-bold text-white">
+              <span className="inline-flex h-5 min-w-[20px] items-center justify-center rounded-full bg-[#ea671f] px-1.5 text-[11px] font-bold text-white">
                 {compareIds.length}
               </span>
             </button>
             <a
               href="#contact"
-              className="hidden h-9 items-center rounded-full bg-white px-4 text-xs font-bold text-slate-950 shadow-sm transition hover:bg-blue-50 sm:inline-flex"
+              className="hidden h-9 items-center rounded-full bg-[#ea671f] px-4 text-xs font-bold text-white shadow-sm transition hover:bg-[#d55816] sm:inline-flex"
             >
               Request Quote
             </a>
