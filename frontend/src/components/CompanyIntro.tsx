@@ -1,6 +1,7 @@
 "use client";
 
-import { ArrowRight, ArrowUpRight, CheckCircle2, Globe2, Layers, ShieldCheck, Wrench } from "lucide-react";
+import type React from "react";
+import { ArrowRight, ArrowUpRight, Check, Globe, Layers, ShieldCheck, Wrench } from "lucide-react";
 import type { Machine } from "@/lib/types";
 import { resolveImageUrl } from "@/lib/api";
 
@@ -13,24 +14,33 @@ interface CompanyIntroProps {
   onInspectMachine?: (machine: Machine) => void;
 }
 
-const CAPABILITIES = [
+const CAPABILITIES: {
+  key: string;
+  icon: React.ReactNode;
+  title: string;
+  desc: string;
+}[] = [
   {
-    icon: Layers,
+    key: "turnkey",
+    icon: <Layers className="h-4 w-4" />,
     title: "Complete Turnkey Lines",
     desc: "Primary wrapping, weighing, coding, cartoning, case packing & palletizing."
   },
   {
-    icon: Globe2,
+    key: "import-export",
+    icon: <Globe className="h-4 w-4" />,
     title: "Import & Export Specialist",
     desc: "Global sourcing of precision automatic packaging & food processing machinery."
   },
   {
-    icon: ShieldCheck,
+    key: "hygiene",
+    icon: <ShieldCheck className="h-4 w-4" />,
     title: "Food-Grade Build",
     desc: "Stainless steel hygiene standards engineered for long-shift reliability."
   },
   {
-    icon: Wrench,
+    key: "support",
+    icon: <Wrench className="h-4 w-4" />,
     title: "End-to-End Support",
     desc: "Line configuration, installation guidance, commissioning & spares support."
   }
@@ -144,7 +154,7 @@ export default function CompanyIntro({
                   }}
                   className="group inline-flex items-center gap-1.5 rounded-full border border-[#1d4ed8]/20 bg-[#eff6ff] px-3.5 py-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[#0f296b] transition hover:border-[#1d4ed8] hover:bg-[#1d4ed8] hover:text-white"
                 >
-                  <CheckCircle2 className="h-3.5 w-3.5 text-[#2563eb] group-hover:text-white" />
+                  <Check className="h-3.5 w-3.5 text-[#2563eb] group-hover:text-white" />
                   {label}
                 </button>
               ))}
@@ -152,19 +162,19 @@ export default function CompanyIntro({
 
             {/* 4 Key Company Strengths */}
             <div className="headline-reveal-d2 mt-6 grid gap-3 sm:grid-cols-2">
-              {CAPABILITIES.map(({ icon: Icon, title, desc }) => (
+              {CAPABILITIES.map((item) => (
                 <div
-                  key={title}
+                  key={item.key}
                   className="flex items-start gap-2.5 rounded-2xl border border-[#dbeafe] bg-white/90 p-3 shadow-[0_6px_20px_rgba(15,41,107,0.05)]"
                 >
                   <span className="mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#0f296b] to-[#2563eb] text-white shadow-sm">
-                    <Icon className="h-4 w-4" />
+                    {item.icon}
                   </span>
                   <div className="min-w-0">
                     <div className="font-display text-[13px] font-bold text-[#0f172a]">
-                      {title}
+                      {item.title}
                     </div>
-                    <p className="mt-0.5 text-[11.5px] leading-snug text-[#475569]">{desc}</p>
+                    <p className="mt-0.5 text-[11.5px] leading-snug text-[#475569]">{item.desc}</p>
                   </div>
                 </div>
               ))}
