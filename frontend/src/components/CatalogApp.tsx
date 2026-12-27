@@ -379,24 +379,24 @@ export default function CatalogApp({ initialData, dataSource }: CatalogAppProps)
         />
 
         {/* ============================ 7-STEP WORKFLOW ============================ */}
-        <section id="workflow" className="bg-[#070b14]/35 py-20 text-white">
-          <div className="mx-auto max-w-[1320px] px-5">
-            <div className="mb-9 flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
+        <section id="workflow" className="bg-[#070b14]/35 py-12 text-white sm:py-16 lg:py-20">
+          <div className="mx-auto max-w-[1320px] px-4 sm:px-5">
+            <div className="mb-6 flex flex-col items-start justify-between gap-3 md:mb-9 md:flex-row md:items-end md:gap-4">
               <div>
                 <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-blue-400">
                   <span className="h-0.5 w-4 bg-blue-400" /> Turnkey Integration
                 </span>
-                <h2 className="heading-accent mt-2 font-display text-3xl font-bold tracking-tight">
+                <h2 className="heading-accent mt-2 font-display text-2xl font-bold tracking-tight sm:text-3xl">
                   One-Stop 7-Step Automatic Packing Line
                 </h2>
               </div>
-              <p className="max-w-md text-sm text-slate-300">
-                Click any station below to explore how Mark Device synchronizes primary wrapping, sorting,
+              <p className="max-w-md text-xs text-slate-300 sm:text-sm">
+                Tap or swipe any station below to explore how Mark Device synchronizes primary wrapping, sorting,
                 cartoning, case packing, sealing, and palletizing.
               </p>
             </div>
 
-            <div className="mb-6 grid grid-cols-2 gap-2.5 sm:grid-cols-4 lg:grid-cols-7">
+            <div className="no-scrollbar -mx-4 mb-5 flex snap-x snap-mandatory gap-2.5 overflow-x-auto px-4 pb-1 sm:mx-0 sm:px-0 sm:pb-0 lg:mb-6 lg:grid lg:grid-cols-7 lg:overflow-visible">
               {catalogData.workflow.map((w) => {
                 const active = w.step === activeStep;
                 return (
@@ -404,21 +404,21 @@ export default function CatalogApp({ initialData, dataSource }: CatalogAppProps)
                     key={w.step}
                     type="button"
                     onClick={() => setActiveStep(w.step)}
-                    className={`rounded-2xl border p-3.5 text-left backdrop-blur-xl transition duration-200 hover:-translate-y-1 ${
+                    className={`w-[148px] shrink-0 snap-start rounded-2xl border p-3 text-left transition active:scale-[0.98] sm:w-[164px] lg:w-auto lg:p-3.5 lg:hover:-translate-y-1 ${
                       active
-                        ? "border-blue-400/75 bg-gradient-to-b from-blue-600/30 to-slate-900/65 shadow-lg"
-                        : "border-white/10 bg-slate-900/45 hover:border-blue-400/45"
+                        ? "border-blue-400/75 bg-gradient-to-b from-blue-600/35 to-slate-900/75 shadow-lg"
+                        : "border-white/10 bg-slate-900/55 hover:border-blue-400/45"
                     }`}
                   >
                     <span
-                      className={`mb-2.5 inline-flex h-6 w-6 items-center justify-center rounded-full font-mono text-xs font-bold ${
+                      className={`mb-2 inline-flex h-6 w-6 items-center justify-center rounded-full font-mono text-xs font-bold ${
                         active ? "bg-blue-500 text-white" : "bg-white/10 text-white"
                       }`}
                     >
                       {w.step}
                     </span>
-                    <span className="block font-mono text-[11px] text-blue-300">{w.code}</span>
-                    <span className="mt-0.5 block text-xs font-bold leading-snug text-white">{w.title}</span>
+                    <span className="block font-mono text-[10.5px] text-blue-300">{w.code}</span>
+                    <span className="mt-0.5 block text-[11.5px] font-bold leading-snug text-white sm:text-xs">{w.title}</span>
                   </button>
                 );
               })}
@@ -466,24 +466,24 @@ export default function CatalogApp({ initialData, dataSource }: CatalogAppProps)
         </section>
 
         {/* ============================ CATEGORIES ============================ */}
-        <section id="categories" className="bg-[#070b14]/35 py-20">
-          <div className="mx-auto max-w-[1320px] px-5">
-            <div className="mb-10 flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
+        <section id="categories" className="bg-[#070b14]/35 py-12 sm:py-16 lg:py-20">
+          <div className="mx-auto max-w-[1320px] px-4 sm:px-5">
+            <div className="mb-7 flex flex-col items-start justify-between gap-3 md:mb-10 md:flex-row md:items-end md:gap-4">
               <div>
                 <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-blue-400">
                   <span className="h-0.5 w-4 rounded bg-blue-400" /> Product Families
                 </span>
-                <h2 className="heading-accent mt-2 font-display text-3xl font-bold tracking-tight">
+                <h2 className="heading-accent mt-2 font-display text-2xl font-bold tracking-tight sm:text-3xl">
                   Browse by Machine Category
                 </h2>
               </div>
-              <p className="max-w-md text-sm text-slate-300">
+              <p className="max-w-md text-xs text-slate-300 sm:text-sm">
                 Select any category to filter the full technical catalog, compare models side-by-side, or inspect
                 multi-variant specifications.
               </p>
             </div>
 
-            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
               {catalogData.categories.map((cat) => {
                 const cnt = countInCategory(cat.id);
                 const active = category === cat.id;
@@ -531,14 +531,14 @@ export default function CatalogApp({ initialData, dataSource }: CatalogAppProps)
         </section>
 
         {/* ============================ CATALOG ============================ */}
-        <section id="catalog" className="border-y border-white/10 bg-[#0b1020]/30 py-20">
-          <div className="mx-auto max-w-[1320px] px-5">
-            <div className="mb-8 flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
+        <section id="catalog" className="border-y border-white/10 bg-[#0b1020]/30 py-12 sm:py-16 lg:py-20">
+          <div className="mx-auto max-w-[1320px] px-4 sm:px-5">
+            <div className="mb-6 flex flex-col items-start justify-between gap-3 md:mb-8 md:flex-row md:items-end md:gap-4">
               <div>
                 <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-blue-400">
                   <span className="h-0.5 w-4 rounded bg-blue-400" /> Technical Catalog · {catalogData.catalogRef}
                 </span>
-                <h2 className="heading-accent mt-2 font-display text-3xl font-bold tracking-tight">
+                <h2 className="heading-accent mt-2 font-display text-2xl font-bold tracking-tight sm:text-3xl">
                   All Mark Device Machines
                 </h2>
               </div>
@@ -873,13 +873,13 @@ export default function CatalogApp({ initialData, dataSource }: CatalogAppProps)
         </section>
 
         {/* ============================ SOLUTIONS & OPTIONS ============================ */}
-        <section id="solutions" className="border-t border-white/10 bg-[#0b1020]/30 py-20">
-          <div className="mx-auto max-w-[1320px] px-5">
-            <div className="mb-9">
+        <section id="solutions" className="border-t border-white/10 bg-[#0b1020]/30 py-12 sm:py-16 lg:py-20">
+          <div className="mx-auto max-w-[1320px] px-4 sm:px-5">
+            <div className="mb-7 sm:mb-9">
               <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-blue-400">
                 <span className="h-0.5 w-4 rounded bg-blue-400" /> Engineered Systems
               </span>
-              <h2 className="heading-accent mt-2 font-display text-3xl font-bold tracking-tight">
+              <h2 className="heading-accent mt-2 font-display text-2xl font-bold tracking-tight sm:text-3xl">
                 Automated Industry Solutions
               </h2>
             </div>
@@ -988,14 +988,14 @@ export default function CatalogApp({ initialData, dataSource }: CatalogAppProps)
         </section>
 
         {/* ============================ ABOUT & CONTACT ============================ */}
-        <section id="industries" className="border-t border-white/10 bg-[#070b14]/35 py-20">
-          <div className="mx-auto max-w-[1320px] px-5">
-            <div className="mb-10 flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
+        <section id="industries" className="border-t border-white/10 bg-[#070b14]/35 py-12 sm:py-16 lg:py-20">
+          <div className="mx-auto max-w-[1320px] px-4 sm:px-5">
+            <div className="mb-7 flex flex-col items-start justify-between gap-3 md:mb-10 md:flex-row md:items-end md:gap-4">
               <div>
                 <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-blue-400">
                   <span className="h-0.5 w-4 rounded bg-blue-400" /> Industries We Serve
                 </span>
-                <h2 className="heading-accent mt-2 font-display text-3xl font-bold tracking-tight">
+                <h2 className="heading-accent mt-2 font-display text-2xl font-bold tracking-tight sm:text-3xl">
                   Packaging Solutions Across Every Sector
                 </h2>
               </div>
@@ -1144,8 +1144,8 @@ export default function CatalogApp({ initialData, dataSource }: CatalogAppProps)
           </div>
         </section>
 
-        <section id="contact" className="border-t border-white/10 bg-[#0b1020]/35 py-20">
-          <div className="mx-auto grid max-w-[1320px] items-start gap-10 px-5 lg:grid-cols-[0.95fr_1.05fr]">
+        <section id="contact" className="border-t border-white/10 bg-[#0b1020]/35 py-12 sm:py-16 lg:py-20">
+          <div className="mx-auto grid max-w-[1320px] items-start gap-8 px-4 sm:px-5 lg:grid-cols-[0.95fr_1.05fr] lg:gap-10">
             <div>
               <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-blue-400">
                 <span className="h-0.5 w-4 rounded bg-blue-400" /> Mark Device · www.markdevice.com

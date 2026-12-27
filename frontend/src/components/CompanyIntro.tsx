@@ -23,7 +23,7 @@ export default function CompanyIntro({
     <section
       id="about"
       aria-label="About Mark Device"
-      className="relative z-10 overflow-x-clip bg-white text-[#0f172a] shadow-[0_24px_70px_rgba(2,6,23,0.45)] lg:flex lg:min-h-[calc(100svh-72px)] lg:flex-col"
+      className="relative z-10 overflow-hidden bg-white text-[#0f172a] lg:flex lg:min-h-[calc(100svh-72px)] lg:flex-col lg:shadow-[0_24px_70px_rgba(2,6,23,0.45)]"
     >
       {/* Signature Brochure-Inspired Geometric Panels in Mark Device Royal Blue & Ice Blue */}
       <div className="pointer-events-none absolute inset-0 hidden overflow-hidden lg:block" aria-hidden="true">
@@ -59,16 +59,16 @@ export default function CompanyIntro({
       </div>
 
       {/* Mobile Top Brand Geometric Strip */}
-      <div className="relative h-12 overflow-hidden bg-gradient-to-r from-[#0f296b] to-[#1d4ed8] lg:hidden" aria-hidden="true">
+      <div className="relative h-10 overflow-hidden bg-gradient-to-r from-[#0f296b] to-[#1d4ed8] lg:hidden" aria-hidden="true">
         <div
           className="absolute inset-0 bg-[#dbeafe]"
-          style={{ clipPath: "polygon(62% 0, 100% 0, 100% 100%, 48% 100%)" }}
+          style={{ clipPath: "polygon(60% 0, 100% 0, 100% 100%, 46% 100%)" }}
         />
         <div className="relative z-10 flex h-full items-center justify-between px-4">
-          <span className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-white">
-            Since 2010
+          <span className="font-mono text-[9.5px] font-bold uppercase tracking-[0.18em] text-white">
+            Mark Device · Since 2010
           </span>
-          <span className="font-mono text-[10px] font-bold uppercase tracking-[0.15em] text-[#0f296b]">
+          <span className="font-mono text-[9.5px] font-bold uppercase tracking-[0.14em] text-[#0f296b]">
             Import &amp; Export
           </span>
         </div>
@@ -76,34 +76,46 @@ export default function CompanyIntro({
 
       {/* Main Content Grid */}
       <div className="relative z-10 mx-auto flex w-full max-w-[1380px] flex-1 flex-col justify-between">
-        <div className="grid flex-1 items-center gap-8 px-4 pb-8 pt-6 sm:px-7 lg:grid-cols-[0.94fr_1.06fr] lg:gap-10 lg:px-10 lg:pb-10 lg:pt-8">
+        <div className="grid flex-1 items-center gap-5 px-4 pb-6 pt-4 sm:gap-7 sm:px-7 sm:pt-6 lg:grid-cols-[0.94fr_1.06fr] lg:gap-10 lg:px-10 lg:pb-10 lg:pt-8">
           {/* ================= LEFT COLUMN: STRONG COMPANY INTRODUCTION (NO ADDRESS/EMAIL) ================= */}
           <div className="lg:pt-14">
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#1d4ed8]/20 bg-[#eff6ff] px-3.5 py-1 font-mono text-[10.5px] font-bold uppercase tracking-[0.18em] text-[#1d4ed8]">
+            <div className="inline-flex items-center gap-2 rounded-full border border-[#1d4ed8]/20 bg-[#eff6ff] px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[#1d4ed8] sm:px-3.5 sm:text-[10.5px]">
               <span className="h-1.5 w-1.5 rounded-full bg-[#2563eb]" />
-              Mark Device · Est. 2010
+              Complete Packaging Solution
             </div>
 
-            <h1 className="headline-reveal mt-4 font-display text-[clamp(30px,4.2vw,52px)] font-bold leading-[1.06] tracking-[-0.03em] text-[#0f172a]">
+            <h1 className="headline-reveal mt-3 font-display text-[clamp(26px,7.2vw,52px)] font-bold leading-[1.06] tracking-[-0.03em] text-[#0f172a] sm:mt-4">
               One-Stop Automatic{" "}
               <span className="headline-shimmer">Packaging Solution</span>{" "}
               Provider.
             </h1>
 
-            <p className="headline-reveal-d1 mt-2 font-script text-[26px] font-bold leading-snug text-[#1d4ed8] sm:text-[30px]">
+            <p className="headline-reveal-d1 mt-1.5 font-script text-[23px] font-bold leading-snug text-[#1d4ed8] sm:mt-2 sm:text-[30px]">
               “Pack your product as per your needs”
             </p>
 
-            <p className="headline-reveal-d1 mt-4 max-w-xl text-sm leading-[1.72] text-[#334155] sm:text-[15px]">
+            {/* Mobile-only Hero Line Visual right inside Screen 1! */}
+            <a
+              href="#workflow"
+              aria-label="Explore the complete automatic packaging line"
+              className="relative my-3 block overflow-hidden rounded-2xl border border-[#dbeafe] bg-gradient-to-br from-white via-white to-[#eff6ff] p-2 lg:hidden"
+            >
+              <img
+                src="/images/pdf/turnkey-line-hero.jpg"
+                alt="Mark Device Complete Automatic Packaging, Coding and Conveying Line"
+                className="mx-auto h-auto w-full object-contain mix-blend-multiply"
+              />
+            </a>
+
+            <p className="headline-reveal-d1 mt-2 max-w-xl text-[13.5px] leading-[1.62] text-[#334155] sm:mt-4 sm:text-[15px] sm:leading-[1.72]">
               Since 2010, <strong className="font-semibold text-[#0f296b]">MARK DEVICE</strong> has
               been a trusted manufacturer, distributor, importer, and exporter of automatic
-              packaging and food processing machinery. We partner with food, FMCG, spice,
-              bakery, dairy, and industrial brands to engineer reliable, high-throughput production
-              lines tailored to each product, pouch format, and factory footprint.
+              packaging and food processing machinery — engineering high-throughput lines tailored
+              to your product, pouch format, and factory footprint.
             </p>
 
             {/* Core Pillars */}
-            <div className="headline-reveal-d2 mt-5 flex flex-wrap items-center gap-2">
+            <div className="headline-reveal-d2 mt-4 flex flex-wrap items-center gap-2 sm:mt-5">
               {[
                 ["CODING", "cartoning"],
                 ["PACKAGING", "horizontal"],
@@ -119,7 +131,7 @@ export default function CompanyIntro({
                       onSelectCategory?.(target);
                     }
                   }}
-                  className="group inline-flex items-center gap-1.5 rounded-full border border-[#1d4ed8]/20 bg-[#eff6ff] px-3.5 py-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[#0f296b] transition hover:border-[#1d4ed8] hover:bg-[#1d4ed8] hover:text-white"
+                  className="group inline-flex min-h-[34px] items-center gap-1.5 rounded-full border border-[#1d4ed8]/20 bg-[#eff6ff] px-3 py-1 font-mono text-[10.5px] font-bold uppercase tracking-[0.13em] text-[#0f296b] transition active:scale-[0.97] hover:border-[#1d4ed8] hover:bg-[#1d4ed8] hover:text-white sm:px-3.5 sm:py-1.5 sm:text-[11px]"
                 >
                   <Check className="h-3.5 w-3.5 text-[#2563eb] group-hover:text-white" />
                   {label}
@@ -127,66 +139,66 @@ export default function CompanyIntro({
               ))}
             </div>
 
-            {/* 4 Key Company Strengths */}
-            <div className="headline-reveal-d2 mt-6 grid gap-3 sm:grid-cols-2">
-              <div className="flex items-start gap-2.5 rounded-2xl border border-[#dbeafe] bg-white/90 p-3 shadow-[0_6px_20px_rgba(15,41,107,0.05)]">
-                <span className="mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#0f296b] to-[#2563eb] text-white shadow-sm">
-                  <Layers className="h-4 w-4" />
-                </span>
-                <div className="min-w-0">
-                  <div className="font-display text-[13px] font-bold text-[#0f172a]">Complete Turnkey Lines</div>
-                  <p className="mt-0.5 text-[11.5px] leading-snug text-[#475569]">Primary wrapping, weighing, coding, cartoning, case packing &amp; palletizing.</p>
-                </div>
-              </div>
-              <div className="flex items-start gap-2.5 rounded-2xl border border-[#dbeafe] bg-white/90 p-3 shadow-[0_6px_20px_rgba(15,41,107,0.05)]">
-                <span className="mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#0f296b] to-[#2563eb] text-white shadow-sm">
-                  <Globe className="h-4 w-4" />
-                </span>
-                <div className="min-w-0">
-                  <div className="font-display text-[13px] font-bold text-[#0f172a]">Import &amp; Export Specialist</div>
-                  <p className="mt-0.5 text-[11.5px] leading-snug text-[#475569]">Global sourcing of precision automatic packaging &amp; food processing machinery.</p>
-                </div>
-              </div>
-              <div className="flex items-start gap-2.5 rounded-2xl border border-[#dbeafe] bg-white/90 p-3 shadow-[0_6px_20px_rgba(15,41,107,0.05)]">
-                <span className="mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#0f296b] to-[#2563eb] text-white shadow-sm">
-                  <ShieldCheck className="h-4 w-4" />
-                </span>
-                <div className="min-w-0">
-                  <div className="font-display text-[13px] font-bold text-[#0f172a]">Food-Grade Build</div>
-                  <p className="mt-0.5 text-[11.5px] leading-snug text-[#475569]">Stainless steel hygiene standards engineered for long-shift reliability.</p>
-                </div>
-              </div>
-              <div className="flex items-start gap-2.5 rounded-2xl border border-[#dbeafe] bg-white/90 p-3 shadow-[0_6px_20px_rgba(15,41,107,0.05)]">
-                <span className="mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#0f296b] to-[#2563eb] text-white shadow-sm">
-                  <Wrench className="h-4 w-4" />
-                </span>
-                <div className="min-w-0">
-                  <div className="font-display text-[13px] font-bold text-[#0f172a]">End-to-End Support</div>
-                  <p className="mt-0.5 text-[11.5px] leading-snug text-[#475569]">Line configuration, installation guidance, commissioning &amp; spares support.</p>
-                </div>
-              </div>
-            </div>
-
-            {/* Primary CTAs */}
-            <div className="headline-reveal-d3 mt-6 flex flex-wrap items-center gap-3.5">
+            {/* Primary CTAs (Right above the fold on mobile too!) */}
+            <div className="headline-reveal-d3 mt-4 grid grid-cols-2 gap-2.5 sm:mt-6 sm:flex sm:flex-wrap sm:items-center sm:gap-3.5">
               <a
                 href="#catalog"
-                className="inline-flex h-11 items-center gap-2 rounded-full bg-gradient-to-r from-[#0f296b] via-[#1d4ed8] to-[#2563eb] px-6 text-sm font-bold text-white shadow-[0_10px_26px_rgba(29,78,216,0.34)] transition hover:-translate-y-0.5 hover:brightness-110"
+                className="inline-flex h-11 items-center justify-center gap-1.5 rounded-full bg-gradient-to-r from-[#0f296b] via-[#1d4ed8] to-[#2563eb] px-4 text-[13px] font-bold text-white shadow-[0_8px_22px_rgba(29,78,216,0.3)] transition active:scale-[0.98] hover:-translate-y-0.5 hover:brightness-110 sm:gap-2 sm:px-6 sm:text-sm"
               >
-                Explore {totalMachines} Machines
-                <ArrowRight className="h-4 w-4" />
+                <span className="truncate">Explore {totalMachines}</span>
+                <ArrowRight className="h-4 w-4 shrink-0" />
               </a>
               <a
                 href="#workflow"
-                className="inline-flex h-11 items-center gap-1.5 rounded-full border border-[#1d4ed8]/35 bg-white px-5 text-sm font-semibold text-[#1d4ed8] transition hover:bg-[#eff6ff]"
+                className="inline-flex h-11 items-center justify-center gap-1 rounded-full border border-[#1d4ed8]/35 bg-white px-4 text-[13px] font-semibold text-[#1d4ed8] transition active:scale-[0.98] hover:bg-[#eff6ff] sm:gap-1.5 sm:px-5 sm:text-sm"
               >
-                View 7-Step Line
-                <ArrowUpRight className="h-4 w-4" />
+                <span className="truncate">7-Step Line</span>
+                <ArrowUpRight className="h-4 w-4 shrink-0" />
               </a>
+            </div>
+
+            {/* 4 Key Company Strengths (Compact 2×2 on mobile, roomy on desktop) */}
+            <div className="headline-reveal-d2 mt-5 grid grid-cols-2 gap-2.5 sm:mt-6 sm:gap-3">
+              <div className="flex flex-col gap-2 rounded-2xl border border-[#dbeafe] bg-white/95 p-3 shadow-[0_4px_14px_rgba(15,41,107,0.04)] sm:flex-row sm:items-start sm:gap-2.5">
+                <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-[#0f296b] to-[#2563eb] text-white sm:mt-0.5 sm:h-8 sm:w-8 sm:rounded-xl">
+                  <Layers className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
+                </span>
+                <div className="min-w-0">
+                  <div className="font-display text-[12px] font-bold leading-tight text-[#0f172a] sm:text-[13px]">Complete Turnkey Lines</div>
+                  <p className="mt-0.5 text-[10.5px] leading-snug text-[#475569] sm:text-[11.5px]">Wrapping, weighing, coding, cartoning &amp; palletizing.</p>
+                </div>
+              </div>
+              <div className="flex flex-col gap-2 rounded-2xl border border-[#dbeafe] bg-white/95 p-3 shadow-[0_4px_14px_rgba(15,41,107,0.04)] sm:flex-row sm:items-start sm:gap-2.5">
+                <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-[#0f296b] to-[#2563eb] text-white sm:mt-0.5 sm:h-8 sm:w-8 sm:rounded-xl">
+                  <Globe className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
+                </span>
+                <div className="min-w-0">
+                  <div className="font-display text-[12px] font-bold leading-tight text-[#0f172a] sm:text-[13px]">Import &amp; Export</div>
+                  <p className="mt-0.5 text-[10.5px] leading-snug text-[#475569] sm:text-[11.5px]">Global sourcing of packaging &amp; food machinery.</p>
+                </div>
+              </div>
+              <div className="flex flex-col gap-2 rounded-2xl border border-[#dbeafe] bg-white/95 p-3 shadow-[0_4px_14px_rgba(15,41,107,0.04)] sm:flex-row sm:items-start sm:gap-2.5">
+                <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-[#0f296b] to-[#2563eb] text-white sm:mt-0.5 sm:h-8 sm:w-8 sm:rounded-xl">
+                  <ShieldCheck className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
+                </span>
+                <div className="min-w-0">
+                  <div className="font-display text-[12px] font-bold leading-tight text-[#0f172a] sm:text-[13px]">Food-Grade Build</div>
+                  <p className="mt-0.5 text-[10.5px] leading-snug text-[#475569] sm:text-[11.5px]">Stainless hygiene built for long-shift reliability.</p>
+                </div>
+              </div>
+              <div className="flex flex-col gap-2 rounded-2xl border border-[#dbeafe] bg-white/95 p-3 shadow-[0_4px_14px_rgba(15,41,107,0.04)] sm:flex-row sm:items-start sm:gap-2.5">
+                <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-[#0f296b] to-[#2563eb] text-white sm:mt-0.5 sm:h-8 sm:w-8 sm:rounded-xl">
+                  <Wrench className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
+                </span>
+                <div className="min-w-0">
+                  <div className="font-display text-[12px] font-bold leading-tight text-[#0f172a] sm:text-[13px]">End-to-End Support</div>
+                  <p className="mt-0.5 text-[10.5px] leading-snug text-[#475569] sm:text-[11.5px]">Setup, commissioning &amp; spares support.</p>
+                </div>
+              </div>
             </div>
           </div>
 
-          {/* ================= RIGHT COLUMN: OFFICIAL LOGO + COMPLETE TURNKEY LINE ================= */}
+          {/* ================= RIGHT COLUMN: OFFICIAL LOGO + COMPLETE TURNKEY LINE (DESKTOP) ================= */}
           <div className="relative flex flex-col justify-between">
             {/* Top-right Mark Device official logo (desktop) */}
             <div className="hidden items-center justify-end pb-3 lg:flex">
@@ -198,7 +210,7 @@ export default function CompanyIntro({
             </div>
 
             {/* Crisp white stage with subtle royal-blue rounded-left tint behind the right conveyor */}
-            <div className="relative">
+            <div className="relative hidden lg:block">
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute -right-4 bottom-[16%] top-[40%] hidden w-[56%] rounded-l-3xl bg-gradient-to-r from-[#dbeafe]/85 via-[#bfdbfe]/65 to-[#93c5fd]/45 sm:-right-7 lg:-right-10 lg:block"
@@ -216,19 +228,19 @@ export default function CompanyIntro({
               </a>
             </div>
 
-            {/* Crisp KPI Strip below the Packaging Line */}
-            <div className="relative z-10 mt-5 grid grid-cols-2 gap-3 rounded-2xl border border-[#dbeafe] bg-[#f8fbff]/95 p-4 shadow-[0_8px_28px_rgba(15,41,107,0.06)] sm:grid-cols-4">
+            {/* Crisp KPI Strip */}
+            <div className="relative z-10 grid grid-cols-4 gap-2 rounded-2xl border border-[#dbeafe] bg-[#f8fbff]/95 px-2.5 py-3 shadow-[0_6px_20px_rgba(15,41,107,0.05)] sm:gap-3 sm:p-4 lg:mt-5">
               {[
-                ["2010", "Trusted Since"],
-                [String(totalMachines), "Machine Series"],
-                [String(totalVariants), "Model Variants"],
-                [`0${totalCategories}`, "Product Families"]
+                ["2010", "Since"],
+                [String(totalMachines), "Series"],
+                [String(totalVariants), "Variants"],
+                [`0${totalCategories}`, "Families"]
               ].map(([num, label]) => (
                 <div key={label} className="text-center sm:text-left">
-                  <div className="font-display text-2xl font-bold tracking-[-0.03em] text-[#0f296b]">
+                  <div className="font-display text-[19px] font-bold tracking-[-0.03em] text-[#0f296b] sm:text-2xl">
                     {num}
                   </div>
-                  <div className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#475569]">
+                  <div className="font-mono text-[9px] font-semibold uppercase tracking-[0.12em] text-[#475569] sm:text-[10px] sm:tracking-[0.14em]">
                     {label}
                   </div>
                 </div>

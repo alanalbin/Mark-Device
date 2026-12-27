@@ -210,8 +210,8 @@ export default function Scene3D() {
       }
       lastW = vw;
       lastH = vh;
-      // Mobile runs the EXACT same fluid smoke at a silky soft 0.42x GPU scale (zero lag, zero battery spike)
-      const scale = isMobileLike ? 0.42 : Math.min(window.devicePixelRatio || 1, 1.0);
+      // Soft fluid smoke uses ultra-low GPU fill rate on phones so touch scrolling stays locked 60fps
+      const scale = isMobileLike ? 0.34 : Math.min(window.devicePixelRatio || 1, 1.0);
       const w = Math.max(1, Math.floor(vw * scale));
       const h = Math.max(1, Math.floor(vh * scale));
       canvas.width = w;
@@ -242,10 +242,14 @@ export default function Scene3D() {
     let rafId = 0;
     const start = performance.now();
     let lastDraw = 0;
-    // Throttle mobile shader updates to ~26 fps so touch scroll stays locked 60fps
-    const minFrameMs = isMobileLike ? 38 : 0;
+    // Throttle mobile shader updates to ~22 fps so touch scroll stays butter-smooth
+    const minFrameMs = isMobileLike ? 45 : 0;
 
     const draw = (now: number) => {
+      if (document.hidden) {
+        rafId = 0;
+        return;
+      }
       if (minFrameMs > 0 && now - lastDraw < minFrameMs && !reduced) {
         rafId = requestAnimationFrame(draw);
         return;
@@ -267,10 +271,18 @@ export default function Scene3D() {
       }
     };
 
+    const onVisibility = () => {
+      if (!document.hidden && !rafId && !reduced) {
+        rafId = requestAnimationFrame(draw);
+      }
+    };
+
+    document.addEventListener("visibilitychange", onVisibility);
     rafId = requestAnimationFrame(draw);
 
     return () => {
       cancelAnimationFrame(rafId);
+      document.removeEventListener("visibilitychange", onVisibility);
       window.removeEventListener("resize", onResize);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("pointermove", onPointerMove);

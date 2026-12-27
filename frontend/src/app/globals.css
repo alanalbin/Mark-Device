@@ -479,6 +479,7 @@ body {
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
 }
 
 html,
@@ -492,6 +493,30 @@ body {
     /* Native damped touch scrolling feels calm & predictable without JS scroll fighting */
     scroll-behavior: auto;
     overscroll-behavior-y: none;
+  }
+
+  body {
+    touch-action: pan-y;
+  }
+
+  /* Instant crisp first paint on mobile with zero entrance lag */
+  .headline-reveal,
+  .headline-reveal-d1,
+  .headline-reveal-d2,
+  .headline-reveal-d3,
+  .eyebrow-slide,
+  .stagger-item {
+    animation-duration: 380ms !important;
+    animation-delay: 0ms !important;
+  }
+
+  /* Off-screen catalog sections skip layout/paint until scrolled close (huge FPS boost) */
+  #categories,
+  #solutions,
+  #industries,
+  #contact {
+    content-visibility: auto;
+    contain-intrinsic-size: 420px;
   }
 
   /* Eliminates mobile GPU lag caused by 100+ simultaneous backdrop-blur layers */
@@ -508,6 +533,7 @@ body {
     will-change: auto !important;
     transform-style: flat !important;
     transition: none !important;
+    box-shadow: 0 4px 16px rgba(2, 6, 23, 0.28) !important;
   }
 
   .tilt-card::after {
@@ -520,7 +546,7 @@ body {
     transition: none !important;
     will-change: auto !important;
     content-visibility: auto;
-    contain-intrinsic-size: 380px;
+    contain-intrinsic-size: 320px;
   }
 
   .stage-floor-ring,
