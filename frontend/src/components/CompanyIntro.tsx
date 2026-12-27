@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight, ArrowUpRight, Mail, MapPin, Phone, Smartphone } from "lucide-react";
+import { ArrowRight, ArrowUpRight, CheckCircle2, Globe2, Layers, ShieldCheck, Wrench } from "lucide-react";
 import type { Machine } from "@/lib/types";
 import { resolveImageUrl } from "@/lib/api";
 
@@ -13,6 +13,29 @@ interface CompanyIntroProps {
   onInspectMachine?: (machine: Machine) => void;
 }
 
+const CAPABILITIES = [
+  {
+    icon: Layers,
+    title: "Complete Turnkey Lines",
+    desc: "Primary wrapping, weighing, coding, cartoning, case packing & palletizing."
+  },
+  {
+    icon: Globe2,
+    title: "Import & Export Specialist",
+    desc: "Global sourcing of precision automatic packaging & food processing machinery."
+  },
+  {
+    icon: ShieldCheck,
+    title: "Food-Grade Build",
+    desc: "Stainless steel hygiene standards engineered for long-shift reliability."
+  },
+  {
+    icon: Wrench,
+    title: "End-to-End Support",
+    desc: "Line configuration, installation guidance, commissioning & spares support."
+  }
+];
+
 export default function CompanyIntro({
   totalMachines,
   totalCategories,
@@ -22,261 +45,217 @@ export default function CompanyIntro({
   return (
     <section
       id="about"
-      aria-label="Mark Device Complete Packaging Solution"
-      className="relative z-10 overflow-x-clip bg-white text-[#2b211c] shadow-[0_24px_70px_rgba(2,6,23,0.45)] lg:min-h-[calc(100svh-72px)] lg:flex lg:flex-col"
+      aria-label="About Mark Device"
+      className="relative z-10 overflow-x-clip bg-white text-[#0f172a] shadow-[0_24px_70px_rgba(2,6,23,0.45)] lg:flex lg:min-h-[calc(100svh-72px)] lg:flex-col"
     >
-      {/* Signature Brochure Geometric Shapes (Desktop Layer) */}
+      {/* Signature Brochure-Inspired Geometric Panels in Mark Device Royal Blue & Ice Blue */}
       <div className="pointer-events-none absolute inset-0 hidden overflow-hidden lg:block" aria-hidden="true">
-        {/* Top-center soft peach diagonal wedge */}
+        {/* Soft ice-blue top-center diagonal wedge */}
         <div
-          className="absolute inset-0 bg-[#f6c4a2]"
-          style={{ clipPath: "polygon(0 0, 65% 0, 53% 21%, 0 21%)" }}
+          className="absolute inset-0 bg-[#dbeafe]"
+          style={{ clipPath: "polygon(0 0, 56% 0, 44% 18%, 0 18%)" }}
         />
-        {/* Left vertical soft peach contact sidebar angled at top */}
+        {/* Soft ice-blue subtle bottom-left geometric sweep */}
         <div
-          className="absolute bottom-0 left-0 top-0 w-[25.5%] bg-[#f6c4a2]"
-          style={{ clipPath: "polygon(0 46%, 100% 34%, 100% 100%, 0 100%)" }}
+          className="absolute bottom-0 left-0 top-0 w-[44%] bg-[#eff6ff]"
+          style={{ clipPath: "polygon(0 68%, 100% 82%, 100% 100%, 0 100%)" }}
         />
-        {/* Bold burnt-orange top-left diagonal hero slash */}
+        {/* Bold royal-blue diagonal corner accent (matches brand logo) */}
         <div
-          className="absolute inset-0 bg-[#ea671f]"
-          style={{ clipPath: "polygon(0 0, 49.5% 0, 52.8% 21%, 25.5% 21%, 25.5% 43.5%, 0 53.5%)" }}
+          className="absolute inset-0 bg-gradient-to-br from-[#0f296b] via-[#1d4ed8] to-[#2563eb]"
+          style={{ clipPath: "polygon(0 0, 40% 0, 34% 11%, 0 21%)" }}
         />
-        {/* Bottom-left diagonal burnt-orange accent wedge */}
+        {/* Thin sky-cyan accent hairline */}
         <div
-          className="absolute bottom-0 left-0 h-[58px] w-[65%] bg-[#ea671f]"
-          style={{ clipPath: "polygon(0 0, 100% 0, 100% 100%, 0 100%)" }}
+          className="absolute inset-0 bg-[#38bdf8]/70"
+          style={{ clipPath: "polygon(0 21%, 34% 11%, 34.4% 11.7%, 0 21.8%)" }}
+        />
+        {/* Bottom-left royal blue architectural band */}
+        <div
+          className="absolute bottom-0 left-0 h-[56px] w-[58%] bg-gradient-to-r from-[#0f296b] to-[#1d4ed8]"
+          style={{ clipPath: "polygon(0 0, 100% 0, 96% 100%, 0 100%)" }}
         />
         <div
-          className="absolute bottom-0 left-0 h-[58px] w-[42.5%] bg-[#f6c4a2]"
+          className="absolute bottom-0 left-0 h-[56px] w-[39%] bg-[#dbeafe]"
           style={{ clipPath: "polygon(0 0, 100% 0, 95% 100%, 0 100%)" }}
         />
       </div>
 
-      {/* Mobile Top Geometric Accent Bar */}
-      <div className="relative h-14 overflow-hidden bg-[#ea671f] lg:hidden" aria-hidden="true">
+      {/* Mobile Top Brand Geometric Strip */}
+      <div className="relative h-12 overflow-hidden bg-gradient-to-r from-[#0f296b] to-[#1d4ed8] lg:hidden" aria-hidden="true">
         <div
-          className="absolute inset-0 bg-[#f6c4a2]"
-          style={{ clipPath: "polygon(64% 0, 100% 0, 100% 100%, 48% 100%)" }}
+          className="absolute inset-0 bg-[#dbeafe]"
+          style={{ clipPath: "polygon(62% 0, 100% 0, 100% 100%, 48% 100%)" }}
         />
         <div className="relative z-10 flex h-full items-center justify-between px-4">
           <span className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-white">
             Since 2010
           </span>
-          <span className="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[#2b211c]">
+          <span className="font-mono text-[10px] font-bold uppercase tracking-[0.15em] text-[#0f296b]">
             Import &amp; Export
           </span>
         </div>
       </div>
 
-      {/* Main Front Page Canvas */}
-      <div className="relative z-10 mx-auto flex w-full flex-1 flex-col justify-between">
-        <div className="grid flex-1 lg:grid-cols-[25.5%_74.5%]">
-          {/* ================= LEFT PEACH CONTACT SIDEBAR ================= */}
-          <aside className="order-2 flex flex-col justify-end bg-[#f6c4a2] px-5 py-7 text-[#2b211c] sm:px-7 lg:order-1 lg:bg-transparent lg:pb-10 lg:pl-7 lg:pr-5 lg:pt-48">
-            <div className="space-y-4">
-              {/* Head Office (HO) — Kannur */}
-              <div className="space-y-2.5 text-[12.5px] leading-snug sm:text-[13px]">
-                <a
-                  href="tel:+919447690983"
-                  className="group flex items-center gap-2.5 font-medium transition hover:text-[#ea671f]"
-                >
-                  <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#ea671f] text-white shadow-sm transition group-hover:scale-105">
-                    <Smartphone className="h-3.5 w-3.5" />
-                  </span>
-                  <span className="font-semibold tracking-[0.01em]">+91 94476 90983</span>
-                </a>
+      {/* Main Content Grid */}
+      <div className="relative z-10 mx-auto flex w-full max-w-[1380px] flex-1 flex-col justify-between">
+        <div className="grid flex-1 items-center gap-8 px-4 pb-8 pt-6 sm:px-7 lg:grid-cols-[0.94fr_1.06fr] lg:gap-10 lg:px-10 lg:pb-10 lg:pt-8">
+          {/* ================= LEFT COLUMN: STRONG COMPANY INTRODUCTION (NO ADDRESS/EMAIL) ================= */}
+          <div className="lg:pt-14">
+            <div className="inline-flex items-center gap-2 rounded-full border border-[#1d4ed8]/20 bg-[#eff6ff] px-3.5 py-1 font-mono text-[10.5px] font-bold uppercase tracking-[0.18em] text-[#1d4ed8]">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#2563eb]" />
+              Mark Device · Est. 2010
+            </div>
 
-                <div className="flex items-start gap-2.5">
-                  <span className="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#ea671f] text-white shadow-sm">
-                    <Phone className="h-3.5 w-3.5" />
+            <h1 className="headline-reveal mt-4 font-display text-[clamp(30px,4.2vw,52px)] font-bold leading-[1.06] tracking-[-0.03em] text-[#0f172a]">
+              One-Stop Automatic{" "}
+              <span className="headline-shimmer">Packaging Solution</span>{" "}
+              Provider.
+            </h1>
+
+            <p className="headline-reveal-d1 mt-2 font-script text-[26px] font-bold leading-snug text-[#1d4ed8] sm:text-[30px]">
+              “Pack your product as per your needs”
+            </p>
+
+            <p className="headline-reveal-d1 mt-4 max-w-xl text-sm leading-[1.72] text-[#334155] sm:text-[15px]">
+              Since 2010, <strong className="font-semibold text-[#0f296b]">MARK DEVICE</strong> has
+              been a trusted manufacturer, distributor, importer, and exporter of automatic
+              packaging and food processing machinery. We partner with food, FMCG, spice,
+              bakery, dairy, and industrial brands to engineer reliable, high-throughput production
+              lines tailored to each product, pouch format, and factory footprint.
+            </p>
+
+            {/* Core Pillars */}
+            <div className="headline-reveal-d2 mt-5 flex flex-wrap items-center gap-2">
+              {[
+                ["CODING", "cartoning"],
+                ["PACKAGING", "horizontal"],
+                ["CONVEYING", "workflow"]
+              ].map(([label, target]) => (
+                <button
+                  key={label}
+                  type="button"
+                  onClick={() => {
+                    if (target === "workflow") {
+                      document.getElementById("workflow")?.scrollIntoView({ behavior: "smooth" });
+                    } else {
+                      onSelectCategory?.(target);
+                    }
+                  }}
+                  className="group inline-flex items-center gap-1.5 rounded-full border border-[#1d4ed8]/20 bg-[#eff6ff] px-3.5 py-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[#0f296b] transition hover:border-[#1d4ed8] hover:bg-[#1d4ed8] hover:text-white"
+                >
+                  <CheckCircle2 className="h-3.5 w-3.5 text-[#2563eb] group-hover:text-white" />
+                  {label}
+                </button>
+              ))}
+            </div>
+
+            {/* 4 Key Company Strengths */}
+            <div className="headline-reveal-d2 mt-6 grid gap-3 sm:grid-cols-2">
+              {CAPABILITIES.map(({ icon: Icon, title, desc }) => (
+                <div
+                  key={title}
+                  className="flex items-start gap-2.5 rounded-2xl border border-[#dbeafe] bg-white/90 p-3 shadow-[0_6px_20px_rgba(15,41,107,0.05)]"
+                >
+                  <span className="mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#0f296b] to-[#2563eb] text-white shadow-sm">
+                    <Icon className="h-4 w-4" />
                   </span>
-                  <div className="flex flex-wrap gap-x-1.5 gap-y-0.5 font-medium">
-                    <a href="tel:+917907527226" className="hover:text-[#ea671f]">
-                      +91 79075 27226,
-                    </a>
-                    <a href="tel:+914972704245" className="hover:text-[#ea671f]">
-                      +91 49727 04245
-                    </a>
+                  <div className="min-w-0">
+                    <div className="font-display text-[13px] font-bold text-[#0f172a]">
+                      {title}
+                    </div>
+                    <p className="mt-0.5 text-[11.5px] leading-snug text-[#475569]">{desc}</p>
                   </div>
                 </div>
-
-                <a
-                  href="mailto:markknr@gmail.com"
-                  className="group flex items-center gap-2.5 font-medium transition hover:text-[#ea671f]"
-                >
-                  <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#ea671f] text-white shadow-sm transition group-hover:scale-105">
-                    <Mail className="h-3.5 w-3.5" />
-                  </span>
-                  <span>markknr@gmail.com</span>
-                </a>
-
-                <div className="flex items-start gap-2.5">
-                  <span className="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#ea671f] text-white shadow-sm">
-                    <MapPin className="h-3.5 w-3.5" />
-                  </span>
-                  <p className="text-[12px] leading-[1.4] text-[#3a2d26]">
-                    (HO) CW 35-3960, Al-Noor Plaza, Bellard Road, Kannur, Kerala, India, Pin - 670 001
-                  </p>
-                </div>
-              </div>
-
-              <div className="h-px w-full bg-[#ea671f]/25" />
-
-              {/* Branch Office (Br) — Mangalore */}
-              <div className="space-y-2.5 text-[12.5px] leading-snug sm:text-[13px]">
-                <a
-                  href="tel:+918606409992"
-                  className="group flex items-center gap-2.5 font-medium transition hover:text-[#ea671f]"
-                >
-                  <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#ea671f] text-white shadow-sm transition group-hover:scale-105">
-                    <Phone className="h-3.5 w-3.5" />
-                  </span>
-                  <span className="font-semibold">+91 86064 09992</span>
-                </a>
-
-                <a
-                  href="mailto:markmnglr@gmail.com"
-                  className="group flex items-center gap-2.5 font-medium transition hover:text-[#ea671f]"
-                >
-                  <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#ea671f] text-white shadow-sm transition group-hover:scale-105">
-                    <Mail className="h-3.5 w-3.5" />
-                  </span>
-                  <span>markmnglr@gmail.com</span>
-                </a>
-
-                <div className="flex items-start gap-2.5">
-                  <span className="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#ea671f] text-white shadow-sm">
-                    <MapPin className="h-3.5 w-3.5" />
-                  </span>
-                  <p className="text-[12px] leading-[1.4] text-[#3a2d26]">
-                    (Br) Room No. 202, Arfa Mirage Towers, Morgans Gate, Jeepu, Mangalore, Pin - 575 002
-                  </p>
-                </div>
-              </div>
+              ))}
             </div>
-          </aside>
 
-          {/* ================= RIGHT MAIN WHITE CANVAS ================= */}
-          <div className="order-1 relative flex flex-col justify-between bg-white px-4 pb-6 pt-5 sm:px-7 lg:order-2 lg:bg-transparent lg:pb-16 lg:pl-6 lg:pr-10 lg:pt-7">
-            {/* Top-Right Official Blue Mark Device Logo (Desktop) */}
-            <div className="hidden items-start justify-end lg:flex">
+            {/* Primary CTAs */}
+            <div className="headline-reveal-d3 mt-6 flex flex-wrap items-center gap-3.5">
+              <a
+                href="#catalog"
+                className="inline-flex h-11 items-center gap-2 rounded-full bg-gradient-to-r from-[#0f296b] via-[#1d4ed8] to-[#2563eb] px-6 text-sm font-bold text-white shadow-[0_10px_26px_rgba(29,78,216,0.34)] transition hover:-translate-y-0.5 hover:brightness-110"
+              >
+                Explore {totalMachines} Machines
+                <ArrowRight className="h-4 w-4" />
+              </a>
+              <a
+                href="#workflow"
+                className="inline-flex h-11 items-center gap-1.5 rounded-full border border-[#1d4ed8]/35 bg-white px-5 text-sm font-semibold text-[#1d4ed8] transition hover:bg-[#eff6ff]"
+              >
+                View 7-Step Line
+                <ArrowUpRight className="h-4 w-4" />
+              </a>
+            </div>
+          </div>
+
+          {/* ================= RIGHT COLUMN: OFFICIAL LOGO + COMPLETE TURNKEY LINE ================= */}
+          <div className="relative flex flex-col justify-between">
+            {/* Top-right Mark Device official logo (desktop) */}
+            <div className="hidden items-center justify-end pb-3 lg:flex">
               <img
                 src={resolveImageUrl("/images/pdf/mark-device-logo.png")}
                 alt="MARK DEVICE — Complete Packaging Solution"
-                className="h-[68px] w-auto object-contain drop-shadow-[0_10px_22px_rgba(29,78,216,0.22)] xl:h-[76px]"
+                className="h-[64px] w-auto object-contain drop-shadow-[0_10px_22px_rgba(29,78,216,0.22)] xl:h-[72px]"
               />
             </div>
 
-            {/* Center Turnkey Line Artwork + Brochure Orange Tint Accent Band */}
-            <div className="relative my-2 flex-1 lg:-mt-8">
-              {/* Warm soft-peach rounded-left accent panel behind right conveyor section */}
+            {/* Crisp white stage with subtle royal-blue rounded-left tint behind the right conveyor */}
+            <div className="relative">
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute -right-4 bottom-[22%] top-[41%] hidden w-[56%] rounded-l-3xl bg-[#ea671f]/[0.20] sm:-right-7 lg:-right-10 lg:block"
+                className="pointer-events-none absolute -right-4 bottom-[16%] top-[40%] hidden w-[56%] rounded-l-3xl bg-gradient-to-r from-[#dbeafe]/85 via-[#bfdbfe]/65 to-[#93c5fd]/45 sm:-right-7 lg:-right-10 lg:block"
               />
-
-              {/* Cursive Warm Orange Slogan right above right conveyor line */}
-              <p className="relative z-10 mb-1 text-center font-script text-[24px] font-bold leading-tight text-[#d9611e] sm:text-[28px] lg:absolute lg:right-0 lg:top-[32%] lg:mb-0 lg:text-right lg:text-[34px] xl:text-[38px]">
-                Pack your product as per your needs
-              </p>
-
-              {/* Floating Cleaned Isometric Complete Packaging Line */}
               <a
                 href="#workflow"
-                className="group relative z-10 mx-auto block max-w-[960px] lg:ml-auto lg:mr-2"
                 aria-label="Explore the complete automatic packaging line"
+                className="group relative z-10 block"
               >
                 <img
                   src="/images/pdf/turnkey-line-hero.jpg"
                   alt="Mark Device Complete Automatic Packaging, Coding and Conveying Line"
-                  className="mx-auto h-auto w-full object-contain mix-blend-multiply transition duration-500 group-hover:scale-[1.015] lg:w-[95%]"
+                  className="mx-auto h-auto w-full object-contain mix-blend-multiply transition duration-500 group-hover:scale-[1.015]"
                 />
               </a>
             </div>
 
-            {/* Bottom Row on White Canvas: ONE-STOP stack Left + CTAs + CODING/PACKAGING/CONVEYING Right */}
-            <div className="relative z-10 mt-2 flex flex-col justify-between gap-5 sm:flex-row sm:items-end lg:-mt-28 lg:pl-4 xl:-mt-32">
-              {/* Stacked Orange Brand Statement */}
-              <div>
-                <h1 className="font-display text-[20px] font-medium uppercase leading-[1.18] tracking-[0.14em] text-[#d46d34] sm:text-[23px] xl:text-[26px]">
-                  <span className="block">ONE - STOP</span>
-                  <span className="block">AUTOMATIC</span>
-                  <span className="block">PACKAGING</span>
-                  <span className="block">SOLUTION</span>
-                  <span className="block">PROVIDER</span>
-                  <span className="block font-semibold text-[#ea671f]">SINCE 2010</span>
-                </h1>
-
-                {/* Clean Interactive CTAs */}
-                <div className="mt-5 flex flex-wrap items-center gap-3">
-                  <a
-                    href="#catalog"
-                    className="inline-flex h-10 items-center gap-2 rounded-full bg-[#ea671f] px-5 text-xs font-bold uppercase tracking-wider text-white shadow-[0_8px_20px_rgba(234,103,31,0.32)] transition hover:-translate-y-0.5 hover:bg-[#d55816] sm:text-[13px]"
-                  >
-                    Explore {totalMachines} Machines
-                    <ArrowRight className="h-4 w-4" />
-                  </a>
-                  <a
-                    href="#contact"
-                    className="inline-flex h-10 items-center gap-1.5 rounded-full border border-[#ea671f]/45 bg-white px-4 text-xs font-bold uppercase tracking-wider text-[#ea671f] transition hover:bg-[#ea671f]/10 sm:text-[13px]"
-                  >
-                    Request Quote
-                    <ArrowUpRight className="h-3.5 w-3.5" />
-                  </a>
+            {/* Crisp KPI Strip below the Packaging Line */}
+            <div className="relative z-10 mt-5 grid grid-cols-2 gap-3 rounded-2xl border border-[#dbeafe] bg-[#f8fbff]/95 p-4 shadow-[0_8px_28px_rgba(15,41,107,0.06)] sm:grid-cols-4">
+              {[
+                ["2010", "Trusted Since"],
+                [String(totalMachines), "Machine Series"],
+                [String(totalVariants), "Model Variants"],
+                [`0${totalCategories}`, "Product Families"]
+              ].map(([num, label]) => (
+                <div key={label} className="text-center sm:text-left">
+                  <div className="font-display text-2xl font-bold tracking-[-0.03em] text-[#0f296b]">
+                    {num}
+                  </div>
+                  <div className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#475569]">
+                    {label}
+                  </div>
                 </div>
-              </div>
-
-              {/* Stacked Gray Pillars + Subtle Stats */}
-              <div className="text-left sm:text-right">
-                <div className="font-display text-[22px] font-medium uppercase leading-[1.16] tracking-[0.12em] text-[#787573] sm:text-[25px] xl:text-[28px]">
-                  <button
-                    type="button"
-                    onClick={() => onSelectCategory?.("cartoning")}
-                    className="block w-full text-left transition hover:text-[#ea671f] sm:text-right"
-                  >
-                    CODING
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => onSelectCategory?.("horizontal")}
-                    className="block w-full text-left transition hover:text-[#ea671f] sm:text-right"
-                  >
-                    PACKAGING
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      document.getElementById("workflow")?.scrollIntoView({ behavior: "smooth" });
-                    }}
-                    className="block w-full text-left transition hover:text-[#ea671f] sm:text-right"
-                  >
-                    CONVEYING
-                  </button>
-                </div>
-                <p className="mt-2 font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-[#9b8d83]">
-                  {totalMachines} Series · {totalVariants} Variants · 0{totalCategories} Families
-                </p>
-              </div>
+              ))}
             </div>
           </div>
         </div>
 
-        {/* Bottom Brochure Strip */}
-        <div className="relative z-10 flex flex-col justify-between bg-[#f6c4a2] px-5 py-3 text-center text-[#2b211c] sm:flex-row sm:items-center sm:px-7 sm:text-left lg:h-[58px] lg:bg-transparent lg:py-0">
-          <div className="flex flex-col items-center sm:w-[40%] sm:items-center">
-            <div className="flex w-full max-w-[290px] items-center gap-2 text-[11.5px] font-bold tracking-[0.04em] text-[#2b211c]">
-              <span className="h-px flex-1 bg-[#2b211c]/40" />
-              <span>Import &amp; Export</span>
-              <span className="h-px flex-1 bg-[#2b211c]/40" />
-            </div>
-            <p className="text-[11px] font-medium text-[#3a2d26] sm:text-[11.5px]">
-              Mfg. &amp; Distr. All Packaging &amp; Food Processing Machine
+        {/* Bottom Architectural Brand Strip */}
+        <div className="relative z-10 flex flex-col items-center justify-between gap-1 bg-[#dbeafe] px-5 py-3 text-center sm:flex-row sm:px-7 sm:text-left lg:h-[56px] lg:bg-transparent lg:px-10 lg:py-0">
+          <div className="flex flex-col items-center sm:w-[38%] sm:items-start">
+            <span className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#0f296b]">
+              Import &amp; Export
+            </span>
+            <p className="text-[11px] font-medium text-[#334155]">
+              Mfg. &amp; Distr. All Packaging &amp; Food Processing Machines
             </p>
           </div>
-          <div className="mt-1 hidden items-center gap-6 pr-6 font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-[#787573] lg:flex">
-            <span>www.markdevice.com</span>
-            <span className="text-[#ea671f]">Since 2010</span>
+          <div className="hidden items-center gap-6 font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-[#1d4ed8] lg:flex">
+            <span>Coding</span>
+            <span className="text-[#93c5fd]">·</span>
+            <span>Packaging</span>
+            <span className="text-[#93c5fd]">·</span>
+            <span>Conveying</span>
           </div>
         </div>
       </div>

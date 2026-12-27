@@ -35,7 +35,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       lang="en"
       className={`${dmSans.variable} ${spaceGrotesk.variable} ${jetbrains.variable} ${caveat.variable}`}
     >
-      <body className="font-sans antialiased bg-[#070b14] text-slate-100 selection:bg-[#ea671f]/35 selection:text-white">
+      <body className="font-sans antialiased bg-[#070b14] text-slate-100 selection:bg-blue-500/35 selection:text-white">
         {children}
       </body>
     </html>

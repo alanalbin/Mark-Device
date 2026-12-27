@@ -6,15 +6,15 @@ const config: Config = {
     extend: {
       colors: {
         md: {
-          /* Mark Device Signature Burnt Orange & Warm Industrial Palette */
-          orange: "#ea671f",
-          "orange-hover": "#d55816",
-          "orange-soft": "rgba(234, 103, 31, 0.14)",
-          "orange-border": "rgba(245, 158, 11, 0.3)",
-          gold: "#fb923c",
-          blue: "#1d4ed8",
-          "blue-deep": "#1e40af",
-          "blue-soft": "rgba(29, 78, 216, 0.12)",
+          /* Mark Device Signature Royal Blue & Ice Palette (matching brand logo) */
+          orange: "#1d4ed8",
+          "orange-hover": "#2563eb",
+          "orange-soft": "rgba(37, 99, 235, 0.14)",
+          "orange-border": "rgba(56, 189, 248, 0.3)",
+          gold: "#38bdf8",
+          blue: "#2563eb",
+          "blue-deep": "#1e3a8a",
+          "blue-soft": "rgba(37, 99, 235, 0.12)",
           /* Deep Obsidian / Midnight Slate Surfaces */
           dark: "#070b14",
           "dark-elevated": "#0f172a",
