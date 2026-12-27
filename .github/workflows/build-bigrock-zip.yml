@@ -37,7 +37,7 @@ jobs:
           NEXT_PUBLIC_API_URL: ""
           NEXT_PUBLIC_SUPABASE_URL: ""
           NEXT_PUBLIC_SUPABASE_BUCKET: ""
-        run: npm run build
+        run: npm run build || (sleep 5 && npm run build)
 
       - name: Assemble BigRock public_html package
         run: |
