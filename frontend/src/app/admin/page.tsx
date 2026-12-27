@@ -1,8 +1,8 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, Eye, EyeOff, LogOut, Pencil, Plus, RefreshCw, Sparkles, Trash2, Upload, X } from "lucide-react";
+import { ArrowLeft, Eye, EyeOff, LogOut, Pencil, Plus, RefreshCw, Search, Sparkles, Trash2, Upload, X } from "lucide-react";
 import type { Category, Machine, QuoteResponse } from "@/lib/types";
 import Scene3D from "@/components/Scene3D";
 import TiltCard from "@/components/TiltCard";
@@ -69,6 +69,16 @@ export default function AdminPage() {
   const [busyId, setBusyId] = useState<string | null>(null);
   const [toast, setToast] = useState<string | null>(null);
 
+  // Manage Machines search, filter & hover preview
+  const [machineQuery, setMachineQuery] = useState("");
+  const [machineCategory, setMachineCategory] = useState("all");
+  const [machineStatus, setMachineStatus] = useState<"all" | "visible" | "hidden" | "latest">("all");
+  const [hoverPreview, setHoverPreview] = useState<{
+    machine: Machine;
+    x: number;
+    y: number;
+  } | null>(null);
+
   // Machine editor modal
   const [editorOpen, setEditorOpen] = useState(false);
   const [editingIsNew, setEditingIsNew] = useState(true);
@@ -77,6 +87,49 @@ export default function AdminPage() {
   const [featuresText, setFeaturesText] = useState("");
   const [savingMachine, setSavingMachine] = useState(false);
   const [uploadingImg, setUploadingImg] = useState(false);
+
+  const filteredMachines = useMemo(() => {
+    const needle = machineQuery.trim().toLowerCase();
+    return machines.filter((m) => {
+      if (machineCategory !== "all" && m.category !== machineCategory) return false;
+      if (machineStatus === "visible" && m.isHidden) return false;
+      if (machineStatus === "hidden" && !m.isHidden) return false;
+      if (machineStatus === "latest" && !m.isLatest && !m.featured) return false;
+      if (!needle) return true;
+      const cat = categories.find((c) => c.id === m.category);
+      const hay = [
+        m.id,
+        m.model,
+        m.name,
+        cat?.name || "",
+        cat?.shortName || "",
+        m.speedLabel,
+        m.powerLabel,
+        m.pouchType,
+        m.summary,
+        ...(m.tags || []),
+        ...(m.features || [])
+      ]
+        .join(" ")
+        .toLowerCase();
+      return hay.includes(needle);
+    });
+  }, [machines, categories, machineQuery, machineCategory, machineStatus]);
+
+  const handleRowHover = (e: React.MouseEvent<HTMLElement>, m: Machine) => {
+    if (typeof window === "undefined" || window.innerWidth < 1024) return;
+    const cardW = 320;
+    const cardH = 300;
+    const gap = 20;
+    let x = e.clientX + gap;
+    if (x + cardW > window.innerWidth - 16) {
+      x = Math.max(16, e.clientX - cardW - gap);
+    }
+    let y = e.clientY - cardH / 2;
+    if (y < 16) y = 16;
+    if (y + cardH > window.innerHeight - 16) y = Math.max(16, window.innerHeight - cardH - 16);
+    setHoverPreview({ machine: m, x, y });
+  };
 
   const showToast = (msg: string) => {
     setToast(msg);
@@ -462,7 +515,10 @@ export default function AdminPage() {
           <div className="inline-flex rounded-full border border-white/15 bg-slate-900/60 p-1 backdrop-blur-xl">
             <button
               type="button"
-              onClick={() => setTab("quotes")}
+              onClick={() => {
+                setHoverPreview(null);
+                setTab("quotes");
+              }}
               className={`rounded-full px-4 py-2 text-xs font-semibold transition ${
                 tab === "quotes" ? "bg-blue-600 text-white" : "text-slate-300 hover:text-white"
               }`}
@@ -579,31 +635,118 @@ export default function AdminPage() {
           </div>
         ) : (
           /* Tab Content: Machines */
-          <div className="overflow-x-auto rounded-3xl border border-white/10 bg-slate-900/55 shadow-card backdrop-blur-2xl">
-            <table className="w-full min-w-[820px] border-collapse text-left text-sm">
-              <thead>
-                <tr className="border-b border-white/10 bg-slate-950/65 text-[11px] font-bold uppercase tracking-wider text-slate-300">
-                  <th className="px-4 py-3.5">Photo</th>
-                  <th className="px-4 py-3.5">Model</th>
-                  <th className="px-4 py-3.5">Name</th>
-                  <th className="px-4 py-3.5">Category</th>
-                  <th className="px-4 py-3.5">Speed</th>
-                  <th className="px-4 py-3.5">Status</th>
-                  <th className="px-4 py-3.5 text-right">Actions</th>
-                </tr>
-              </thead>
-              <tbody>
-                {machines.map((m) => (
-                  <tr key={m.id} className={`border-b border-white/[0.06] hover:bg-white/[0.04] ${m.isHidden ? "bg-amber-500/5 opacity-80" : ""}`}>
-                    <td className="px-4 py-2">
-                      <div className="machine-studio-bg h-10 w-16 overflow-hidden rounded-lg p-0.5">
-                        <img
-                          src={resolveImageUrl(m.image)}
-                          alt={m.model}
-                          className="machine-studio-img h-full w-full object-contain"
-                        />
-                      </div>
-                    </td>
+          <div className="space-y-4">
+            {/* Search & Filter Toolbar */}
+            <div className="flex flex-col gap-3 rounded-3xl border border-white/10 bg-slate-900/55 p-4 backdrop-blur-2xl md:flex-row md:items-center">
+              <div className="relative flex-1">
+                <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                <input
+                  type="text"
+                  value={machineQuery}
+                  onChange={(e) => setMachineQuery(e.target.value)}
+                  placeholder="Search by model, name, ID, category, or tags..."
+                  className="h-10 w-full rounded-full border border-white/15 bg-slate-950/60 pl-10 pr-9 text-sm text-white placeholder:text-slate-400 focus:border-blue-400 focus:outline-none"
+                />
+                {machineQuery && (
+                  <button
+                    type="button"
+                    onClick={() => setMachineQuery("")}
+                    aria-label="Clear search"
+                    className="absolute right-2.5 top-1/2 inline-flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-full text-slate-400 hover:bg-white/10 hover:text-white"
+                  >
+                    <X className="h-3.5 w-3.5" />
+                  </button>
+                )}
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2">
+                <select
+                  value={machineCategory}
+                  onChange={(e) => setMachineCategory(e.target.value)}
+                  className="h-10 rounded-full border border-white/15 bg-slate-950/60 px-3.5 text-xs font-medium text-slate-200 focus:border-blue-400 focus:outline-none"
+                >
+                  <option value="all">All Categories</option>
+                  {categories.map((c) => (
+                    <option key={c.id} value={c.id}>
+                      {c.shortName}
+                    </option>
+                  ))}
+                </select>
+
+                <select
+                  value={machineStatus}
+                  onChange={(e) =>
+                    setMachineStatus(e.target.value as "all" | "visible" | "hidden" | "latest")
+                  }
+                  className="h-10 rounded-full border border-white/15 bg-slate-950/60 px-3.5 text-xs font-medium text-slate-200 focus:border-blue-400 focus:outline-none"
+                >
+                  <option value="all">All Status</option>
+                  <option value="visible">Visible</option>
+                  <option value="hidden">Hidden</option>
+                  <option value="latest">Latest / Featured</option>
+                </select>
+
+                <span className="rounded-full border border-white/10 bg-white/5 px-3 py-1.5 font-mono text-[11px] text-slate-300">
+                  {filteredMachines.length} / {machines.length}
+                </span>
+
+                {(machineQuery || machineCategory !== "all" || machineStatus !== "all") && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setMachineQuery("");
+                      setMachineCategory("all");
+                      setMachineStatus("all");
+                    }}
+                    className="h-9 rounded-full border border-blue-400/35 bg-blue-500/15 px-3 text-xs font-semibold text-blue-200 hover:bg-blue-500/25"
+                  >
+                    Clear
+                  </button>
+                )}
+              </div>
+            </div>
+
+            <div
+              className="overflow-x-auto rounded-3xl border border-white/10 bg-slate-900/55 shadow-card backdrop-blur-2xl"
+              onMouseLeave={() => setHoverPreview(null)}
+            >
+              <table className="w-full min-w-[820px] border-collapse text-left text-sm">
+                <thead>
+                  <tr className="border-b border-white/10 bg-slate-950/65 text-[11px] font-bold uppercase tracking-wider text-slate-300">
+                    <th className="px-4 py-3.5">Photo</th>
+                    <th className="px-4 py-3.5">Model</th>
+                    <th className="px-4 py-3.5">Name</th>
+                    <th className="px-4 py-3.5">Category</th>
+                    <th className="px-4 py-3.5">Speed</th>
+                    <th className="px-4 py-3.5">Status</th>
+                    <th className="px-4 py-3.5 text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {filteredMachines.length === 0 ? (
+                    <tr>
+                      <td colSpan={7} className="px-4 py-12 text-center text-sm text-slate-300">
+                        No machines match your search. Try another model number or clear the filters.
+                      </td>
+                    </tr>
+                  ) : (
+                    filteredMachines.map((m) => (
+                      <tr
+                        key={m.id}
+                        onMouseEnter={(e) => handleRowHover(e, m)}
+                        onMouseMove={(e) => handleRowHover(e, m)}
+                        onMouseLeave={() => setHoverPreview(null)}
+                        className={`border-b border-white/[0.06] transition hover:bg-white/[0.05] ${m.isHidden ? "bg-amber-500/5 opacity-80" : ""}`}
+                      >
+                        <td className="px-4 py-2">
+                          <div className="machine-studio-bg h-10 w-16 overflow-hidden rounded-lg p-0.5 ring-1 ring-white/10 transition group-hover:ring-blue-400">
+                            <img
+                              src={resolveImageUrl(m.image)}
+                              alt={m.model}
+                              className="machine-studio-img h-full w-full object-contain"
+                            />
+                          </div>
+                        </td>
                     <td className="whitespace-nowrap px-4 py-3 font-mono text-xs font-bold text-blue-300">
                       {m.model}
                     </td>
@@ -682,12 +825,49 @@ export default function AdminPage() {
                       </button>
                     </td>
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                    ))
+                  )}
+                </tbody>
+              </table>
+            </div>
           </div>
         )}
       </main>
+
+      {/* Large Hover Image Popup Preview (Desktop) */}
+      {hoverPreview && !editorOpen && (
+        <div
+          style={{ left: hoverPreview.x, top: hoverPreview.y }}
+          className="pointer-events-none fixed z-[80] hidden w-[320px] overflow-hidden rounded-3xl border border-blue-400/35 bg-[#0b1224]/95 p-3 shadow-[0_28px_70px_rgba(2,6,23,0.82)] backdrop-blur-xl transition-opacity duration-150 lg:block"
+        >
+          <div className="machine-studio-bg flex h-[200px] w-full items-center justify-center overflow-hidden rounded-2xl p-3">
+            <img
+              src={resolveImageUrl(hoverPreview.machine.image)}
+              alt={hoverPreview.machine.model}
+              className="machine-studio-img max-h-full max-w-full object-contain"
+            />
+          </div>
+          <div className="mt-2.5 px-1">
+            <div className="flex items-center justify-between gap-2">
+              <span className="font-mono text-xs font-bold text-blue-300">
+                {hoverPreview.machine.model}
+              </span>
+              <span className="rounded-full bg-white/10 px-2 py-0.5 text-[10px] font-semibold text-slate-200">
+                {categories.find((c) => c.id === hoverPreview.machine.category)?.shortName ||
+                  hoverPreview.machine.category}
+              </span>
+            </div>
+            <div className="mt-0.5 truncate font-display text-sm font-bold text-white">
+              {hoverPreview.machine.name}
+            </div>
+            {hoverPreview.machine.speedLabel && (
+              <div className="mt-0.5 font-mono text-[11px] text-slate-400">
+                {hoverPreview.machine.speedLabel}
+              </div>
+            )}
+          </div>
+        </div>
+      )}
 
       {/* Machine Add / Edit Modal */}
       {editorOpen && (
